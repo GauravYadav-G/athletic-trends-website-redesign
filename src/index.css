@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-accent: #076655;
-  --color-deep: #0a151a;
-  --color-canvas: #0e1a20;
-  --color-surface: #192b31;
+  --color-accent: #974322;
+  --color-deep: #171519;
+  --color-canvas: #201d20;
+  --color-surface: #302b2d;
   /* Brand accents */
-  --color-brand: #61e1bf;
-  --color-brand-50: #173b35;
-  --color-brand-100: #214c43;
-  --color-brand-200: #38675b;
-  --color-brand-600: #46bb9b;
-  --color-brand-700: #77e3c5;
-  --color-brand-800: #a6eedb;
+  --color-brand: #ff9866;
+  --color-brand-50: #442b24;
+  --color-brand-100: #583529;
+  --color-brand-200: #79503d;
+  --color-brand-600: #ef945e;
+  --color-brand-700: #ffaa7c;
+  --color-brand-800: #ffcbb0;
 
-  --color-ink: #f1f7f6;
-  --color-ink-2: #30464e;
-  --color-body: #cad7d9;
-  --color-muted: #a5b7bc;
-  --color-line: #374b53;
-  --color-soft: #16282e;
-  --color-cream: #202d32;
+  --color-ink: #faf6f2;
+  --color-ink-2: #494045;
+  --color-body: #e0d7d4;
+  --color-muted: #bbaea9;
+  --color-line: #51474a;
+  --color-soft: #272428;
+  --color-cream: #342a28;
 
   /* Tinted category surfaces */
   --color-mint: #193d35;
@@ -47,7 +47,7 @@
   body {
     color-scheme: dark;
     background-color: var(--color-canvas);
-    background-image: radial-gradient(ellipse at top left, #18403980, transparent 55%), radial-gradient(ellipse at bottom right, #22394f80, transparent 60%);
+    background-image: radial-gradient(ellipse at top left, #75452f80, transparent 55%), radial-gradient(ellipse at bottom right, #44405080, transparent 60%);
     background-attachment: fixed;
     color: var(--color-body);
     font-family: var(--font-sans);

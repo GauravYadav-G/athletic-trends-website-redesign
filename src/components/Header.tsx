@@ -97,7 +97,7 @@ function SearchBar({ onDone, className = "" }: { onDone?: () => void; className?
       <button
         type="submit"
         aria-label="Search"
-        className="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-3 text-white transition hover:bg-[#095545] sm:px-4"
+        className="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-3 text-white transition hover:bg-[#79351c] sm:px-4"
       >
         <Search className="h-4 w-4" />
         <span className="hidden text-[13px] font-semibold sm:inline">Search</span>

@@ -145,7 +145,7 @@ type BtnProps = {
 };
 
 const VARIANTS = {
-  primary: "bg-accent text-white hover:bg-[#095545] shadow-[0_10px_24px_-10px_rgba(6,102,85,0.6)]",
+  primary: "bg-accent text-white hover:bg-[#79351c] shadow-[0_10px_24px_-10px_rgba(151,67,34,0.6)]",
   dark: "bg-deep text-white hover:bg-ink-2",
   outline: "border border-line bg-surface text-ink hover:border-ink",
   light: "bg-surface text-ink hover:bg-brand-50",
