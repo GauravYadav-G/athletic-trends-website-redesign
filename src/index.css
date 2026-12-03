@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  /* brand — sampled from athletictrends.in */
+  --color-brand: #fb5832;
+  --color-brand-50: #fff4f0;
+  --color-brand-100: #ffe4da;
+  --color-brand-200: #ffc8b5;
+  --color-brand-600: #ea4a22;
+  --color-brand-700: #d43d16; /* AA with white text */
+  --color-brand-800: #b13212;
+
+  --color-ink: #131316;
+  --color-ink-2: #23232a;
+  --color-body: #52505e;
+  --color-muted: #6b6977;
+  --color-line: #ebebf0;
+  --color-soft: #f6f6f8;
+  --color-cream: #fdf7ee;
+
+  /* pastels — sampled from the category tiles */
+  --color-mint: #e5fde9;
+  --color-blush: #fde7f1;
+  --color-peach: #fdeee5;
+  --color-sky: #ddf4ff;
+  --color-butter: #fdf4e2;
+  --color-aqua: #ddfcf8;
+  --color-navy: #1b2a5a;
+  --color-wa: #25d366;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(19, 19, 22, 0.04), 0 8px 24px -12px rgba(19, 19, 22, 0.12);
+  --shadow-lift: 0 2px 4px rgba(19, 19, 22, 0.04), 0 22px 44px -18px rgba(19, 19, 22, 0.24);
+  --shadow-pop: 0 24px 64px -16px rgba(19, 19, 22, 0.32);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 140px;
+  }
+  body {
+    background: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  /* the banners & tiles ship with rounded cards baked in on white — clip slightly beyond them */
+  .r-banner {
+    border-radius: 6.6% / 13.4%;
+  }
+  .r-tile {
+    border-radius: 9% / 13.8%;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-brand-700);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* soft product stage */
+.stage {
+  background:
+    radial-gradient(120% 80% at 50% 0%, #ffffff 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #f5f6f8 0%, #eceef2 100%);
+}
+.product-shadow {
+  filter: drop-shadow(0 18px 18px rgba(19, 19, 22, 0.14));
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.progress-run {
+  transform-origin: left;
+  animation: progress linear forwards;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.ping-soft {
+  animation: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
