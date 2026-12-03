@@ -17,9 +17,9 @@ export default function About() {
   return (
     <>
       {/* hero */}
-      <section className="relative overflow-hidden bg-ink">
+      <section className="relative overflow-hidden bg-deep">
         <img src={SOLUTIONS[0].image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-deep/85 to-ink/30" />
         <Container className="relative py-20 lg:py-28">
           <p className="eyebrow flex items-center gap-2 !text-brand">
             <span className="inline-block h-[3px] w-5 rounded-full bg-brand" /> About Athletic Trends
@@ -43,7 +43,7 @@ export default function About() {
       </section>
 
       {/* story */}
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-transparent py-16 lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
             <SectionHeading eyebrow="Our story" title="A company with a commitment" />
@@ -97,7 +97,7 @@ export default function About() {
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((v, i) => (
               <Reveal key={v.n} delay={i * 0.07}>
-                <div className="h-full rounded-[24px] bg-white p-7 shadow-card">
+                <div className="h-full rounded-[24px] bg-surface p-7 shadow-card">
                   <span className="text-[40px] font-extrabold leading-none text-brand tnum">{v.n}</span>
                   <p className="mt-5 text-[18px] font-extrabold text-ink">{v.title}</p>
                   <p className="mt-2 text-[14px] leading-relaxed text-muted">{v.text}</p>
@@ -107,7 +107,7 @@ export default function About() {
           </div>
           <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {STATS.map((s) => (
-              <div key={s.label} className="rounded-[22px] border border-black/5 bg-white/70 p-6 text-center">
+              <div key={s.label} className="rounded-[22px] border border-black/5 bg-surface/70 p-6 text-center">
                 <p className="text-[34px] font-extrabold leading-none text-ink tnum">{s.value}</p>
                 <p className="mt-2 text-[13px] font-medium text-muted">{s.label}</p>
               </div>
@@ -117,7 +117,7 @@ export default function About() {
       </section>
 
       {/* certs + markets */}
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-transparent py-16 lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHeading eyebrow="Quality" title="Certified & registered" text="Our certifications reflect a commitment to quality, compliance and responsible manufacturing." />
@@ -133,7 +133,7 @@ export default function About() {
           </div>
           <div>
             <SectionHeading eyebrow="Global reach" title="Trusted beyond India" text="We export our equipment to buyers across the Americas, the Middle East, Asia and Africa." />
-            <div className="mt-8 rounded-[24px] bg-ink p-6 sm:p-8">
+            <div className="mt-8 rounded-[24px] bg-deep p-6 sm:p-8">
               <Globe2 className="h-8 w-8 text-brand" />
               <div className="mt-5 flex flex-wrap gap-2">
                 {MARKETS.map((m) => (
@@ -141,7 +141,7 @@ export default function About() {
                     {m}
                   </span>
                 ))}
-                <span className="rounded-full bg-brand px-3.5 py-2 text-[13px] font-bold text-ink">+ African countries</span>
+                <span className="rounded-full bg-brand px-3.5 py-2 text-[13px] font-bold text-deep">+ African countries</span>
               </div>
             </div>
           </div>

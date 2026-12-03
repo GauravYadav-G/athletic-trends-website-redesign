@@ -147,7 +147,7 @@ export const CATEGORIES: Category[] = [
     short: "Outdoor Gym",
     blurb: "Commercial-grade, body-weight fitness stations for parks, societies and open-air gyms.",
     items: ["Air walkers & ski walkers", "Chest, leg & lat press stations", "Shoulder wheels & twisters", "Horse riders & rowers"],
-    bg: "#e5fde9",
+    bg: "var(--color-mint)",
     tile: tile(1),
     hasProducts: true,
   },
@@ -157,7 +157,7 @@ export const CATEGORIES: Category[] = [
     short: "Multi Play",
     blurb: "Modular play towers combining slides, climbers, bridges and roofs — configured for your site.",
     items: ["3-in-1 tube slide stations", "3-in-1 multiplay hut stations", "Tower & bridge combinations", "Custom themed stations"],
-    bg: "#fde7f1",
+    bg: "var(--color-blush)",
     tile: tile(2),
   },
   {
@@ -166,7 +166,7 @@ export const CATEGORIES: Category[] = [
     short: "Playground",
     blurb: "Classic playground favourites in FRP and powder-coated steel, built for daily public use.",
     items: ["Spring riders", "Seesaws — 2 & 4 seater", "Revolving platforms", "Merry-go-rounds & FRP slides"],
-    bg: "#fde7e5",
+    bg: "var(--color-peach)",
     tile: tile(3),
   },
   {
@@ -175,7 +175,7 @@ export const CATEGORIES: Category[] = [
     short: "Accessible Gym",
     blurb: "Wheelchair-accessible fitness stations designed for rehabilitation and inclusive public spaces.",
     items: ["Arm strengtheners", "Shoulder wheels", "Wheelchair-accessible chest press", "Arm stretcher & overhead wheel"],
-    bg: "#ddf4ff",
+    bg: "var(--color-sky)",
     tile: tile(4),
   },
   {
@@ -184,7 +184,7 @@ export const CATEGORIES: Category[] = [
     short: "Inclusive Play",
     blurb: "Inclusive play equipment that lets every child join in — wheelchair users included.",
     items: ["Wheelchair-accessible merry-go-round", "Inclusive swings", "Ground-level play panels"],
-    bg: "#fee1ed",
+    bg: "var(--color-blush)",
     tile: tile(5),
   },
   {
@@ -193,7 +193,7 @@ export const CATEGORIES: Category[] = [
     short: "CrossFit Rigs",
     blurb: "Heavy-duty functional training rigs for gyms, academies, campuses and outdoor fitness zones.",
     items: ["Hard core CrossFit rig", "Commando rig", "Big CrossFit rig", "Tyre flip stations"],
-    bg: "#fdf4e2",
+    bg: "var(--color-butter)",
     tile: tile(6),
   },
   {
@@ -202,7 +202,7 @@ export const CATEGORIES: Category[] = [
     short: "Climbing Walls",
     blurb: "Indoor and outdoor climbing walls, holds and jungle gyms that build strength and confidence.",
     items: ["Indoor rock climbing walls", "Rock climbing holds", "Playground bridge ladders", "Jungle gym frames"],
-    bg: "#ddfcf8",
+    bg: "var(--color-aqua)",
     tile: tile(7),
   },
   {
@@ -211,7 +211,7 @@ export const CATEGORIES: Category[] = [
     short: "Sensory Play",
     blurb: "Interactive sensory panels and outdoor musical instruments for imaginative, inclusive play.",
     items: ["Playground congo drum 4-in-1", "Sensory activity panels", "Musical play panels"],
-    bg: "#feebef",
+    bg: "var(--color-blush)",
     tile: tile(8),
   },
   {
@@ -220,7 +220,7 @@ export const CATEGORIES: Category[] = [
     short: "Park Benches",
     blurb: "Durable benches and garden furniture that complete parks, campuses and society gardens.",
     items: ["Garden benches", "Garden furniture", "Centre-pole umbrellas"],
-    bg: "#e7fce9",
+    bg: "var(--color-mint)",
     tile: tile(9),
   },
   {
@@ -229,7 +229,7 @@ export const CATEGORIES: Category[] = [
     short: "Swings",
     blurb: "Arc, A-type and circular swings for children and families, with seats to client choice.",
     items: ["Four-seater arc swing", "A-type four-seater swing", "Circular 4-seater swing", "Hanging basket swing"],
-    bg: "#fdf1e5",
+    bg: "var(--color-peach)",
     tile: tile(10),
   },
   {
@@ -238,7 +238,7 @@ export const CATEGORIES: Category[] = [
     short: "Flooring",
     blurb: "Shock-absorbing rubber tiles and turf that make gyms and play areas safer underfoot.",
     items: ["Rubber gym floor tiles", "Playground safety surfacing", "Artificial multi-sports turf 15 mm"],
-    bg: "#d5f3fd",
+    bg: "var(--color-sky)",
     tile: tile(11),
   },
   {
@@ -247,7 +247,7 @@ export const CATEGORIES: Category[] = [
     short: "Dustbins",
     blurb: "FRP dustbins and segregation stations for clean, well-kept public spaces.",
     items: ["FRP dustbins", "Dry / wet waste segregation stations"],
-    bg: "#fef2e6",
+    bg: "var(--color-butter)",
     tile: tile(12),
   },
   {
@@ -256,7 +256,7 @@ export const CATEGORIES: Category[] = [
     short: "Soft Play",
     blurb: "Padded indoor soft play zones and ball pools for play schools, malls and family centres.",
     items: ["Indoor soft play zones", "Ball pools", "Toddler play blocks"],
-    bg: "#fee8f2",
+    bg: "var(--color-blush)",
     tile: tile(13),
   },
   {
@@ -265,7 +265,7 @@ export const CATEGORIES: Category[] = [
     short: "Indoor Play",
     blurb: "Indoor multi play stations, slides and riders for schools, clubhouses and play zones.",
     items: ["Indoor multi play stations", "Indoor slides", "Spring riders & play mats"],
-    bg: "#e1fcec",
+    bg: "var(--color-mint)",
     tile: tile(14),
   },
 ];

@@ -74,7 +74,7 @@ function HeroSlider() {
         }
       }}
     >
-      <div className="r-banner relative overflow-hidden bg-white" style={{ aspectRatio: "1600 / 784" }}>
+      <div className="r-banner relative overflow-hidden bg-surface" style={{ aspectRatio: "1600 / 784" }}>
         <div
           className="flex h-full transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ transform: `translate3d(-${i * 100}%,0,0)` }}
@@ -96,7 +96,7 @@ function HeroSlider() {
                 className="h-full w-full object-cover"
               />
               <span
-                className="absolute hidden items-center gap-2 rounded-full bg-ink py-2.5 pl-5 pr-2.5 text-[13.5px] font-bold text-white shadow-[0_14px_28px_-12px_rgba(19,19,22,0.6)] transition-colors hover:bg-brand-700 md:inline-flex"
+                className="absolute hidden items-center gap-2 rounded-full bg-deep py-2.5 pl-5 pr-2.5 text-[13.5px] font-bold text-white shadow-[0_14px_28px_-12px_rgba(19,19,22,0.6)] transition-colors hover:bg-accent md:inline-flex"
                 style={{ left: b.pos.left, bottom: b.pos.bottom }}
               >
                 {b.cta}
@@ -114,7 +114,7 @@ function HeroSlider() {
           key={d}
           onClick={() => go(i + (d === "next" ? 1 : -1))}
           aria-label={d === "next" ? "Next slide" : "Previous slide"}
-          className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-ink shadow-card transition-all duration-300 hover:bg-ink hover:text-white md:flex md:opacity-0 md:group-hover/slider:opacity-100 ${
+          className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/95 text-ink shadow-card transition-all duration-300 hover:bg-deep hover:text-white md:flex md:opacity-0 md:group-hover/slider:opacity-100 ${
             d === "prev" ? "left-4" : "right-4"
           }`}
         >
@@ -153,7 +153,7 @@ function Hero() {
   const { setDrawer } = useStore();
   const walker = productBySlug("outdoor-double-air-walker-surfboard-station");
   return (
-    <section className="bg-white pb-10 pt-5 lg:pt-7">
+    <section className="bg-transparent pb-10 pt-5 lg:pt-7">
       <Container>
         <div className="grid gap-4 lg:gap-5 xl:grid-cols-[minmax(0,1fr)_350px]">
           <HeroSlider />
@@ -164,7 +164,7 @@ function Hero() {
               className="group relative flex min-h-[200px] overflow-hidden rounded-[26px] bg-mint p-6 transition-shadow hover:shadow-lift"
             >
               <div className="relative z-10 flex max-w-[58%] flex-col">
-                <span className="w-fit rounded-full bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#11632a]">
+                <span className="w-fit rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#89dfac]">
                   Bestselling
                 </span>
                 <h3 className="mt-3 text-[21px] font-extrabold leading-[1.15]">Outdoor Gym Equipment</h3>
@@ -183,7 +183,7 @@ function Hero() {
               )}
             </a>
 
-            <div className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[26px] bg-ink p-6 text-white">
+            <div className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[26px] bg-deep p-6 text-white">
               <span className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-brand/35 blur-2xl" />
               <span className="relative w-fit rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-brand">
                 Free service
@@ -213,19 +213,19 @@ function Hero() {
 
 /* ================================================================= usps */
 const USPS = [
-  { icon: ShieldCheck, bg: "#e5fde9", title: "Weatherproof steel", text: "Powder-coated for sun & rain" },
-  { icon: Truck, bg: "#ddf4ff", title: "Pan-India installation", text: "From design to installation" },
-  { icon: BadgeCheck, bg: "#fdf4e2", title: "Certified quality", text: "ISO 14001 · DIN 79000" },
-  { icon: Palette, bg: "#fde7f1", title: "Custom colours", text: "Finishes as per client choice" },
+  { icon: ShieldCheck, bg: "var(--color-mint)", title: "Weatherproof steel", text: "Powder-coated for sun & rain" },
+  { icon: Truck, bg: "var(--color-sky)", title: "Pan-India installation", text: "From design to installation" },
+  { icon: BadgeCheck, bg: "var(--color-butter)", title: "Certified quality", text: "ISO 14001 · DIN 79000" },
+  { icon: Palette, bg: "var(--color-blush)", title: "Custom colours", text: "Finishes as per client choice" },
 ];
 
 function UspStrip() {
   return (
-    <section className="bg-white pb-6">
+    <section className="bg-transparent pb-6">
       <Container>
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-line bg-line lg:grid-cols-4">
           {USPS.map(({ icon: I, bg, title, text }) => (
-            <div key={title} className="flex flex-col items-start gap-3 bg-white p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
+            <div key={title} className="flex flex-col items-start gap-3 bg-surface p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl sm:h-12 sm:w-12" style={{ background: bg }}>
                 <I className="h-5 w-5 text-ink sm:h-6 sm:w-6" />
               </span>
@@ -244,7 +244,7 @@ function UspStrip() {
 /* =========================================================== categories */
 function Categories() {
   return (
-    <section className="bg-white py-16 lg:py-20">
+    <section className="bg-transparent py-16 lg:py-20">
       <Container>
         <SectionHeading
           eyebrow="Shop by category"
@@ -256,7 +256,7 @@ function Categories() {
           {CATEGORIES.map((c, idx) => (
             <Reveal key={c.slug} delay={(idx % 5) * 0.05}>
               <a href={href(`/shop?cat=${c.slug}`)} className="group relative block" aria-label={c.name}>
-                <div className="r-tile overflow-hidden bg-white ring-1 ring-black/[0.03] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lift">
+                <div className="r-tile overflow-hidden bg-surface ring-1 ring-black/[0.03] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lift">
                   <img
                     src={c.tile}
                     alt={c.name}
@@ -266,7 +266,7 @@ function Categories() {
                     className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.035]"
                   />
                 </div>
-                <span className="absolute right-[6%] top-[9%] flex h-8 w-8 scale-75 items-center justify-center rounded-full bg-white text-ink opacity-0 shadow-card transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+                <span className="absolute right-[6%] top-[9%] flex h-8 w-8 scale-75 items-center justify-center rounded-full bg-surface text-ink opacity-0 shadow-card transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </a>
@@ -275,7 +275,7 @@ function Categories() {
           <Reveal delay={0.2} className="col-span-2 md:col-span-1">
             <a
               href={href("/contact")}
-              className="r-tile group relative flex h-full min-h-[150px] flex-col justify-between overflow-hidden bg-ink p-5 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lift md:aspect-[720/468] md:min-h-0"
+              className="r-tile group relative flex h-full min-h-[150px] flex-col justify-between overflow-hidden bg-deep p-5 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lift md:aspect-[720/468] md:min-h-0"
             >
               <span className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-brand/40 blur-2xl" />
               <span className="relative text-[11px] font-bold uppercase tracking-[0.14em] text-brand">Custom build</span>
@@ -311,14 +311,14 @@ function Featured() {
             title="Outdoor gym stations, built for daily use"
             text="Body-weight resistance, powder-coated steel and smooth bearings — engineered for parks and open-air gyms."
           />
-          <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:rounded-full lg:border lg:border-line lg:bg-white lg:p-1.5 lg:px-1.5">
+          <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:rounded-full lg:border lg:border-line lg:bg-surface lg:p-1.5 lg:px-1.5">
             {tabs.map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
                 aria-pressed={tab === t}
                 className={`h-10 shrink-0 rounded-full px-4 text-[13.5px] font-bold transition-colors ${
-                  tab === t ? "bg-ink text-white" : "bg-white text-body hover:text-ink lg:bg-transparent"
+                  tab === t ? "bg-deep text-white" : "bg-surface text-body hover:text-ink lg:bg-transparent"
                 }`}
               >
                 {t}
@@ -361,7 +361,7 @@ function Featured() {
 /* ============================================================ solutions */
 function Solutions() {
   return (
-    <section className="bg-white py-16 lg:py-24">
+    <section className="bg-transparent py-16 lg:py-24">
       <Container>
         <SectionHeading
           eyebrow="Solutions"
@@ -382,14 +382,14 @@ function Solutions() {
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
-                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-bold text-ink">
+                <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/25 to-transparent" />
+                <span className="absolute left-4 top-4 rounded-full bg-surface/95 px-3 py-1.5 text-[12px] font-bold text-ink">
                   {s.label}
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                   <h3 className="text-[19px] font-bold leading-snug !text-white">{s.title}</h3>
                   <span className="mt-4 inline-flex items-center gap-2 text-[13px] font-bold text-white">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-700 transition-transform group-hover:translate-x-1">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent transition-transform group-hover:translate-x-1">
                       <ArrowRight className="h-4 w-4" />
                     </span>
                     Explore
@@ -421,7 +421,7 @@ function About() {
           <div className="absolute -bottom-8 right-0 w-[52%] overflow-hidden rounded-[24px] border-[6px] border-cream shadow-lift">
             <img src={SOLUTIONS[3].image} alt="Society play area and gym" loading="lazy" className="aspect-[4/3] w-full object-cover" />
           </div>
-          <div className="absolute left-5 top-5 flex items-center gap-3 rounded-2xl bg-white/95 p-2.5 pr-4 shadow-card backdrop-blur">
+          <div className="absolute left-5 top-5 flex items-center gap-3 rounded-2xl bg-surface/95 p-2.5 pr-4 shadow-card backdrop-blur">
             <img src={LOGO} alt="" className="h-11 w-11" />
             <span className="leading-tight">
               <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-muted">Since</span>
@@ -457,7 +457,7 @@ function About() {
           </div>
           <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {STATS.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-white p-4 shadow-card">
+              <div key={s.label} className="rounded-2xl bg-surface p-4 shadow-card">
                 <p className="text-[26px] font-extrabold leading-none text-ink tnum">{s.value}</p>
                 <p className="mt-2 text-[12px] font-medium leading-snug text-muted">{s.label}</p>
               </div>
@@ -487,7 +487,7 @@ const STEPS = [
 
 function Process() {
   return (
-    <section className="bg-white py-16 lg:py-24">
+    <section className="bg-transparent py-16 lg:py-24">
       <Container>
         <SectionHeading
           center
@@ -499,7 +499,7 @@ function Process() {
           <span className="pointer-events-none absolute left-[12%] right-[12%] top-[52px] hidden border-t-2 border-dashed border-brand-200 lg:block" />
           {STEPS.map(({ icon: I, title, text }, idx) => (
             <Reveal key={title} delay={idx * 0.08}>
-              <li className="relative h-full rounded-[24px] border border-line bg-white p-6 transition-shadow hover:shadow-lift">
+              <li className="relative h-full rounded-[24px] border border-line bg-surface p-6 transition-shadow hover:shadow-lift">
                 <div className="flex items-center justify-between">
                   <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
                     <I className="h-6 w-6" />
@@ -526,7 +526,7 @@ function Trust() {
           <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-ink">Certified &amp; registered</p>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {CERTS.map((c) => (
-              <div key={c.title} className="rounded-2xl border border-line bg-white p-4">
+              <div key={c.title} className="rounded-2xl border border-line bg-surface p-4">
                 <BadgeCheck className="h-6 w-6 text-brand-700" />
                 <p className="mt-3 text-[14.5px] font-extrabold leading-tight text-ink">{c.title}</p>
                 <p className="mt-1 text-[11.5px] leading-snug text-muted">{c.text}</p>
@@ -540,11 +540,11 @@ function Trust() {
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {MARKETS.map((m) => (
-              <span key={m} className="rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-semibold text-ink">
+              <span key={m} className="rounded-full border border-line bg-surface px-3.5 py-2 text-[13px] font-semibold text-ink">
                 {m}
               </span>
             ))}
-            <span className="rounded-full bg-ink px-3.5 py-2 text-[13px] font-semibold text-white">+ African countries</span>
+            <span className="rounded-full bg-deep px-3.5 py-2 text-[13px] font-semibold text-white">+ African countries</span>
           </div>
         </div>
       </Container>
@@ -557,9 +557,9 @@ function Cta() {
   const { setDrawer } = useStore();
   const rig = productBySlug("outdoor-double-lat-pulldown-machine");
   return (
-    <section className="bg-white py-16 lg:py-20">
+    <section className="bg-transparent py-16 lg:py-20">
       <Container>
-        <div className="relative overflow-hidden rounded-[32px] bg-ink px-6 py-12 sm:px-12 lg:px-16 lg:py-16">
+        <div className="relative overflow-hidden rounded-[32px] bg-deep px-6 py-12 sm:px-12 lg:px-16 lg:py-16">
           <span className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand/30 blur-3xl" />
           <span className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-[#1a8fd8]/20 blur-3xl" />
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
@@ -589,10 +589,10 @@ function Cta() {
             <div className="relative mx-auto aspect-square w-full max-w-[400px]">
               <span className="absolute inset-[8%] rounded-full bg-white/[0.06] ring-1 ring-white/10" />
               {rig && <img src={rig.image} alt="" className="product-shadow floaty relative h-full w-full object-contain p-[8%]" />}
-              <span className="absolute left-0 top-[16%] rounded-full bg-white px-3.5 py-2 text-[12.5px] font-bold text-ink shadow-card">
+              <span className="absolute left-0 top-[16%] rounded-full bg-surface px-3.5 py-2 text-[12.5px] font-bold text-ink shadow-card">
                 ✓ Free site layout
               </span>
-              <span className="absolute bottom-[14%] right-0 rounded-full bg-brand px-3.5 py-2 text-[12.5px] font-bold text-ink shadow-card">
+              <span className="absolute bottom-[14%] right-0 rounded-full bg-brand px-3.5 py-2 text-[12.5px] font-bold text-deep shadow-card">
                 Pan-India installation
               </span>
             </div>

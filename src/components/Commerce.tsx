@@ -39,7 +39,7 @@ export function ProductCard({ p }: { p: Product }) {
   };
 
   return (
-    <article className="group relative flex h-full flex-col rounded-[24px] border border-line bg-white p-2 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-lift">
+    <article className="group relative flex h-full flex-col rounded-[24px] border border-line bg-surface p-2 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-lift">
       <div className="stage relative aspect-square overflow-hidden rounded-[18px]">
         <a href={href(`/product/${p.slug}`)} aria-label={p.name} className="absolute inset-0 z-[1]" />
         <img
@@ -48,11 +48,11 @@ export function ProductCard({ p }: { p: Product }) {
           loading="lazy"
           className="product-shadow absolute inset-0 h-full w-full object-contain p-[11%] transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
-        <span className="absolute left-3 top-3 z-[2] rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-ink shadow-sm">
+        <span className="absolute left-3 top-3 z-[2] rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-bold text-ink shadow-sm">
           {p.type}
         </span>
         {p.users && (
-          <span className="absolute bottom-3 left-3 z-[2] inline-flex items-center gap-1 rounded-full bg-ink/85 px-2.5 py-1 text-[11px] font-semibold text-white">
+          <span className="absolute bottom-3 left-3 z-[2] inline-flex items-center gap-1 rounded-full bg-deep/85 px-2.5 py-1 text-[11px] font-semibold text-white">
             <Users className="h-3 w-3" />
             {p.users}
           </span>
@@ -62,7 +62,7 @@ export function ProductCard({ p }: { p: Product }) {
             onClick={() => setQuick(p.slug)}
             aria-label={`Quick view: ${p.title}`}
             title="Quick view"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-card transition hover:bg-ink hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-surface text-ink shadow-card transition hover:bg-deep hover:text-white"
           >
             <Eye className="h-4 w-4" />
           </button>
@@ -72,14 +72,14 @@ export function ProductCard({ p }: { p: Product }) {
             rel="noreferrer"
             aria-label={`Enquire on WhatsApp: ${p.title}`}
             title="Enquire on WhatsApp"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#128c4a] shadow-card transition hover:bg-wa hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-surface text-[#89dfac] shadow-card transition hover:bg-wa hover:text-white"
           >
             <WhatsAppIcon className="h-4 w-4" />
           </a>
         </div>
         <button
           onClick={() => setQuick(p.slug)}
-          className="absolute inset-x-3 bottom-3 z-[2] hidden h-9 items-center justify-center gap-2 rounded-full bg-white/95 text-[12.5px] font-bold text-ink opacity-0 shadow-card transition-all duration-300 hover:bg-ink hover:text-white lg:flex lg:translate-y-2 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
+          className="absolute inset-x-3 bottom-3 z-[2] hidden h-9 items-center justify-center gap-2 rounded-full bg-surface/95 text-[12.5px] font-bold text-ink opacity-0 shadow-card transition-all duration-300 hover:bg-deep hover:text-white lg:flex lg:translate-y-2 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
         >
           <Eye className="h-4 w-4" /> Quick view
         </button>
@@ -101,7 +101,7 @@ export function ProductCard({ p }: { p: Product }) {
           <button
             onClick={onAdd}
             className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-bold transition-all ${
-              inQuote ? "bg-mint text-[#11632a] hover:bg-[#d3f8da]" : "bg-ink text-white hover:bg-brand-700"
+              inQuote ? "bg-mint text-[#89dfac] hover:bg-mint" : "bg-deep text-white hover:bg-accent"
             }`}
           >
             {inQuote ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
@@ -137,7 +137,7 @@ function QuickView() {
       {p && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6">
           <motion.div
-            className="absolute inset-0 bg-ink/55 backdrop-blur-sm"
+            className="absolute inset-0 bg-deep/55 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -151,13 +151,13 @@ function QuickView() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.98 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="relative grid max-h-[92vh] w-full max-w-[980px] overflow-y-auto rounded-t-[28px] bg-white shadow-pop sm:rounded-[28px] md:grid-cols-[1.05fr_1fr]"
+            className="relative grid max-h-[92vh] w-full max-w-[980px] overflow-y-auto rounded-t-[28px] bg-surface shadow-pop sm:rounded-[28px] md:grid-cols-[1.05fr_1fr]"
           >
             <button
               onClick={() => setQuick(null)}
               autoFocus
               aria-label="Close quick view"
-              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow-card transition hover:bg-ink hover:text-white"
+              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-surface text-ink shadow-card transition hover:bg-deep hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
@@ -167,7 +167,7 @@ function QuickView() {
                 alt={p.name}
                 className="product-shadow absolute inset-0 h-full w-full object-contain p-[10%]"
               />
-              <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-1.5 text-[11.5px] font-bold text-ink shadow-sm">
+              <span className="absolute left-5 top-5 rounded-full bg-surface px-3 py-1.5 text-[11.5px] font-bold text-ink shadow-sm">
                 Catalogue ref · {p.ref}
               </span>
             </div>
@@ -281,14 +281,14 @@ function QuoteDrawer() {
   };
 
   const field =
-    "mt-1.5 h-11 w-full rounded-xl border border-line bg-white px-3.5 text-[14px] text-ink placeholder:text-muted/70 transition focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-brand/10";
+    "mt-1.5 h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-[14px] text-ink placeholder:text-muted/70 transition focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-brand/10";
 
   return (
     <AnimatePresence>
       {drawer && (
         <div className="fixed inset-0 z-[70]">
           <motion.div
-            className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
+            className="absolute inset-0 bg-deep/50 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -302,7 +302,7 @@ function QuoteDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.4, ease: EASE }}
-            className="absolute inset-y-0 right-0 flex w-full max-w-[480px] flex-col bg-white shadow-pop"
+            className="absolute inset-y-0 right-0 flex w-full max-w-[480px] flex-col bg-surface shadow-pop"
           >
             <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
               <div>
@@ -313,7 +313,7 @@ function QuoteDrawer() {
                 onClick={() => setDrawer(false)}
                 autoFocus
                 aria-label="Close"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-soft text-ink transition hover:bg-ink hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-soft text-ink transition hover:bg-deep hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -321,7 +321,7 @@ function QuoteDrawer() {
 
             {sent ? (
               <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mint text-[#11632a]">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mint text-[#89dfac]">
                   <CheckCircle2 className="h-8 w-8" />
                 </span>
                 <p className="mt-5 text-[22px] font-extrabold text-ink">Thank you, {sent.name}!</p>
@@ -365,7 +365,7 @@ function QuoteDrawer() {
                             key={c.slug}
                             href={href(`/shop?cat=${c.slug}`)}
                             onClick={() => setDrawer(false)}
-                            className="rounded-full border border-line bg-white px-3 py-1.5 text-[12px] font-semibold text-ink hover:border-ink"
+                            className="rounded-full border border-line bg-surface px-3 py-1.5 text-[12px] font-semibold text-ink hover:border-ink"
                           >
                             {c.short}
                           </a>
@@ -490,7 +490,7 @@ function QuoteDrawer() {
                   </div>
                 </div>
 
-                <div className="space-y-2 border-t border-line bg-white px-5 py-4 sm:px-6">
+                <div className="space-y-2 border-t border-line bg-surface px-5 py-4 sm:px-6">
                   <Button type="submit" size="lg" className="w-full">
                     Submit enquiry <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Button>
@@ -520,7 +520,7 @@ function Toast() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="pointer-events-auto flex max-w-[460px] items-center gap-3 rounded-full bg-ink py-2 pl-2 pr-2 text-white shadow-pop"
+            className="pointer-events-auto flex max-w-[460px] items-center gap-3 rounded-full bg-deep py-2 pl-2 pr-2 text-white shadow-pop"
             role="status"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-wa text-[#073b1d]">
@@ -529,7 +529,7 @@ function Toast() {
             <span className="line-clamp-1 text-[13.5px] font-medium">{toast.msg}</span>
             <button
               onClick={() => setDrawer(true)}
-              className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-[12.5px] font-bold text-ink transition hover:bg-brand hover:text-white"
+              className="shrink-0 rounded-full bg-surface px-3.5 py-1.5 text-[12.5px] font-bold text-ink transition hover:bg-accent hover:text-white"
             >
               View list
             </button>
@@ -549,7 +549,7 @@ function WhatsAppFab() {
       aria-label="Chat with us on WhatsApp"
       className="group fixed bottom-5 right-5 z-[60] flex items-center gap-2"
     >
-      <span className="pointer-events-none hidden translate-x-2 rounded-full bg-white px-3.5 py-2 text-[13px] font-bold text-ink opacity-0 shadow-card transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block">
+      <span className="pointer-events-none hidden translate-x-2 rounded-full bg-surface px-3.5 py-2 text-[13px] font-bold text-ink opacity-0 shadow-card transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block">
         Chat with us
       </span>
       <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-wa text-white shadow-[0_14px_30px_-10px_rgba(37,211,102,0.8)] transition-transform group-hover:scale-105">

@@ -120,8 +120,8 @@ export function SectionHeading({
           href={href(link.to)}
           className={`group inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${
             dark
-              ? "border-white/20 text-white hover:border-white hover:bg-white hover:text-ink"
-              : "border-line text-ink hover:border-ink hover:bg-ink hover:text-white"
+              ? "border-white/20 text-white hover:border-white hover:bg-surface hover:text-ink"
+              : "border-line text-ink hover:border-ink hover:bg-deep hover:text-white"
           }`}
         >
           {link.label}
@@ -145,10 +145,10 @@ type BtnProps = {
 };
 
 const VARIANTS = {
-  primary: "bg-brand-700 text-white hover:bg-brand-800 shadow-[0_10px_24px_-10px_rgba(212,61,22,0.7)]",
-  dark: "bg-ink text-white hover:bg-ink-2",
-  outline: "border border-line bg-white text-ink hover:border-ink",
-  light: "bg-white text-ink hover:bg-brand-50",
+  primary: "bg-accent text-white hover:bg-[#095545] shadow-[0_10px_24px_-10px_rgba(6,102,85,0.6)]",
+  dark: "bg-deep text-white hover:bg-ink-2",
+  outline: "border border-line bg-surface text-ink hover:border-ink",
+  light: "bg-surface text-ink hover:bg-brand-50",
   wa: "bg-wa text-[#073b1d] hover:brightness-95",
 };
 const SIZES = {
@@ -198,8 +198,8 @@ export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) 
 
 export function SocialIcons({ className = "", light = false }: { className?: string; light?: boolean }) {
   const base = light
-    ? "bg-white/10 text-white hover:bg-brand hover:text-white"
-    : "bg-soft text-ink hover:bg-brand hover:text-white";
+    ? "bg-white/10 text-white hover:bg-accent hover:text-white"
+    : "bg-soft text-ink hover:bg-accent hover:text-white";
   const items = [
     {
       label: "Facebook",

@@ -68,14 +68,14 @@ function SearchBar({ onDone, className = "" }: { onDone?: () => void; className?
     <form
       onSubmit={submit}
       role="search"
-      className={`flex h-12 items-center rounded-full border border-line bg-soft px-1.5 transition focus-within:border-ink/25 focus-within:bg-white focus-within:shadow-card ${className}`}
+      className={`flex h-12 items-center rounded-full border border-line bg-soft px-1.5 transition focus-within:border-ink/25 focus-within:bg-surface focus-within:shadow-card ${className}`}
     >
       <div className="relative hidden shrink-0 sm:block">
         <select
           value={cat}
           onChange={(e) => setCat(e.target.value)}
           aria-label="Search within category"
-          className="h-9 max-w-[170px] cursor-pointer appearance-none truncate rounded-full bg-white pl-4 pr-9 text-[13px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)] focus:outline-none"
+          className="h-9 max-w-[170px] cursor-pointer appearance-none truncate rounded-full bg-surface pl-4 pr-9 text-[13px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)] focus:outline-none"
         >
           <option value="">All Categories</option>
           {CATEGORIES.map((c) => (
@@ -97,7 +97,7 @@ function SearchBar({ onDone, className = "" }: { onDone?: () => void; className?
       <button
         type="submit"
         aria-label="Search"
-        className="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-700 px-3 text-white transition hover:bg-brand-800 sm:px-4"
+        className="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-3 text-white transition hover:bg-[#095545] sm:px-4"
       >
         <Search className="h-4 w-4" />
         <span className="hidden text-[13px] font-semibold sm:inline">Search</span>
@@ -152,7 +152,7 @@ function CategoriesMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="true"
-        className="flex h-11 items-center gap-2.5 rounded-full bg-ink pl-4 pr-4 text-[14px] font-semibold text-white transition hover:bg-ink-2"
+        className="flex h-11 items-center gap-2.5 rounded-full bg-deep pl-4 pr-4 text-[14px] font-semibold text-white transition hover:bg-ink-2"
       >
         <LayoutGrid className="h-4 w-4 text-brand" />
         All Categories
@@ -162,7 +162,7 @@ function CategoriesMenu() {
       <AnimatePresence>
         {open && (
           <Panel>
-            <div className="grid w-[880px] grid-cols-[1fr_310px] overflow-hidden rounded-[28px] border border-line bg-white shadow-pop">
+            <div className="grid w-[880px] grid-cols-[1fr_310px] overflow-hidden rounded-[28px] border border-line bg-surface shadow-pop">
               <ul className="grid grid-cols-2 content-start gap-x-1 gap-y-0.5 p-4">
                 {CATEGORIES.map((c) => (
                   <li key={c.slug}>
@@ -197,7 +197,7 @@ function CategoriesMenu() {
                 ))}
               </ul>
               <div className="flex flex-col p-5" style={{ background: cat.bg }}>
-                <div className="r-tile overflow-hidden bg-white shadow-card">
+                <div className="r-tile overflow-hidden bg-surface shadow-card">
                   <img src={cat.tile} alt={cat.name} className="block w-full" />
                 </div>
                 <p className="mt-4 text-[13.5px] leading-relaxed text-ink/75">{cat.blurb}</p>
@@ -238,7 +238,7 @@ function SolutionsMenu({ active }: { active: boolean }) {
       <AnimatePresence>
         {open && (
           <Panel>
-            <div className="grid w-[560px] grid-cols-2 gap-2 rounded-[24px] border border-line bg-white p-3 shadow-pop">
+            <div className="grid w-[560px] grid-cols-2 gap-2 rounded-[24px] border border-line bg-surface p-3 shadow-pop">
               {SOLUTIONS.map((s) => (
                 <a
                   key={s.slug}
@@ -299,7 +299,7 @@ export default function Header({ route }: { route: Route }) {
   const QuoteBtn = (
     <button
       onClick={() => setDrawer(true)}
-      className="relative flex h-11 items-center gap-2 rounded-full border border-line bg-white px-3 text-ink transition hover:border-ink xl:px-4"
+      className="relative flex h-11 items-center gap-2 rounded-full border border-line bg-surface px-3 text-ink transition hover:border-ink xl:px-4"
       aria-label={`Open quote list, ${count} items`}
     >
       <ClipboardList className="h-5 w-5" />
@@ -311,7 +311,7 @@ export default function Header({ route }: { route: Route }) {
             initial={{ scale: 0.4, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.4, opacity: 0 }}
-            className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-700 px-1 text-[11px] font-bold text-white ring-2 ring-white tnum"
+            className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-white ring-2 ring-white tnum"
           >
             {count}
           </motion.span>
@@ -323,7 +323,7 @@ export default function Header({ route }: { route: Route }) {
   return (
     <>
       {/* top bar */}
-      <div className="bg-ink text-white/75">
+      <div className="bg-deep text-white/75">
         <Container className="flex h-10 items-center justify-between gap-4 text-[12.5px]">
           <p className="flex min-w-0 items-center gap-2 truncate">
             <Truck className="h-4 w-4 shrink-0 text-brand" />
@@ -347,7 +347,7 @@ export default function Header({ route }: { route: Route }) {
 
       {/* sticky header */}
       <header
-        className={`sticky top-0 z-40 bg-white/95 backdrop-blur-xl transition-shadow duration-300 ${
+        className={`sticky top-0 z-40 bg-surface/95 backdrop-blur-xl transition-shadow duration-300 ${
           scrolled ? "shadow-[0_8px_30px_-12px_rgba(19,19,22,0.18)]" : ""
         }`}
       >
@@ -381,7 +381,7 @@ export default function Header({ route }: { route: Route }) {
             </div>
             <button
               onClick={() => setMobile(true)}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-deep text-white lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -451,7 +451,7 @@ export default function Header({ route }: { route: Route }) {
         {mobile && (
           <div className="fixed inset-0 z-[60] lg:hidden">
             <motion.div
-              className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
+              className="absolute inset-0 bg-deep/50 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -462,7 +462,7 @@ export default function Header({ route }: { route: Route }) {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ duration: 0.35, ease: EASE }}
-              className="absolute inset-y-0 left-0 flex w-[88%] max-w-[380px] flex-col overflow-y-auto bg-white"
+              className="absolute inset-y-0 left-0 flex w-[88%] max-w-[380px] flex-col overflow-y-auto bg-surface"
             >
               <div className="flex items-center justify-between border-b border-line p-4">
                 <Logo compact />

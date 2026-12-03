@@ -24,15 +24,15 @@ function CategoryShowcase({ c }: { c: Category }) {
     } else setDrawer(true);
   };
   return (
-    <div className="overflow-hidden rounded-[28px] border border-line bg-white">
+    <div className="overflow-hidden rounded-[28px] border border-line bg-surface">
       <div className="grid md:grid-cols-[1.1fr_1fr]" style={{ background: c.bg }}>
         <div className="flex items-center p-5 sm:p-8">
-          <div className="r-tile w-full overflow-hidden bg-white shadow-lift">
+          <div className="r-tile w-full overflow-hidden bg-surface shadow-lift">
             <img src={c.tile} alt={c.name} className="block w-full" />
           </div>
         </div>
         <div className="flex flex-col p-6 sm:p-8 md:pl-2">
-          <span className="w-fit rounded-full bg-white px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.1em] text-ink">
+          <span className="w-fit rounded-full bg-surface px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.1em] text-ink">
             Catalogue on request
           </span>
           <h2 className="mt-4 text-[clamp(1.5rem,2.6vw,2.1rem)] font-extrabold leading-tight">{c.name}</h2>
@@ -41,7 +41,7 @@ function CategoryShowcase({ c }: { c: Category }) {
           <ul className="mt-3 space-y-2">
             {c.items.map((it) => (
               <li key={it} className="flex items-center gap-2.5 text-[14.5px] font-medium text-ink">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-surface">
                   <Check className="h-3 w-3 text-brand-700" />
                 </span>
                 {it}
@@ -84,7 +84,7 @@ function MiniTiles({ list, title }: { list: Category[]; title: string }) {
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
         {list.map((c) => (
           <a key={c.slug} href={href(`/shop?cat=${c.slug}`)} className="group block" aria-label={c.name}>
-            <div className="r-tile overflow-hidden bg-white transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lift">
+            <div className="r-tile overflow-hidden bg-surface transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lift">
               <img src={c.tile} alt={c.name} loading="lazy" className="block w-full" />
             </div>
           </a>
@@ -157,7 +157,7 @@ export default function Shop({ route }: { route: Route }) {
                   <a
                     href={href("/shop")}
                     className={`flex items-center justify-between rounded-xl px-3 py-2 text-[13.5px] font-semibold transition-colors ${
-                      !category ? "bg-ink text-white" : "text-body hover:bg-soft hover:text-ink"
+                      !category ? "bg-deep text-white" : "text-body hover:bg-soft hover:text-ink"
                     }`}
                   >
                     All products
@@ -171,7 +171,7 @@ export default function Shop({ route }: { route: Route }) {
                       <a
                         href={href(`/shop?cat=${c.slug}`)}
                         className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] font-semibold transition-colors ${
-                          on ? "bg-ink text-white" : "text-body hover:bg-soft hover:text-ink"
+                          on ? "bg-deep text-white" : "text-body hover:bg-soft hover:text-ink"
                         }`}
                       >
                         <span className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/10" style={{ background: c.bg }} />
@@ -186,7 +186,7 @@ export default function Shop({ route }: { route: Route }) {
               </ul>
             </div>
 
-            <div className="rounded-[24px] bg-ink p-6 text-white">
+            <div className="rounded-[24px] bg-deep p-6 text-white">
               <Headphones className="h-7 w-7 text-brand" />
               <p className="mt-4 text-[17px] font-extrabold leading-snug">Need help choosing?</p>
               <p className="mt-1.5 text-[13px] leading-relaxed text-white/65">
@@ -208,7 +208,7 @@ export default function Shop({ route }: { route: Route }) {
             <a
               href={href("/shop")}
               className={`shrink-0 rounded-full border px-4 py-2 text-[13px] font-semibold ${
-                !category ? "border-ink bg-ink text-white" : "border-line bg-white text-ink"
+                !category ? "border-ink bg-deep text-white" : "border-line bg-surface text-ink"
               }`}
             >
               All
@@ -218,7 +218,7 @@ export default function Shop({ route }: { route: Route }) {
                 key={c.slug}
                 href={href(`/shop?cat=${c.slug}`)}
                 className={`shrink-0 rounded-full border px-4 py-2 text-[13px] font-semibold ${
-                  category?.slug === c.slug ? "border-ink bg-ink text-white" : "border-line bg-white text-ink"
+                  category?.slug === c.slug ? "border-ink bg-deep text-white" : "border-line bg-surface text-ink"
                 }`}
               >
                 {c.short}
@@ -242,7 +242,7 @@ export default function Shop({ route }: { route: Route }) {
                       onClick={() => setParam("type", t)}
                       aria-pressed={type === t}
                       className={`h-9 shrink-0 rounded-full px-4 text-[13px] font-bold transition-colors ${
-                        type === t ? "bg-ink text-white" : "bg-soft text-body hover:text-ink"
+                        type === t ? "bg-deep text-white" : "bg-soft text-body hover:text-ink"
                       }`}
                     >
                       {t || "All types"}
@@ -258,7 +258,7 @@ export default function Shop({ route }: { route: Route }) {
                     <select
                       value={sort}
                       onChange={(e) => setParam("sort", e.target.value === "featured" ? "" : e.target.value)}
-                      className="h-10 cursor-pointer appearance-none rounded-full border border-line bg-white pl-4 pr-10 text-[13px] font-semibold text-ink focus:outline-none"
+                      className="h-10 cursor-pointer appearance-none rounded-full border border-line bg-surface pl-4 pr-10 text-[13px] font-semibold text-ink focus:outline-none"
                     >
                       <option value="featured">Sort: Featured</option>
                       <option value="az">Name: A → Z</option>
@@ -276,7 +276,7 @@ export default function Shop({ route }: { route: Route }) {
                     <button
                       onClick={() => setParam("q", "")}
                       aria-label="Clear search"
-                      className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-ink hover:bg-ink hover:text-white"
+                      className="flex h-6 w-6 items-center justify-center rounded-full bg-surface text-ink hover:bg-deep hover:text-white"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>

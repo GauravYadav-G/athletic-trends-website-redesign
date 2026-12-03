@@ -6,7 +6,7 @@ import { Button, Container, PageHero, SocialIcons, WhatsAppIcon } from "../compo
 export default function Contact() {
   const [sent, setSent] = useState(false);
   const field =
-    "mt-1.5 h-12 w-full rounded-xl border border-line bg-white px-4 text-[14.5px] text-ink placeholder:text-muted/70 transition focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-brand/10";
+    "mt-1.5 h-12 w-full rounded-xl border border-line bg-surface px-4 text-[14.5px] text-ink placeholder:text-muted/70 transition focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-brand/10";
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -62,7 +62,7 @@ export default function Contact() {
               </div>
             </div>
           ))}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] bg-ink p-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] bg-deep p-5">
             <div>
               <p className="text-[15px] font-bold text-white">Prefer WhatsApp?</p>
               <p className="text-[13px] text-white/60">Share photos of your site for a faster quote.</p>
@@ -77,10 +77,10 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="rounded-[28px] border border-line bg-white p-6 shadow-card sm:p-8">
+        <div className="rounded-[28px] border border-line bg-surface p-6 shadow-card sm:p-8">
           {sent ? (
             <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mint text-[#11632a]">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mint text-[#89dfac]">
                 <CheckCircle2 className="h-8 w-8" />
               </span>
               <p className="mt-5 text-[24px] font-extrabold text-ink">Message sent</p>

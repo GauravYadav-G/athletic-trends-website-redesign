@@ -41,7 +41,7 @@ export default function ProductPage({ slug }: { slug: string }) {
 
   return (
     <>
-      <div className="border-b border-line bg-white">
+      <div className="border-b border-line bg-surface">
         <Container className="flex flex-wrap items-center gap-1.5 py-4 text-[13px] font-medium text-muted">
           <a href={href("/")} className="hover:text-ink">
             Home
@@ -63,11 +63,11 @@ export default function ProductPage({ slug }: { slug: string }) {
         <div className="lg:sticky lg:top-[168px] lg:self-start">
           <div className="stage relative aspect-square overflow-hidden rounded-[32px]">
             <img src={p.image} alt={p.name} className="product-shadow absolute inset-0 h-full w-full object-contain p-[9%]" />
-            <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-1.5 text-[12px] font-bold text-ink shadow-sm">
+            <span className="absolute left-5 top-5 rounded-full bg-surface px-3 py-1.5 text-[12px] font-bold text-ink shadow-sm">
               {p.ref}
             </span>
             {p.users && (
-              <span className="absolute bottom-5 left-5 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[12px] font-semibold text-white">
+              <span className="absolute bottom-5 left-5 inline-flex items-center gap-1.5 rounded-full bg-deep px-3 py-1.5 text-[12px] font-semibold text-white">
                 <Users className="h-3.5 w-3.5" /> {p.users}
               </span>
             )}
@@ -97,7 +97,7 @@ export default function ProductPage({ slug }: { slug: string }) {
                 <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">Price</p>
                 <p className="text-[20px] font-extrabold text-ink">On request</p>
               </div>
-              <div className="ml-auto inline-flex items-center rounded-full border border-line bg-white">
+              <div className="ml-auto inline-flex items-center rounded-full border border-line bg-surface">
                 <button
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"

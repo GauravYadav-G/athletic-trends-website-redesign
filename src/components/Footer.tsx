@@ -29,10 +29,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-ink text-white/65">
+    <footer className="bg-deep text-white/65">
       <Container className="pt-14 lg:pt-16">
         {/* newsletter */}
-        <div className="relative overflow-hidden rounded-[28px] bg-brand px-6 py-8 sm:px-10 sm:py-10">
+        <div className="relative overflow-hidden rounded-[28px] bg-accent px-6 py-8 sm:px-10 sm:py-10">
           <span className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-white/15" />
           <span className="pointer-events-none absolute -bottom-28 right-40 h-56 w-56 rounded-full bg-white/10" />
           <div className="relative grid items-center gap-6 lg:grid-cols-[1fr_minmax(0,480px)]">
@@ -45,11 +45,11 @@ export default function Footer() {
               </p>
             </div>
             {ok ? (
-              <p className="flex h-14 items-center gap-3 rounded-full bg-white px-5 text-[14.5px] font-bold text-ink">
-                <Check className="h-5 w-5 text-[#11632a]" /> You're subscribed — thank you!
+              <p className="flex h-14 items-center gap-3 rounded-full bg-surface px-5 text-[14.5px] font-bold text-ink">
+                <Check className="h-5 w-5 text-[#89dfac]" /> You're subscribed — thank you!
               </p>
             ) : (
-              <form onSubmit={submit} className="flex h-14 items-center rounded-full bg-white p-1.5 shadow-[0_18px_40px_-18px_rgba(19,19,22,0.5)]">
+              <form onSubmit={submit} className="flex h-14 items-center rounded-full bg-surface p-1.5 shadow-[0_18px_40px_-18px_rgba(19,19,22,0.5)]">
                 <Mail className="ml-3 h-5 w-5 shrink-0 text-muted" />
                 <input
                   type="email"
@@ -62,7 +62,7 @@ export default function Footer() {
                 />
                 <button
                   type="submit"
-                  className="flex h-full shrink-0 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-bold text-white transition hover:bg-ink-2"
+                  className="flex h-full shrink-0 items-center gap-2 rounded-full bg-deep px-5 text-[14px] font-bold text-white transition hover:bg-ink-2"
                 >
                   <span className="hidden sm:inline">Subscribe</span>
                   <Send className="h-4 w-4" />

@@ -25,7 +25,7 @@ export default function SolutionsPage({ slug }: { slug?: string }) {
               href={href(`/solutions/${x.slug}`)}
               aria-current={x.slug === s.slug ? "page" : undefined}
               className={`flex shrink-0 items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-4 text-[14px] font-bold transition-colors ${
-                x.slug === s.slug ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"
+                x.slug === s.slug ? "border-ink bg-deep text-white" : "border-line bg-surface text-ink hover:border-ink"
               }`}
             >
               <img src={x.image} alt="" className="h-8 w-8 rounded-full object-cover" />
@@ -39,7 +39,7 @@ export default function SolutionsPage({ slug }: { slug?: string }) {
         <Reveal key={s.slug}>
           <div className="relative overflow-hidden rounded-[30px]">
             <img src={s.image} alt={s.title} className="aspect-[3/2] w-full object-cover" />
-            <span className="absolute left-5 top-5 rounded-full bg-white/95 px-3.5 py-1.5 text-[12.5px] font-bold text-ink">
+            <span className="absolute left-5 top-5 rounded-full bg-surface/95 px-3.5 py-1.5 text-[12.5px] font-bold text-ink">
               {s.label}
             </span>
           </div>
@@ -71,7 +71,7 @@ export default function SolutionsPage({ slug }: { slug?: string }) {
         </div>
       </Container>
 
-      <section className="bg-white pb-16">
+      <section className="bg-transparent pb-16">
         <Container>
           <SectionHeading
             eyebrow="Recommended equipment"
@@ -82,7 +82,7 @@ export default function SolutionsPage({ slug }: { slug?: string }) {
             {cats.map((c, i) => (
               <Reveal key={c.slug} delay={i * 0.05}>
                 <a href={href(`/shop?cat=${c.slug}`)} className="group block" aria-label={c.name}>
-                  <div className="r-tile overflow-hidden bg-white transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lift">
+                  <div className="r-tile overflow-hidden bg-surface transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lift">
                     <img src={c.tile} alt={c.name} loading="lazy" className="block w-full" />
                   </div>
                 </a>
