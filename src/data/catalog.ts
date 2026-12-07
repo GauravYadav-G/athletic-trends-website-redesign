@@ -1,23 +1,6 @@
+import catalogue from "./catalogue2025.json";
 import { RAW_PRODUCTS } from "./products.gen";
-import banner1 from "../assets/at/banner-1.webp";
-import banner2 from "../assets/at/banner-2.webp";
-import banner3 from "../assets/at/banner-3.webp";
-import logoImg from "../assets/at/logo.webp";
-
-const productImgs = import.meta.glob("../assets/at/p-*.webp", {
-  eager: true,
-  import: "default",
-}) as Record<string, string>;
-const catImgs = import.meta.glob("../assets/at/cat-*.webp", {
-  eager: true,
-  import: "default",
-}) as Record<string, string>;
-const solImgs = import.meta.glob("../assets/at/sol-*.webp", {
-  eager: true,
-  import: "default",
-}) as Record<string, string>;
-
-export const LOGO = logoImg;
+export const LOGO = "/at/logo.webp";
 
 /* ------------------------------------------------------------ contact */
 export const CONTACT = {
@@ -45,26 +28,26 @@ export const waLink = (text: string) =>
   `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
 
 /* ------------------------------------------------------------ banners */
-export const BANNERS = [
+const categoryBanners = [
   {
-    img: banner1,
+    img: "/at/banner-1.webp",
     alt: "Fun for kids — colourful multi play station with slides",
     cta: "Explore Multi Play Stations",
-    to: "/shop?cat=multi-play-stations",
+    category: "multi-play-stations",
     pos: { left: "8.5%", bottom: "8%" },
   },
   {
-    img: banner2,
+    img: "/at/banner-2.webp",
     alt: "Play beyond limits — inclusive wheelchair swing in a park",
     cta: "Explore Inclusive Play",
-    to: "/shop?cat=specially-abled-play",
+    category: "specially-abled-play",
     pos: { left: "63.5%", bottom: "8%" },
   },
   {
-    img: banner3,
+    img: "/at/banner-3.webp",
     alt: "Stay active together — children playing outdoors",
     cta: "Explore Outdoor Gyms",
-    to: "/shop?cat=outdoor-gym",
+    category: "outdoor-gym",
     pos: { left: "63.5%", bottom: "8%" },
   },
 ];
@@ -80,11 +63,525 @@ export type Product = {
   aka?: string;
   ref: string;
   description: string;
-  type: GymType;
+  type?: GymType;
   users?: string;
+  area?: string;
+  dimensions?: string;
+  safePlayArea?: string;
   focus: string;
   image: string;
-  category: "outdoor-gym";
+  category: string;
+  photos?: string[];
+};
+
+const CATALOGUE_META: Record<
+  string,
+  Partial<Pick<Product, "ref" | "area" | "dimensions" | "safePlayArea" | "users" | "focus" | "description" | "image" | "photos">>
+> = {
+  "double-arc-swing": {
+    ref: "AT-PG-01",
+    area: "L-9 × B-4 × H-7 Feet",
+    users: "2 seats",
+    focus: "Area: L-9 × B-4 × H-7 Feet",
+    description:
+      "Double Arc Swing built with heavy-duty powder-coated mild steel curved arch frames, coated swing chains, and dual contoured seats for public parks and schools. Dimensions: L-9 × B-4 × H-7 feet.",
+    image: "/at/p-double-arc-swing.jpg",
+  },
+  "a-type-double-swing": {
+    ref: "AT-PG-02",
+    area: "L-9 × B-4.5 × H-7 Feet",
+    users: "2 seats",
+    focus: "Area: L-9 × B-4.5 × H-7 Feet",
+    description:
+      "A Type Double Swing built with rigid A-frame powder-coated steel supports, flanged base plates, heavy-duty steel chains, and dual moulded seats for parks, schools, and societies. Dimensions: L-9 × B-4.5 × H-7 feet.",
+    image: "/at/p-a-type-double-swing.jpg",
+  },
+  "circular-swing": {
+    ref: "AT-PG-03",
+    area: "L-7 × B-5 × H-7 Feet",
+    users: "2 seats",
+    focus: "Area: L-7 × B-5 × H-7 Feet",
+    description:
+      "Circular Swing (A-type double face-to-face ring gondola swing) built with heavy-duty powder-coated steel A-frames, enclosed safety ring, and dual facing seats for schools and parks. Dimensions: L-7 × B-5 × H-7 feet.",
+    image: "/at/p-circular-swing.jpg",
+  },
+  "triple-swing": {
+    ref: "AT-PG-04",
+    area: "L-12 × B-3.5 × H-7 Feet",
+    users: "3 seats",
+    focus: "Area: L-12 × B-3.5 × H-7 Feet",
+    description:
+      "Triple Swing built with heavy-duty powder-coated tubular steel A-frame legs, flanged base plates, top crossbeam, steel suspension chains, and three contoured moulded swing seats. Dimensions: L-12 × B-3.5 × H-7 feet.",
+    image: "/at/p-triple-swing.jpg",
+  },
+  "t-swing": {
+    ref: "AT-PG-05",
+    area: "L-9 × B-3.5 × H-7 Feet",
+    users: "2 seats",
+    focus: "Area: L-9 × B-3.5 × H-7 Feet",
+    description:
+      "T Swing featuring a single central vertical support with horizontal top beam, fabricated in a powder-coated metal frame and fitted with 2 black rubber swing seats. Dimensions: L-9 × B-3.5 × H-7 feet.",
+    image: "/at/p-t-swing.jpg",
+  },
+  "basket-a-swing": {
+    ref: "AT-PG-06",
+    area: "L-9 × B-3.5 × H-7 Feet",
+    users: "Multi-user",
+    focus: "Area: L-9 × B-3.5 × H-7 Feet",
+    description:
+      "Basket A Swing built with a four-leg glossy red A-frame support, turquoise powder-coated top beam, and circular basket swing seat with black outer rim and yellow woven centre. Dimensions: L-9 × B-3.5 × H-7 feet.",
+    image: "/at/p-basket-a-swing.jpg",
+  },
+  "straight-slide": {
+    ref: "AT-PG-07",
+    area: "7 feet and 10 feet",
+    focus: "Size: 7 feet & 10 feet · Roto-moulded plastic",
+    description:
+      "Straight Slide crafted with a glossy blue roto-moulded plastic chute paired with a white powder-coated metal ladder, handrails, and support frame. Available in 7 feet and 10 feet sizes.",
+    image: "/at/p-straight-slide.jpg",
+  },
+  "wave-slide": {
+    ref: "AT-PG-08",
+    area: "8, 10 & 12 Feet",
+    focus: "Size: 8, 10 & 12 feet · Playground wave chute",
+    description:
+      "Wave Slide featuring a contoured multi-wave blue chute paired with powder-coated yellow steel safety rails, central support post, and non-slip red textured steps. Available in 8, 10, and 12 feet sizes.",
+    image: "/at/p-wave-slide.jpg",
+  },
+  "double-slide": {
+    ref: "AT-PG-09",
+    area: "7 feet and 9 feet",
+    users: "2 users",
+    focus: "Size: 7 feet & 9 feet · Roto-moulded plastic",
+    description:
+      "Double Slide built with dual glossy red roto-moulded plastic chutes, black powder-coated metal frame, lime-green metal safety railings, and metal staircase with anti-slip steps. Available in 7 feet and 9 feet sizes.",
+    image: "/at/p-double-slide.jpg",
+  },
+  "triple-straight-slide": {
+    ref: "AT-PG-10",
+    area: "7 Feet",
+    users: "3 users",
+    focus: "Size: 7 Feet · Roto-moulded plastic",
+    description:
+      "Triple Straight Slide built with three blue roto-moulded plastic chutes, metal support structure, green metal safety railings, and a dark anti-slip platform. Size: 7 feet.",
+    image: "/at/p-triple-straight-slide.jpg",
+  },
+  "joint-straight-slide": {
+    ref: "AT-PG-11",
+    area: "6.5, 8.5 & 10 Feet",
+    focus: "Size: 6.5, 8.5 & 10 feet · Roto-moulded plastic",
+    description:
+      "Joint Straight Slide featuring alternating red and yellow roto-moulded plastic sections, teal-green metal frame with safety handrails, metal steps, and blue central support post. Available in 6.5, 8.5, and 10 feet sizes.",
+    image: "/at/p-joint-straight-slide.jpg",
+  },
+  "triple-joint-slide": {
+    ref: "AT-PG-12",
+    area: "8.5 Feet",
+    users: "3 users",
+    focus: "Size: 8.5 feet · Three joined slide lanes",
+    description:
+      "Triple Joint Slide featuring three joined roto-moulded plastic lanes in red, blue, green, and yellow supported by a metal structure with green safety railings. Size: 8.5 feet.",
+    image: "/at/p-triple-joint-slide.jpg",
+  },
+  "jr-tunnel-slide": {
+    ref: "AT-PG-13",
+    area: "8 feet and 10 feet",
+    focus: "Size: 8 & 10 feet · Enclosed tunnel slide",
+    description:
+      "Jr. Tunnel Slide featuring a red, yellow, green, and blue enclosed roto-moulded plastic tunnel, elevated powder-coated blue metal platform, green safety railings, and access ladder. Available in 8 feet and 10 feet sizes.",
+    image: "/at/p-jr-tunnel-slide.jpg",
+  },
+  "sr-tunnel-slide": {
+    ref: "AT-PG-14",
+    area: "12 Feet",
+    focus: "Size: 12 Feet · Enclosed tunnel slide",
+    description:
+      "Sr. Tunnel Slide featuring a red, blue, yellow, and green roto-moulded plastic enclosed tunnel, powder-coated metal frame, elevated platform with safety railings, access ladder, and flared exit. Size: 12 feet.",
+    image: "/at/p-sr-tunnel-slide.jpg",
+  },
+  "tunnel-spiral-slide": {
+    ref: "AT-PG-15",
+    area: "5 Feet",
+    focus: "Size: 5 Feet · Enclosed spiral tunnel slide",
+    description:
+      "Tunnel Spiral Slide featuring a red, blue, green, yellow, and orange roto-moulded plastic spiral tunnel, blue powder-coated metal frame, elevated platform with green safety railings, access ladder, and flared blue exit. Size: 5 feet.",
+    image: "/at/p-tunnel-spiral-slide.jpg",
+  },
+  "spiral-slide": {
+    ref: "AT-PG-16",
+    area: "4 feet and 5 feet",
+    focus: "Size: 4 & 5 feet · Roto-moulded plastic",
+    description:
+      "Spiral Slide crafted with a glossy yellow roto-moulded plastic spiral chute, central support column, red powder-coated metal frame, elevated platform, safety handrails, and anti-slip ladder steps. Available in 4 feet and 5 feet sizes.",
+    image: "/at/p-spiral-slide.jpg",
+  },
+  "connected-spiral-slide": {
+    ref: "AT-PG-17",
+    area: "4, 5, 6 and 7 feet",
+    focus: "Size: 4, 5, 6 & 7 feet · Connected spiral slide",
+    description:
+      "Connected Spiral Slide featuring a blue-and-yellow plastic spiral chute, elevated connected platform, yellow safety railings, blue support posts, and an extended access ramp. Available in 4, 5, 6, and 7 feet sizes.",
+    image: "/at/p-connected-spiral-slide.jpg",
+  },
+  "frp-straight-slide": {
+    ref: "AT-PG-18",
+    area: "6, 8, 10 and 12 feet",
+    focus: "Size: 6, 8, 10 & 12 feet · FRP",
+    description:
+      "FRP Straight Slide crafted in fibreglass reinforced plastic (red/pink) with a green metal ladder structure and orange handrails with blue circular grip details. Available in 6, 8, 10, and 12 feet sizes.",
+    image: "/at/p-frp-straight-slide.jpg",
+  },
+  "frp-wave-slide": {
+    ref: "AT-PG-19",
+    area: "7, 8, 10 and 12 feet",
+    focus: "Size: 7, 8, 10 & 12 feet · FRP",
+    description:
+      "FRP Wave Slide featuring a glossy red wave-shaped fibreglass reinforced plastic chute, blue metal ladder, safety handrails, and central support post. Available in 7, 8, 10, and 12 feet sizes.",
+    image: "/at/p-frp-wave-slide.jpg",
+  },
+  "frp-spiral-slide": {
+    ref: "AT-PG-20",
+    area: "5 feet and 7.5 feet",
+    focus: "Size: 5 & 7.5 feet · FRP",
+    description:
+      "FRP Spiral Slide crafted in red and yellow fibreglass reinforced plastic with a curved spiral chute, powder-coated metal frame, elevated platform, safety railings, access ladder, and central support. Available in 5 feet and 7.5 feet sizes.",
+    image: "/at/p-frp-spiral-slide.jpg",
+  },
+  "frp-connected-slide": {
+    ref: "AT-PG-21",
+    area: "8, 10, 12 and 16 feet",
+    focus: "Size: 8, 10, 12 & 16 feet · FRP",
+    description:
+      "FRP Connected Slide crafted in red and yellow fibreglass reinforced plastic with a blue metal ladder, silver steps, and supporting metal posts. Available in 8, 10, 12, and 16 feet sizes.",
+    image: "/at/p-frp-connected-slide.jpg",
+  },
+  "frp-double-wave-slide": {
+    ref: "AT-PG-22",
+    area: "8, 10, 12 and 16 feet",
+    users: "2 users",
+    focus: "Size: 8, 10, 12 & 16 feet · FRP",
+    description:
+      "FRP Double Wave Slide featuring two parallel glossy blue fibreglass reinforced plastic wave chutes, a raised platform, dark-green metal support posts, safety railings, and access stairs. Available in 8, 10, 12, and 16 feet sizes.",
+    image: "/at/p-frp-double-wave-slide.jpg",
+  },
+  "roller-slide": {
+    ref: "AT-PG-23",
+    area: "8, 10 and 12 feet",
+    focus: "Size: 8, 10 & 12 feet · Playground roller slide",
+    description:
+      "Roller Slide featuring multicoloured cylindrical rollers, a blue powder-coated metal frame, metal steps with yellow safety handrails, and an elevated platform with supporting posts. Available in 8, 10, and 12 feet sizes.",
+    image: "/at/p-roller-slide.jpg",
+  },
+  "4-seater-seesaw": {
+    ref: "AT-PG-24",
+    area: "9.5 × 1.7 × 2.2 feet",
+    users: "4 seats",
+    focus: "Size: 9.5 × 1.7 × 2.2 feet · 4 seats",
+    description:
+      "4 Seater Seesaw featuring four yellow moulded plastic seats, a dark-green powder-coated metal beam, matching handles, and a central yellow pivot support. Size: 9.5 × 1.7 × 2.2 feet.",
+    image: "/at/p-4-seater-seesaw.jpg",
+  },
+  "2-seater-seesaw": {
+    ref: "AT-PG-25",
+    area: "7 × 1.7 × 2.2 feet",
+    users: "2 seats",
+    focus: "Size: 7 × 1.7 × 2.2 feet · 2 seats",
+    description:
+      "2 Seater Seesaw featuring a single straight brown powder-coated balance beam, red moulded seats, metal grip handles on both sides, and a dual-post central pivot support with base plates. Size: 7 × 1.7 × 2.2 feet.",
+    image: "/at/p-2-seater-seesaw.jpg",
+  },
+  "double-plank-4-seater-seesaw": {
+    ref: "AT-PG-26",
+    area: "7 × 2.8 × 2.2 Feet",
+    users: "4 seats",
+    focus: "Size: 7 × 2.8 × 2.2 Feet · 4 seats",
+    description:
+      "Double Plank 4 Seater Seesaw featuring two parallel independent green powder-coated planks, four red moulded seats, green metal safety handles, and central yellow pivot brackets with sturdy metal support bases. Size: 7 × 2.8 × 2.2 feet.",
+    image: "/at/p-double-plank-4-seater-seesaw.jpg",
+  },
+  "horse-seesaw": {
+    ref: "AT-PG-27",
+    area: "7 × 1.5 × 2.2 Feet",
+    users: "2 seats",
+    focus: "Size: 7 × 1.5 × 2.2 Feet · 2 seats",
+    description:
+      "Horse Seesaw featuring horse-shaped glossy moulded plastic seats (red with blue saddle and yellow with red saddle), brown powder-coated metal beam, metal safety grips, and central dual-post pivot structure. Size: 7 × 1.5 × 2.2 feet.",
+    image: "/at/p-horse-seesaw.jpg",
+  },
+  "duck-merry-go-round": {
+    ref: "AT-PG-28",
+    area: "5 × 5 × 2.5 feet",
+    users: "4 seats",
+    focus: "Size: 5 × 5 × 2.5 feet · 4 seats",
+    description:
+      "Duck Merry-Go-Round featuring four yellow duck-shaped moulded plastic seats with blue saddle details, red beaks, black handles, and a blue powder-coated circular metal frame with central rotating support. Size: 5 × 5 × 2.5 feet.",
+    image: "/at/p-duck-merry-go-round.jpg",
+  },
+  "revolving-platform": {
+    ref: "AT-PG-29",
+    area: "4 feet and 5 feet diameter",
+    users: "Multi-user",
+    focus: "Size: 4 ft & 5 ft diameter · Revolving deck",
+    description:
+      "Revolving Platform featuring a glossy red circular rotating powder-coated metal deck, lime-green tubular metal handrails, and a central rotating mechanism. Available in 4 feet and 5 feet diameters.",
+    image: "/at/p-revolving-platform.jpg",
+  },
+  "horse-merry-go-round": {
+    ref: "AT-PG-30",
+    area: "4 feet and 5 feet diameter",
+    users: "3 seats",
+    focus: "Size: 4 ft & 5 ft diameter · Horse seats",
+    description:
+      "Horse Merry-Go-Round featuring glossy yellow, red, and beige horse-shaped seats with blue saddle details, blue tubular metal safety handles, and a circular purple rotating platform. Available in 4 feet and 5 feet diameters.",
+    image: "/at/p-horse-merry-go-round.jpg",
+  },
+  "4-seater-merry-go-round": {
+    ref: "AT-PG-31",
+    area: "4 × 4 × 2.5 Feet",
+    users: "4 seats",
+    focus: "Size: 4 × 4 × 2.5 Feet · 4 seats",
+    description:
+      "4 Seater Merry-Go-Round featuring four red glossy moulded plastic seats, purple tubular metal safety rails, teal-green radial metal support structure, and a central rotating mechanism with bolted floor mounting. Size: 4 × 4 × 2.5 feet.",
+    image: "/at/p-4-seater-merry-go-round.jpg",
+  },
+  "6-seater-merry-go-round": {
+    ref: "AT-PG-32",
+    area: "5 × 5 × 2.5 Feet",
+    users: "6 seats",
+    focus: "Size: 5 × 5 × 2.5 Feet · 6 seats",
+    description:
+      "6 Seater Merry-Go-Round featuring alternating yellow and green moulded plastic seats, blue safety handles, a blue powder-coated radial frame, and a heavy-duty black central metal support. Size: 5 × 5 × 2.5 feet.",
+    image: "/at/p-6-seater-merry-go-round.jpg",
+  },
+  "net-climber": {
+    ref: "AT-PG-33",
+    area: "7 × 7.5 Feet",
+    focus: "Size: 7 × 7.5 Feet · Vertical rope-net climber",
+    description:
+      "Net Climber featuring interconnected horizontal and vertical ropes with red spherical junction connectors, heavy-duty brown and red powder-coated metal support posts, and bolted base plates. Size: 7 × 7.5 feet.",
+    image: "/at/p-net-climber.jpg",
+  },
+  "rock-climber": {
+    ref: "AT-PG-34",
+    area: "7 × 3 × 7.5 Feet",
+    focus: "Size: 7 × 3 × 7.5 Feet · A-frame double-sided",
+    description:
+      "Rock Climber featuring an A-frame double-sided climbing unit with a blue inclined climbing wall with moulded holds on one side and a rope-net climbing ladder with red connectors on the other, built on a blue powder-coated metal frame. Size: 7 × 3 × 7.5 feet.",
+    image: "/at/p-rock-climber.jpg",
+  },
+  "loop-rung": {
+    ref: "AT-PG-35",
+    area: "8 × 2.5 × 7.5 Feet",
+    focus: "Size: 8 × 2.5 × 7.5 Feet · Overhead monkey-bar",
+    description:
+      "Loop Rung featuring a green powder-coated overhead monkey-bar climbing frame, red suspended triangular loop grips, integrated metal side ladder rungs, and ground-fixed bolted base plates. Size: 8 × 2.5 × 7.5 feet.",
+    image: "/at/p-loop-rung.jpg",
+  },
+  "jungle-gym": {
+    image: "/at/p-jungle-gym.webp",
+    ref: "AT-PG-36",
+    area: "6 × 7.5 Feet",
+    focus: "Size: 6 × 7.5 Feet · Circular climbing frame",
+    description:
+      "A circular, multi-level climbing frame with red horizontal circular bars and vertical supports, a blue central metal pole with climbing grips, and orange curved tubular upper handles. Made of powder-coated metal with a glossy, multicolour outdoor-grade finish.",
+  },
+  "dome-climber": {
+    image: "/at/p-dome-climber.webp",
+    ref: "AT-PG-37",
+    area: "6 × 6 × 4 Feet",
+    focus: "Size: 6 × 6 × 4 Feet · Geodesic climbing dome",
+    description:
+      "A geodesic dome climbing frame made of heavy-duty red and blue metal tubing. Interconnected triangular climbing sections are joined by reinforced metal plates with bolted connections. The frame has a glossy outdoor-grade powder-coated finish.",
+  },
+  "monkey-bar": {
+    image: "/at/p-monkey-bar.webp",
+    ref: "AT-PG-38",
+    area: "8 × 2.5 × 7.5 Feet",
+    focus: "Size: 8 × 2.5 × 7.5 Feet · Overhead climbing ladder",
+    description:
+      "A rectangular overhead climbing ladder with horizontal rungs and side-access ladder steps. The metal frame has a glossy red powder-coated finish and mounts on four ground-fixed support plates.",
+  },
+  "snake-climber": {
+    image: "/at/p-snake-climber.webp",
+    ref: "AT-PG-39",
+    area: "8 × 2.5 × 4 Feet",
+    focus: "Size: 8 × 2.5 × 4 Feet · Climbing, balance and coordination",
+    description:
+      "A snake-shaped climbing frame with a continuous curved path of ladder-style rungs. The powder-coated metal frame has yellow curved upper rungs, a purple lower frame, two elevated end sections, and black central support legs. The glossy outdoor-grade finish is designed for outdoor use, and the frame gives children a place to practise climbing, balance and coordination.",
+  },
+  "horse-spring-rider": {
+    image: "/at/p-horse-spring-rider.webp",
+    ref: "AT-PG-40",
+    area: "2.5 × 1.5 × 3 Feet",
+    users: "1 seat",
+    focus: "Size: 2.5 × 1.5 × 3 Feet · Single-seater spring rider",
+    description:
+      "A single-seater horse-shaped rocking rider with a glossy bright yellow moulded plastic body, a blue moulded saddle, and blue tubular metal safety handles. A heavy-duty red metal coil spring connects the body to a black metal mounting plate with bolt holes.",
+  },
+  "duck-spring-rider": {
+    image: "/at/p-duck-spring-rider.webp",
+    ref: "AT-PG-41",
+    area: "2.5 × 1.5 × 3 Feet",
+    focus: "Size: 2.5 × 1.5 × 3 Feet · Duck-shaped spring rider",
+    description:
+      "A duck-shaped spring rider with a bright orange rotomoulded plastic body, red side handles, and a glossy, UV-resistant outdoor finish. A heavy-duty red metal coil spring connects the body to a stainless-steel mounting plate with bolt holes.",
+  },
+  "frog-spring-rider": {
+    image: "/at/p-frog-spring-rider.webp",
+    ref: "AT-PG-42",
+    area: "2.5 × 1.5 × 3 Feet",
+    focus: "Size: 2.5 × 1.5 × 3 Feet · Frog-shaped playground rider",
+    description:
+      "A frog-shaped playground rider with a bright lime-green moulded plastic body, an integrated overhead grip, large black-and-white eyes, and a glossy outdoor-grade finish. A black metal pedestal supports the body and connects to a heavy-duty metal mounting plate with bolt holes.",
+  },
+  "seahorse-spring-rider": {
+    image: "/at/p-seahorse-spring-rider.webp",
+    ref: "AT-PG-43",
+    area: "2.5 × 1.5 × 3 Feet",
+    focus: "Size: 2.5 × 1.5 × 3 Feet · Seahorse-shaped spring rider",
+    description:
+      "A seahorse-shaped spring rider with a bright yellow moulded plastic body, a red side grip, and a glossy outdoor-grade finish. A heavy-duty red metal coil spring connects the body to a black metal mounting plate with bolted fixtures.",
+  },
+  "puppy-spring-rider": {
+    image: "/at/p-puppy-spring-rider.webp",
+    ref: "AT-PG-44",
+    area: "2.5 × 1.5 × 3 Feet",
+    focus: "Size: 2.5 × 1.5 × 3 Feet · Puppy-shaped spring rider",
+    description:
+      "A puppy-shaped spring rider with a bright yellow moulded plastic body, black side-mounted hand grips, an integrated moulded saddle, and a glossy outdoor-grade finish. A heavy-duty brown metal coil spring connects the body to a dark brown square metal mounting plate secured with bolts.",
+  },
+  "tiger-spring-rider": {
+    image: "/at/p-tiger-spring-rider.webp",
+    ref: "AT-PG-45",
+    area: "2.5 × 1.5 × 3 Feet",
+    focus: "Size: 2.5 × 1.5 × 3 Feet · Tiger-shaped spring rider",
+    description:
+      "A tiger-shaped spring rider with an orange-red moulded plastic body, red side-mounted grips, an integrated moulded saddle, and a glossy outdoor-grade finish. A heavy-duty metal coil spring connects the body to a black square metal mounting plate secured with bolts.",
+  },
+  "fish-spring-rider": {
+    image: "/at/p-fish-spring-rider.webp",
+    ref: "AT-PG-46",
+    area: "2.5 × 1.5 × 3 Feet",
+    focus: "Size: 2.5 × 1.5 × 3 Feet · Fish-shaped spring rider",
+    description:
+      "A fish-shaped spring rider with a deep blue moulded plastic body, moulded fins and tail, a decorative eye, and a glossy outdoor-grade finish. A heavy-duty red metal coil spring connects the body to a square metal mounting plate secured with bolts.",
+  },
+  "car-spring-rider": {
+    image: "/at/p-car-spring-rider.webp",
+    ref: "AT-PG-47",
+    area: "2.5 × 1.5 × 3 Feet",
+    focus: "Size: 2.5 × 1.5 × 3 Feet · Car-shaped spring rider",
+    description:
+      "A car-shaped spring rider with a bright blue moulded plastic body, a red rear-mounted safety grip, four black moulded wheels, and a glossy outdoor-grade finish. A heavy-duty black metal coil spring connects the body to a black square metal mounting plate secured with bolts.",
+  },
+  "multi-play-station-ati-mps-01": {
+    dimensions: "12.5 × 6 × 9.5 ft",
+    safePlayArea: "14 × 8 ft",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-01-1.webp",
+      "/at/p-multi-play-station-ati-mps-01-2.webp",
+      "/at/p-multi-play-station-ati-mps-01-3.webp",
+      "/at/p-multi-play-station-ati-mps-01-4.webp",
+    ],
+  },
+  "multi-play-station-ati-mps-02": {
+    dimensions: "22.1 × 11.3 × 10.5 ft",
+    safePlayArea: "15 × 11.66 ft",
+    description:
+      "A multi-play station with a blue-and-green enclosed tube slide, a red spiral slide, a staircase with yellow railings, and palm, flower and butterfly decorations.",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-02-1.webp",
+      "/at/p-multi-play-station-ati-mps-02-2.webp",
+      "/at/p-multi-play-station-ati-mps-02-3.webp",
+      "/at/p-multi-play-station-ati-mps-02-4.webp",
+    ],
+  },
+  "multi-play-station-ati-mps-03": {
+    dimensions: "28.6 × 12.4 × 16.8 ft",
+    safePlayArea: "32 × 14 ft",
+    description:
+      "Two elevated play towers with decorative canopies and twin multicoloured wavy slides. The station features blue arched entrances, an orange climbing panel, and yellow safety railings.",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-03-1.webp",
+      "/at/p-multi-play-station-ati-mps-03-2.webp",
+      "/at/p-multi-play-station-ati-mps-03-3.webp",
+      "/at/p-multi-play-station-ati-mps-03-4.webp",
+    ],
+  },
+  "multi-play-station-ati-mps-04": {
+    dimensions: "10.55 × 7.94 × 9.84 ft",
+    safePlayArea: "13 × 10 ft",
+    description:
+      "An outdoor children’s play station with green moulded steps leading to a raised platform. A yellow arch opens onto a matching wavy slide. Red and yellow panels frame the platform, with a green palm and a red canopy above.",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-04-1.webp",
+      "/at/p-multi-play-station-ati-mps-04-2.webp",
+      "/at/p-multi-play-station-ati-mps-04-3.webp",
+      "/at/p-multi-play-station-ati-mps-04-4.webp",
+    ],
+  },
+  "multi-play-station-ati-mps-05": {
+    dimensions: "14.83 × 14.60 × 10.5 ft",
+    safePlayArea: "18 × 15 ft",
+    description:
+      "A multi-activity playground with a double-lane slide, two swing seats suspended on yellow chains, a yellow access ladder, and a tic-tac-toe panel. The cream frame is paired with red, blue and yellow plastic components.",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-05-1.webp",
+      "/at/p-multi-play-station-ati-mps-05-2.webp",
+      "/at/p-multi-play-station-ati-mps-05-3.webp",
+    ],
+  },
+  "multi-play-station-ati-mps-06": {
+    dimensions: "28 × 10.8 × 12.66 ft",
+    safePlayArea: "31 × 13 ft",
+    description:
+      "A multi-activity play station with a red spiral slide, a green double-lane slide, a blue single-lane slide, and two swings suspended on yellow chains. The raised platforms feature a staircase with yellow railings, a tic-tac-toe panel, a leafy canopy, and flower and palm decorations.",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-06-1.webp",
+      "/at/p-multi-play-station-ati-mps-06-2.webp",
+      "/at/p-multi-play-station-ati-mps-06-3.webp",
+    ],
+  },
+  "multi-play-station-ati-mps-07": {
+    dimensions: "13.52 × 6.49 × 9.84 ft",
+    safePlayArea: "15 × 9 ft",
+    description:
+      "An elevated brown play platform with yellow safety railings, a red double slide, and an orange character activity panel. A green palm canopy and a yellow decorative canopy sit above the platform, with blue, yellow and red spinning play elements alongside.",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-07-1.webp",
+      "/at/p-multi-play-station-ati-mps-07-2.webp",
+      "/at/p-multi-play-station-ati-mps-07-3.webp",
+    ],
+  },
+  "multi-play-station-ati-mps-08": {
+    dimensions: "23 × 11.15 × 10.5 ft",
+    safePlayArea: "25 × 12 ft",
+    description:
+      "A green staircase leads to elevated brown play platforms linked by a yellow fish-themed bridge. The station features a multicoloured tube slide, an orange double slide, a palm canopy, and flower and bee decorations.",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-08-1.webp",
+      "/at/p-multi-play-station-ati-mps-08-2.webp",
+      "/at/p-multi-play-station-ati-mps-08-3.webp",
+    ],
+  },
+  "multi-play-station-ati-mps-09": {
+    dimensions: "24 × 21 × 16.5 ft",
+    safePlayArea: "26 × 24 ft",
+    description:
+      "A covered play tower with a green roof, a staircase with yellow railings, and green moulded steps. The station includes a multicoloured open slide, a green-and-yellow enclosed spiral slide, a yellow double slide, and an orange character panel.",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-09-1.webp",
+      "/at/p-multi-play-station-ati-mps-09-2.webp",
+      "/at/p-multi-play-station-ati-mps-09-3.webp",
+    ],
+  },
+  "multi-play-station-ati-mps-10": {
+    dimensions: "27 × 24 × 17 ft",
+    safePlayArea: "30 × 27 ft",
+    description:
+      "A multilevel play tower with a green-and-yellow canopy and a staircase with yellow railings. The station includes an orange open slide, an orange-and-yellow enclosed spiral slide, a green-and-yellow open slide, character panels, and a row of suspended stepping pods.",
+    image: "/at/p-multi-play-station-ati-mps-10.webp",
+  },
 };
 
 const META: Record<string, { type: GymType; users?: string; focus: string }> = {
@@ -106,7 +603,7 @@ const META: Record<string, { type: GymType; users?: string; focus: string }> = {
   "outdoor-double-air-walker-surfboard-station-2": { type: "Cardio", users: "2 users", focus: "Low-impact cardio · Lower body" },
 };
 
-export const PRODUCTS: Product[] = RAW_PRODUCTS.map((r) => {
+const originalProducts: Product[] = RAW_PRODUCTS.map((r) => {
   const [title, ...rest] = r.name.split("/").map((s) => s.trim());
   const meta = META[r.slug] ?? { type: "Strength" as GymType, focus: "" };
   return {
@@ -119,10 +616,46 @@ export const PRODUCTS: Product[] = RAW_PRODUCTS.map((r) => {
     type: meta.type,
     users: meta.users,
     focus: meta.focus,
-    image: productImgs[`../assets/at/p-${r.slug}.webp`],
+    image: `/at/p-${r.slug}.webp`,
     category: "outdoor-gym",
   };
 });
+
+const catalogueProducts: Product[] = catalogue.map(item => {
+  const original = originalProducts.find(product => product.slug === item.slug);
+  const photos = item.photos.map(id => `/catalogue-2025/${id}.webp`);
+  if (original) {
+    return {
+      ...original,
+      name: item.name,
+      title: item.name,
+      aka: original.name,
+      photos: [original.image, ...photos],
+    };
+  }
+  const meta = CATALOGUE_META[item.slug];
+  const gallery = meta?.photos ?? (meta?.image ? [meta.image] : photos);
+  return {
+    slug: item.slug,
+    name: item.name,
+    title: item.name,
+    category: item.category,
+    ref: meta?.ref ?? item.name.match(/ATI-[A-Z]+-\d+/)?.[0] ?? `ATI 2025 · p. ${item.page}`,
+    description: meta?.description ?? "",
+    users: meta?.users,
+    area: meta?.area,
+    dimensions: meta?.dimensions,
+    safePlayArea: meta?.safePlayArea,
+    focus: meta?.focus ?? "",
+    image: gallery[0],
+    photos: gallery,
+  };
+});
+
+export const PRODUCTS = [
+  ...originalProducts.map(original => catalogueProducts.find(item => item.slug === original.slug) ?? original),
+  ...catalogueProducts.filter(item => !originalProducts.some(original => original.slug === item.slug)),
+];
 
 export const productBySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 
@@ -135,12 +668,12 @@ export type Category = {
   items: string[];
   bg: string;
   tile: string;
-  hasProducts?: boolean;
+  productCount: number;
 };
 
-const tile = (n: number) => catImgs[`../assets/at/cat-${String(n).padStart(2, "0")}.webp`];
+const tile = (n: number) => `/at/cat-${String(n).padStart(2, "0")}.webp`;
 
-export const CATEGORIES: Category[] = [
+const categoryDefinitions = [
   {
     slug: "outdoor-gym",
     name: "Outdoor Gym Equipments",
@@ -149,7 +682,6 @@ export const CATEGORIES: Category[] = [
     items: ["Air walkers & ski walkers", "Chest, leg & lat press stations", "Shoulder wheels & twisters", "Horse riders & rowers"],
     bg: "var(--color-mint)",
     tile: tile(1),
-    hasProducts: true,
   },
   {
     slug: "multi-play-stations",
@@ -270,6 +802,22 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
+const productCounts = new Map<string, number>();
+for (const product of PRODUCTS) {
+  productCounts.set(product.category, (productCounts.get(product.category) ?? 0) + 1);
+}
+
+export const CATEGORIES: Category[] = categoryDefinitions
+  .map(category => ({ ...category, productCount: productCounts.get(category.slug) ?? 0 }))
+  .filter(category => category.productCount > 0);
+
+export const BANNERS = categoryBanners
+  .filter(banner => productCounts.has(banner.category))
+  .map(banner => ({ ...banner, to: `/shop?cat=${banner.category}` }));
+
+export const savedCategoryBySlug = (slug: string) =>
+  categoryDefinitions.find(category => category.slug === slug);
+
 export const categoryBySlug = (slug: string | null | undefined) =>
   CATEGORIES.find((c) => c.slug === slug);
 
@@ -292,7 +840,7 @@ export const SOLUTIONS: Solution[] = [
     blurb:
       "Weatherproof stations for municipal parks, walking tracks and green spaces — engineered for heavy daily use by every age group.",
     points: ["Multi-station outdoor gym layouts", "Playgrounds, swings & benches", "Safety flooring & dustbins"],
-    image: solImgs["../assets/at/sol-parks.webp"],
+    image: "/at/solution-photo-parks.webp",
     cats: ["outdoor-gym", "playground-equipment", "family-swings", "park-benches", "flooring", "dustbins"],
   },
   {
@@ -302,7 +850,7 @@ export const SOLUTIONS: Solution[] = [
     blurb:
       "Multi play stations, climbing walls and sensory play — designed with rounded edges and non-slip surfaces so children can play with confidence.",
     points: ["Age-appropriate play stations", "Climbing & sensory play", "Indoor & soft play zones"],
-    image: solImgs["../assets/at/sol-schools.webp"],
+    image: "/at/solution-photo-schools.webp",
     cats: ["multi-play-stations", "playground-equipment", "climbing-walls", "sensory-musical", "soft-play", "flooring"],
   },
   {
@@ -312,7 +860,7 @@ export const SOLUTIONS: Solution[] = [
     blurb:
       "Wheelchair-accessible gyms, rehabilitation-friendly stations and CrossFit rigs for hospitals, universities, corporates and government bodies.",
     points: ["Specially abled outdoor gyms", "Inclusive playground items", "Functional training rigs"],
-    image: solImgs["../assets/at/sol-institutions.webp"],
+    image: "/at/solution-photo-institutions.webp",
     cats: ["specially-abled-gym", "specially-abled-play", "outdoor-gym", "crossfit-rigs", "park-benches", "flooring"],
   },
   {
@@ -322,7 +870,7 @@ export const SOLUTIONS: Solution[] = [
     blurb:
       "Complete outdoor gym and kids' play zones for residential societies, townships and builders — from layout and manufacturing through to installation.",
     points: ["Society gym & play zones", "Clubhouse indoor play", "Turnkey layout to installation"],
-    image: solImgs["../assets/at/sol-communities.webp"],
+    image: "/at/solution-photo-communities.webp",
     cats: ["outdoor-gym", "multi-play-stations", "family-swings", "indoor-play", "park-benches", "flooring"],
   },
 ];

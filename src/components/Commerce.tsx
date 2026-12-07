@@ -1,5 +1,6 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { memo, useEffect, useState, type FormEvent } from "react";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowRight,
   Check,
@@ -19,18 +20,18 @@ import {
   CATEGORIES,
   CONTACT,
   categoryBySlug,
+  savedCategoryBySlug,
   productBySlug,
   waLink,
   type Product,
 } from "../data/catalog";
-import { href } from "../lib/router";
-import { useStore } from "../lib/store";
+import { useInQuote, useQuickState, useStore, useStoreActions, useToastState } from "../lib/store";
 import { Button, EASE, WhatsAppIcon } from "./ui";
 
 /* ============================================================ product card */
-export function ProductCard({ p }: { p: Product }) {
-  const { has, add, notify, setQuick, setDrawer } = useStore();
-  const inQuote = has(p.slug);
+export const ProductCard = memo(function ProductCard({ p }: { p: Product }) {
+  const { add, notify, setQuick, setDrawer } = useStoreActions();
+  const inQuote = useInQuote(p.slug);
 
   const onAdd = () => {
     if (inQuote) return setDrawer(true);
@@ -39,17 +40,18 @@ export function ProductCard({ p }: { p: Product }) {
   };
 
   return (
-    <article className="group relative flex h-full flex-col rounded-[24px] border border-line bg-surface p-2 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-lift">
+    <article className="product-card group relative flex h-full flex-col rounded-[24px] border border-line bg-surface p-2 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-transparent hover:shadow-lift">
       <div className="stage relative aspect-square overflow-hidden rounded-[18px]">
-        <a href={href(`/product/${p.slug}`)} aria-label={p.name} className="absolute inset-0 z-[1]" />
+        <Link href={`/product/${p.slug}`} aria-label={p.name} className="absolute inset-0 z-[1]" />
         <img
           src={p.image}
           alt={p.name}
           loading="lazy"
-          className="product-shadow absolute inset-0 h-full w-full object-contain p-[11%] transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-contain p-[11%] mix-blend-multiply transition-transform duration-300 ease-out group-hover:scale-[1.06]"
         />
         <span className="absolute left-3 top-3 z-[2] rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-bold text-ink shadow-sm">
-          {p.type}
+          {p.type ?? categoryBySlug(p.category)?.short}
         </span>
         {p.users && (
           <span className="absolute bottom-3 left-3 z-[2] inline-flex items-center gap-1 rounded-full bg-deep/85 px-2.5 py-1 text-[11px] font-semibold text-white">
@@ -57,7 +59,7 @@ export function ProductCard({ p }: { p: Product }) {
             {p.users}
           </span>
         )}
-        <div className="absolute right-3 top-3 z-[2] flex flex-col gap-2 transition-all duration-300 lg:translate-x-3 lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 lg:group-focus-within:translate-x-0 lg:group-focus-within:opacity-100">
+        <div className="absolute right-3 top-3 z-[2] flex flex-col gap-2 transition-[transform,opacity] duration-200 lg:translate-x-3 lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 lg:group-focus-within:translate-x-0 lg:group-focus-within:opacity-100">
           <button
             onClick={() => setQuick(p.slug)}
             aria-label={`Quick view: ${p.title}`}
@@ -72,14 +74,14 @@ export function ProductCard({ p }: { p: Product }) {
             rel="noreferrer"
             aria-label={`Enquire on WhatsApp: ${p.title}`}
             title="Enquire on WhatsApp"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-surface text-[#89dfac] shadow-card transition hover:bg-wa hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-surface text-[#286343] shadow-card transition hover:bg-wa hover:text-white"
           >
             <WhatsAppIcon className="h-4 w-4" />
           </a>
         </div>
         <button
           onClick={() => setQuick(p.slug)}
-          className="absolute inset-x-3 bottom-3 z-[2] hidden h-9 items-center justify-center gap-2 rounded-full bg-surface/95 text-[12.5px] font-bold text-ink opacity-0 shadow-card transition-all duration-300 hover:bg-deep hover:text-white lg:flex lg:translate-y-2 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
+          className="absolute inset-x-3 bottom-3 z-[2] hidden h-9 items-center justify-center gap-2 rounded-full bg-surface/95 text-[12.5px] font-bold text-ink opacity-0 shadow-card transition-[transform,opacity,background-color,color] duration-200 hover:bg-deep hover:text-white lg:flex lg:translate-y-2 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
         >
           <Eye className="h-4 w-4" /> Quick view
         </button>
@@ -88,20 +90,20 @@ export function ProductCard({ p }: { p: Product }) {
       <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-4">
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-700">
           {p.ref}
-          <span className="hidden sm:inline"> · Outdoor Gym</span>
+          <span className="hidden sm:inline"> · {categoryBySlug(p.category)?.short}</span>
         </p>
         <h3 className="mt-1.5 text-[15.5px] font-bold leading-snug text-ink">
-          <a href={href(`/product/${p.slug}`)} className="transition-colors hover:text-brand-700">
+          <Link href={`/product/${p.slug}`} className="transition-colors hover:text-brand-700">
             {p.title}
-          </a>
+          </Link>
         </h3>
         <p className="mt-1 line-clamp-1 text-[12.5px] text-muted">{p.aka ? `Also: ${p.aka}` : p.focus}</p>
         <div className="mt-auto flex flex-col items-stretch gap-2 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-[12px] font-semibold text-muted sm:text-[12.5px]">Price on request</span>
           <button
             onClick={onAdd}
-            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-bold transition-all ${
-              inQuote ? "bg-mint text-[#89dfac] hover:bg-mint" : "bg-deep text-white hover:bg-accent"
+            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-bold transition-colors ${
+              inQuote ? "bg-mint text-[#286343] hover:bg-mint" : "bg-deep text-white hover:bg-accent"
             }`}
           >
             {inQuote ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
@@ -111,7 +113,7 @@ export function ProductCard({ p }: { p: Product }) {
       </div>
     </article>
   );
-}
+});
 
 /* ================================================================ perks */
 export const PERKS = [
@@ -121,9 +123,32 @@ export const PERKS = [
 ];
 
 /* ============================================================= quick view */
+const MODAL_BACKDROP = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
+  transition: { duration: 0.22, ease: EASE },
+};
+
+const MODAL_PANEL = {
+  initial: { opacity: 0, y: 16, scale: 0.975 },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  exit: { opacity: 0, y: 10, scale: 0.985 },
+  transition: { duration: 0.28, ease: EASE },
+};
+
 function QuickView() {
-  const { quick, setQuick, add, has, notify, setDrawer } = useStore();
+  const [quick, setQuick] = useQuickState();
+  const { add, notify, setDrawer } = useStoreActions();
+  const inQuote = useInQuote(quick ?? "");
   const p = quick ? productBySlug(quick) : undefined;
+  const [photo, setPhoto] = useState(0);
+  const [qty, setQty] = useState(1);
+
+  useEffect(() => {
+    setPhoto(0);
+    setQty(1);
+  }, [quick]);
 
   useEffect(() => {
     if (!quick) return;
@@ -132,100 +157,201 @@ function QuickView() {
     return () => window.removeEventListener("keydown", on);
   }, [quick, setQuick]);
 
+  const photos = p ? (p.photos?.length ? p.photos : [p.image]) : [];
+  const activePhoto = photos[photo] ?? p?.image ?? "";
+  const category = p ? categoryBySlug(p.category) : undefined;
+  const summaryText = p
+    ? p.description ||
+      `Commercial outdoor unit fabricated in powder-coated mild steel for ${category?.short.toLowerCase() ?? "public park"} installations.`
+    : "";
+  const metaLine = [category?.short, p?.type, p?.users].filter(Boolean).join("  ·  ");
+
   return (
     <AnimatePresence>
       {p && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6">
-          <motion.div
-            className="absolute inset-0 bg-deep/55 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+        <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6 md:p-10">
+          <m.div
+            className="absolute inset-0 bg-deep/65 backdrop-blur-[4px]"
+            {...MODAL_BACKDROP}
             onClick={() => setQuick(null)}
           />
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-label={p.name}
-            initial={{ opacity: 0, y: 40, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 40, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            className="relative grid max-h-[92vh] w-full max-w-[980px] overflow-y-auto rounded-t-[28px] bg-surface shadow-pop sm:rounded-[28px] md:grid-cols-[1.05fr_1fr]"
+            data-testid="quickview-modal"
+            {...MODAL_PANEL}
+            className="relative grid max-h-[min(90vh,680px)] w-full max-w-[940px] overflow-hidden rounded-t-[24px] border border-line/70 bg-surface shadow-pop sm:rounded-[24px] md:grid-cols-[1.02fr_1fr]"
           >
             <button
+              type="button"
               onClick={() => setQuick(null)}
               autoFocus
               aria-label="Close quick view"
-              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-surface text-ink shadow-card transition hover:bg-deep hover:text-white"
+              data-testid="quickview-close"
+              className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface/95 text-ink transition hover:border-deep hover:bg-deep hover:text-white"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
-            <div className="stage relative aspect-[4/3] md:aspect-auto md:min-h-[540px]">
-              <img
-                src={p.image}
-                alt={p.name}
-                className="product-shadow absolute inset-0 h-full w-full object-contain p-[10%]"
-              />
-              <span className="absolute left-5 top-5 rounded-full bg-surface px-3 py-1.5 text-[11.5px] font-bold text-ink shadow-sm">
-                Catalogue ref · {p.ref}
-              </span>
-            </div>
-            <div className="flex flex-col p-6 sm:p-8">
-              <div className="flex flex-wrap gap-2">
-                <span className="rounded-full bg-brand-50 px-3 py-1 text-[12px] font-bold text-brand-800">Outdoor Gym</span>
-                <span className="rounded-full bg-soft px-3 py-1 text-[12px] font-bold text-ink">{p.type}</span>
-                {p.users && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-soft px-3 py-1 text-[12px] font-bold text-ink">
-                    <Users className="h-3.5 w-3.5" /> {p.users}
+
+            {/* Gallery Stage (Left column) */}
+            <div className="relative flex flex-col justify-between bg-gradient-to-b from-[#faf7f1] to-[#f1ebe0] p-6 sm:p-7 md:min-h-[520px]">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
+                  REF · {p.ref}
+                </span>
+                {photos.length > 1 && (
+                  <span className="text-[11px] font-semibold tracking-[0.12em] text-muted tnum">
+                    0{photo + 1} / 0{photos.length}
                   </span>
                 )}
               </div>
-              <h2 className="mt-4 text-[clamp(1.4rem,2.4vw,1.9rem)] font-extrabold leading-tight">{p.title}</h2>
-              {p.aka && <p className="mt-1.5 text-[14px] font-medium text-muted">Also known as {p.aka}</p>}
-              <p className="mt-4 text-[14.5px] leading-relaxed text-body">{p.description}</p>
-              <p className="mt-4 text-[13px] font-semibold text-ink">
-                <span className="text-muted">Focus:</span> {p.focus}
-              </p>
-              <ul className="mt-5 space-y-2 border-t border-line pt-5">
-                {PERKS.map(({ icon: I, text }) => (
-                  <li key={text} className="flex items-center gap-2.5 text-[13.5px] text-ink">
-                    <I className="h-4 w-4 text-brand-700" /> {text}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto flex flex-col gap-2.5 pt-7 sm:flex-row">
-                <Button
-                  className="flex-1"
-                  onClick={() => {
-                    if (!has(p.slug)) {
-                      add(p.slug, "product");
-                      notify(`${p.title} added to your quote list`);
-                    }
-                    setQuick(null);
-                    setDrawer(true);
-                  }}
-                >
-                  <ClipboardList className="h-4 w-4" /> {has(p.slug) ? "View quote list" : "Add to quote"}
-                </Button>
-                <Button
-                  variant="wa"
-                  className="flex-1"
-                  external={waLink(`Hello Athletic Trends, please share a quotation for the ${p.name} (${p.ref}).`)}
-                >
-                  <WhatsAppIcon className="h-4 w-4" /> WhatsApp
-                </Button>
+
+              <div className="relative my-4 flex aspect-[4/3] w-full items-center justify-center md:flex-1">
+                <m.img
+                  key={activePhoto}
+                  src={activePhoto}
+                  alt={`${p.name} view ${photo + 1}`}
+                  decoding="async"
+                  initial={{ opacity: 0.35, scale: 0.985 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.24, ease: EASE }}
+                  className="max-h-full max-w-full object-contain p-2 mix-blend-multiply transition-transform duration-500 hover:scale-[1.04] sm:p-4"
+                />
               </div>
-              <a
-                href={href(`/product/${p.slug}`)}
-                onClick={() => setQuick(null)}
-                className="group mt-4 inline-flex items-center gap-1.5 self-start text-[13.5px] font-bold text-ink"
-              >
-                View full details
-                <ArrowRight className="h-4 w-4 text-brand-700 transition-transform group-hover:translate-x-1" />
-              </a>
+
+              {photos.length > 1 ? (
+                <div className="flex items-center gap-2 pt-2">
+                  {photos.map((src, idx) => (
+                    <button
+                      key={`${src}-${idx}`}
+                      type="button"
+                      onClick={() => setPhoto(idx)}
+                      aria-label={`View angle ${idx + 1}`}
+                      className={`relative h-12 w-12 overflow-hidden rounded-xl border bg-surface p-1 transition ${
+                        photo === idx
+                          ? "border-deep ring-1 ring-deep"
+                          : "border-line/80 opacity-70 hover:opacity-100"
+                      }`}
+                    >
+                      <img src={src} alt="" className="h-full w-full object-contain" />
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 text-[11px] font-medium tracking-[0.04em] text-muted">
+                  <ShieldCheck className="h-3.5 w-3.5 text-brand-700" />
+                  <span>Powder-coated steel · Commercial specification</span>
+                </div>
+              )}
             </div>
-          </motion.div>
+
+            {/* Editorial Specs & Actions (Right column) */}
+            <div className="flex min-h-0 flex-col overflow-y-auto bg-surface p-6 sm:p-8">
+              <p className="pr-8 text-[11px] font-bold uppercase tracking-[0.15em] text-brand-700">
+                {metaLine}
+              </p>
+
+              <h2 className="mt-3 text-[clamp(1.4rem,2.1vw,1.82rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+                {p.title}
+              </h2>
+              {p.aka && (
+                <p className="mt-1.5 text-[13px] font-medium text-muted">Also known as {p.aka}</p>
+              )}
+
+              <p className="mt-4 text-[14px] leading-[1.6] text-body">{summaryText}</p>
+
+              <dl className="mt-6 divide-y divide-line/70 border-y border-line/80 text-[12.5px]">
+                {p.area && (
+                  <div className="flex items-baseline justify-between gap-4 py-2.5">
+                    <dt className="font-medium text-muted">Area</dt>
+                    <dd className="text-right font-semibold text-ink">{p.area}</dd>
+                  </div>
+                )}
+                <div className="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt className="font-medium text-muted">Application</dt>
+                  <dd className="text-right font-semibold text-ink">{p.focus || p.type || "Public parks & campuses"}</dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt className="font-medium text-muted">Dispatch</dt>
+                  <dd className="text-right font-semibold text-ink">Pan-India & export</dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt className="font-medium text-muted">Pricing</dt>
+                  <dd className="text-right font-semibold text-ink">Factory direct on quote</dd>
+                </div>
+              </dl>
+
+              <div className="mt-auto pt-6">
+                <div className="flex items-center gap-2.5">
+                  {!inQuote && (
+                    <div
+                      className="inline-flex h-12 shrink-0 items-center rounded-full border border-line bg-soft/60 px-1"
+                      aria-label="Quantity"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setQty((n) => Math.max(1, n - 1))}
+                        aria-label="Decrease quantity"
+                        className="flex h-9 w-8 items-center justify-center rounded-full text-ink transition hover:bg-surface"
+                      >
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
+                      <span data-testid="quickview-qty" className="w-7 text-center text-[13.5px] font-bold text-ink tnum">
+                        {qty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setQty((n) => Math.min(999, n + 1))}
+                        aria-label="Increase quantity"
+                        className="flex h-9 w-8 items-center justify-center rounded-full text-ink transition hover:bg-surface"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    data-testid="quickview-add"
+                    onClick={() => {
+                      if (!inQuote) {
+                        add(p.slug, "product", qty);
+                        notify(`${qty} × ${p.title} added to your quote list`);
+                      }
+                      setQuick(null);
+                      setDrawer(true);
+                    }}
+                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-deep px-5 text-[14px] font-semibold text-white transition hover:bg-ink-2 active:scale-[0.98]"
+                  >
+                    <ClipboardList className="h-4 w-4" />
+                    <span>{inQuote ? "View quote list" : "Add to quote"}</span>
+                  </button>
+                </div>
+
+                <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-line/60 pt-3.5 text-[13px]">
+                  <a
+                    href={waLink(`Hello Athletic Trends, please share a quotation for ${qty} × ${p.name} (${p.ref}).`)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-ink transition hover:text-brand-700"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 text-wa" />
+                    <span>WhatsApp quote</span>
+                  </a>
+
+                  <Link
+                    href={`/product/${p.slug}`}
+                    onClick={() => setQuick(null)}
+                    className="group inline-flex items-center gap-1 font-semibold text-muted transition hover:text-ink"
+                  >
+                    <span>Full specifications</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>
@@ -240,7 +366,7 @@ function lineFor(id: string, kind: "product" | "category", qty: number) {
     const p = productBySlug(id);
     return p ? `• ${qty} × ${p.name} (${p.ref})` : null;
   }
-  const c = categoryBySlug(id);
+  const c = savedCategoryBySlug(id);
   return c ? `• Catalogue & pricing: ${c.name}` : null;
 }
 
@@ -281,28 +407,29 @@ function QuoteDrawer() {
   };
 
   const field =
-    "mt-1.5 h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-[14px] text-ink placeholder:text-muted/70 transition focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-brand/10";
+    "mt-1.5 h-11 w-full rounded-xl border border-line bg-white px-3.5 text-[14px] text-ink placeholder:text-muted/70 transition focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-brand/10";
 
   return (
     <AnimatePresence>
       {drawer && (
         <div className="fixed inset-0 z-[70]">
-          <motion.div
-            className="absolute inset-0 bg-deep/50 backdrop-blur-sm"
+          <m.div
+            className="absolute inset-0 bg-ink/55"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
             onClick={() => setDrawer(false)}
           />
-          <motion.aside
+          <m.aside
             role="dialog"
             aria-modal="true"
             aria-label="Quote list"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="absolute inset-y-0 right-0 flex w-full max-w-[480px] flex-col bg-surface shadow-pop"
+            transition={{ type: "spring", stiffness: 360, damping: 34 }}
+            className="absolute inset-y-0 right-0 flex w-full max-w-[480px] flex-col bg-white shadow-pop"
           >
             <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
               <div>
@@ -313,7 +440,7 @@ function QuoteDrawer() {
                 onClick={() => setDrawer(false)}
                 autoFocus
                 aria-label="Close"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-soft text-ink transition hover:bg-deep hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-soft text-ink transition hover:bg-ink hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -321,7 +448,7 @@ function QuoteDrawer() {
 
             {sent ? (
               <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mint text-[#89dfac]">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mint text-[#11632a]">
                   <CheckCircle2 className="h-8 w-8" />
                 </span>
                 <p className="mt-5 text-[22px] font-extrabold text-ink">Thank you, {sent.name}!</p>
@@ -361,14 +488,14 @@ function QuoteDrawer() {
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {CATEGORIES.slice(0, 4).map((c) => (
-                          <a
+                          <Link
                             key={c.slug}
-                            href={href(`/shop?cat=${c.slug}`)}
+                            href={`/shop?cat=${c.slug}`}
                             onClick={() => setDrawer(false)}
-                            className="rounded-full border border-line bg-surface px-3 py-1.5 text-[12px] font-semibold text-ink hover:border-ink"
+                            className="rounded-full border border-line bg-white px-3 py-1.5 text-[12px] font-semibold text-ink hover:border-ink"
                           >
                             {c.short}
-                          </a>
+                          </Link>
                         ))}
                       </div>
                     </div>
@@ -376,7 +503,7 @@ function QuoteDrawer() {
                     <ul className="mt-3 space-y-2.5">
                       {items.map((i) => {
                         const p = i.kind === "product" ? productBySlug(i.id) : undefined;
-                        const c = i.kind === "category" ? categoryBySlug(i.id) : undefined;
+                        const c = i.kind === "category" ? savedCategoryBySlug(i.id) : undefined;
                         if (!p && !c) return null;
                         return (
                           <li key={i.id} className="flex items-center gap-3 rounded-2xl border border-line p-2.5">
@@ -490,7 +617,7 @@ function QuoteDrawer() {
                   </div>
                 </div>
 
-                <div className="space-y-2 border-t border-line bg-surface px-5 py-4 sm:px-6">
+                <div className="space-y-2 border-t border-line bg-white px-5 py-4 sm:px-6">
                   <Button type="submit" size="lg" className="w-full">
                     Submit enquiry <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Button>
@@ -500,7 +627,7 @@ function QuoteDrawer() {
                 </div>
               </form>
             )}
-          </motion.aside>
+          </m.aside>
         </div>
       )}
     </AnimatePresence>
@@ -509,17 +636,18 @@ function QuoteDrawer() {
 
 /* ============================================================ toast + FAB */
 function Toast() {
-  const { toast, setDrawer } = useStore();
+  const toast = useToastState();
+  const { setDrawer } = useStoreActions();
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-5 z-[65] flex justify-center px-4 sm:justify-start sm:pl-6">
       <AnimatePresence>
         {toast && (
-          <motion.div
+          <m.div
             key={toast.id}
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: EASE }}
+            exit={{ opacity: 0, y: 10, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: EASE }}
             className="pointer-events-auto flex max-w-[460px] items-center gap-3 rounded-full bg-deep py-2 pl-2 pr-2 text-white shadow-pop"
             role="status"
           >
@@ -533,7 +661,7 @@ function Toast() {
             >
               View list
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -549,7 +677,7 @@ function WhatsAppFab() {
       aria-label="Chat with us on WhatsApp"
       className="group fixed bottom-5 right-5 z-[60] flex items-center gap-2"
     >
-      <span className="pointer-events-none hidden translate-x-2 rounded-full bg-surface px-3.5 py-2 text-[13px] font-bold text-ink opacity-0 shadow-card transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block">
+      <span className="pointer-events-none hidden translate-x-2 rounded-full bg-surface px-3.5 py-2 text-[13px] font-bold text-ink opacity-0 shadow-card transition-[transform,opacity] duration-200 group-hover:translate-x-0 group-hover:opacity-100 sm:block">
         Chat with us
       </span>
       <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-wa text-white shadow-[0_14px_30px_-10px_rgba(37,211,102,0.8)] transition-transform group-hover:scale-105">

@@ -6,29 +6,46 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
 export type QuoteKind = "product" | "category";
 export type QuoteItem = { id: string; kind: QuoteKind; qty: number };
 
-type Store = {
-  items: QuoteItem[];
-  count: number;
-  has: (id: string) => boolean;
+type Actions = {
   add: (id: string, kind: QuoteKind, qty?: number) => void;
   remove: (id: string) => void;
   setQty: (id: string, qty: number) => void;
   clear: () => void;
-  drawer: boolean;
   setDrawer: (open: boolean) => void;
-  quick: string | null;
   setQuick: (slug: string | null) => void;
-  toast: { id: number; msg: string } | null;
   notify: (msg: string) => void;
+  subscribe: (fn: () => void) => () => void;
+  hasSnapshot: (id: string) => boolean;
 };
 
-const Ctx = createContext<Store | null>(null);
+type ItemsSlice = {
+  items: QuoteItem[];
+  count: number;
+  has: (id: string) => boolean;
+};
+
+type Store = Actions & {
+  items: QuoteItem[];
+  count: number;
+  has: (id: string) => boolean;
+  drawer: boolean;
+  quick: string | null;
+  toast: { id: number; msg: string } | null;
+};
+
+const ActionsCtx = createContext<Actions | null>(null);
+const ItemsCtx = createContext<ItemsSlice | null>(null);
+const DrawerCtx = createContext<boolean>(false);
+const QuickCtx = createContext<string | null>(null);
+const ToastCtx = createContext<{ id: number; msg: string } | null>(null);
+
 const KEY = "at-quote-v1";
 
 function load(): QuoteItem[] {
@@ -42,19 +59,33 @@ function load(): QuoteItem[] {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<QuoteItem[]>(load);
+  const [items, setItems] = useState<QuoteItem[]>([]);
   const [drawer, setDrawer] = useState(false);
   const [quick, setQuick] = useState<string | null>(null);
   const [toast, setToast] = useState<{ id: number; msg: string } | null>(null);
   const timer = useRef<number | undefined>(undefined);
+  const slugsRef = useRef<Set<string>>(new Set());
+  const listenersRef = useRef<Set<() => void>>(new Set());
+
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const initial = load();
+    slugsRef.current = new Set(initial.map((i) => i.id));
+    setItems(initial);
+    setLoaded(true);
+    listenersRef.current.forEach((fn) => fn());
+  }, []);
 
   useEffect(() => {
+    slugsRef.current = new Set(items.map((i) => i.id));
+    listenersRef.current.forEach((fn) => fn());
+    if (!loaded) return;
     try {
       localStorage.setItem(KEY, JSON.stringify(items));
     } catch {
       /* storage unavailable — keep in memory */
     }
-  }, [items]);
+  }, [items, loaded]);
 
   const notify = useCallback((msg: string) => {
     window.clearTimeout(timer.current);
@@ -77,7 +108,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     []
   );
   const clear = useCallback(() => setItems([]), []);
-  const has = useCallback((id: string) => items.some((i) => i.id === id), [items]);
 
   // lock page scroll while an overlay is open
   useEffect(() => {
@@ -88,30 +118,88 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     };
   }, [drawer, quick]);
 
-  const value = useMemo<Store>(
+  const subscribe = useCallback((fn: () => void) => {
+    listenersRef.current.add(fn);
+    return () => {
+      listenersRef.current.delete(fn);
+    };
+  }, []);
+
+  const hasSnapshot = useCallback((id: string) => slugsRef.current.has(id), []);
+
+  const actions = useMemo<Actions>(
+    () => ({ add, remove, setQty, clear, setDrawer, setQuick, notify, subscribe, hasSnapshot }),
+    [add, remove, setQty, clear, notify, subscribe, hasSnapshot]
+  );
+
+  const itemsSlice = useMemo<ItemsSlice>(
     () => ({
       items,
       count: items.reduce((n, i) => n + i.qty, 0),
-      has,
-      add,
-      remove,
-      setQty,
-      clear,
-      drawer,
-      setDrawer,
-      quick,
-      setQuick,
-      toast,
-      notify,
+      has: (id: string) => slugsRef.current.has(id),
     }),
-    [items, has, add, remove, setQty, clear, drawer, quick, toast, notify]
+    [items]
   );
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <ActionsCtx.Provider value={actions}>
+      <ItemsCtx.Provider value={itemsSlice}>
+        <DrawerCtx.Provider value={drawer}>
+          <QuickCtx.Provider value={quick}>
+            <ToastCtx.Provider value={toast}>{children}</ToastCtx.Provider>
+          </QuickCtx.Provider>
+        </DrawerCtx.Provider>
+      </ItemsCtx.Provider>
+    </ActionsCtx.Provider>
+  );
 }
 
-export function useStore() {
-  const v = useContext(Ctx);
-  if (!v) throw new Error("useStore must be used inside <StoreProvider>");
+export function useStoreActions(): Actions {
+  const v = useContext(ActionsCtx);
+  if (!v) throw new Error("useStoreActions must be used inside <StoreProvider>");
   return v;
+}
+
+export function useInQuote(slug: string): boolean {
+  const { subscribe, hasSnapshot } = useStoreActions();
+  return useSyncExternalStore(
+    subscribe,
+    () => hasSnapshot(slug),
+    () => false
+  );
+}
+
+export function useQuoteCount(): number {
+  const slice = useContext(ItemsCtx);
+  if (!slice) throw new Error("useQuoteCount must be used inside <StoreProvider>");
+  return slice.count;
+}
+
+export function useDrawerState(): [boolean, (open: boolean) => void] {
+  return [useContext(DrawerCtx), useStoreActions().setDrawer];
+}
+
+export function useQuickState(): [string | null, (slug: string | null) => void] {
+  return [useContext(QuickCtx), useStoreActions().setQuick];
+}
+
+export function useToastState() {
+  return useContext(ToastCtx);
+}
+
+export function useStore(): Store {
+  const actions = useStoreActions();
+  const itemsSlice = useContext(ItemsCtx)!;
+  const drawer = useContext(DrawerCtx);
+  const quick = useContext(QuickCtx);
+  const toast = useContext(ToastCtx);
+  return {
+    ...actions,
+    items: itemsSlice.items,
+    count: itemsSlice.count,
+    has: itemsSlice.has,
+    drawer,
+    quick,
+    toast,
+  };
 }

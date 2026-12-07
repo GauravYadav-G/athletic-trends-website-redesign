@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowRight,
   ChevronDown,
@@ -16,14 +17,14 @@ import {
   X,
 } from "lucide-react";
 import { CATEGORIES, CONTACT, LOGO, SOLUTIONS, waLink } from "../data/catalog";
-import { href, navigate, type Route } from "../lib/router";
-import { useStore } from "../lib/store";
+import { navigate, type Route } from "../lib/router";
+import { useQuoteCount, useStoreActions } from "../lib/store";
 import { Button, Container, EASE, WhatsAppIcon } from "./ui";
 
 /* ------------------------------------------------------------------ logo */
 export function Logo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
   return (
-    <a href={href("/")} className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Athletic Trends Industries — home">
+    <Link href={"/"} className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Athletic Trends Industries — home">
       <img
         src={LOGO}
         alt=""
@@ -47,7 +48,7 @@ export function Logo({ light = false, compact = false }: { light?: boolean; comp
           Industries · Est. 2018
         </span>
       </span>
-    </a>
+    </Link>
   );
 }
 
@@ -97,7 +98,7 @@ function SearchBar({ onDone, className = "" }: { onDone?: () => void; className?
       <button
         type="submit"
         aria-label="Search"
-        className="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-3 text-white transition hover:bg-[#79351c] sm:px-4"
+        className="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-3 text-white transition hover:bg-[#60451d] sm:px-4"
       >
         <Search className="h-4 w-4" />
         <span className="hidden text-[13px] font-semibold sm:inline">Search</span>
@@ -127,15 +128,15 @@ function useDismiss(open: boolean, close: () => void) {
 
 function Panel({ children }: { children: ReactNode }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
+    <m.div
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 10 }}
-      transition={{ duration: 0.22, ease: EASE }}
+      exit={{ opacity: 0, y: 8 }}
+      transition={{ duration: 0.18, ease: EASE }}
       className="absolute left-0 top-full z-50 pt-3"
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -166,8 +167,8 @@ function CategoriesMenu() {
               <ul className="grid grid-cols-2 content-start gap-x-1 gap-y-0.5 p-4">
                 {CATEGORIES.map((c) => (
                   <li key={c.slug}>
-                    <a
-                      href={href(`/shop?cat=${c.slug}`)}
+                    <Link
+                      href={`/shop?cat=${c.slug}`}
                       onMouseEnter={() => setActive(c.slug)}
                       onFocus={() => setActive(c.slug)}
                       onClick={() => setOpen(false)}
@@ -183,6 +184,7 @@ function CategoriesMenu() {
                           src={c.tile}
                           alt=""
                           loading="lazy"
+                          decoding="async"
                           className="absolute left-1/2 top-[-6%] h-[150%] w-auto max-w-none -translate-x-1/2"
                         />
                       </span>
@@ -192,23 +194,23 @@ function CategoriesMenu() {
                           active === c.slug ? "translate-x-0 text-brand-700 opacity-100" : "-translate-x-1 opacity-0"
                         }`}
                       />
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
               <div className="flex flex-col p-5" style={{ background: cat.bg }}>
                 <div className="r-tile overflow-hidden bg-surface shadow-card">
-                  <img src={cat.tile} alt={cat.name} className="block w-full" />
+                  <img src={cat.tile} alt={cat.name} decoding="async" className="block w-full" />
                 </div>
                 <p className="mt-4 text-[13.5px] leading-relaxed text-ink/75">{cat.blurb}</p>
-                <a
-                  href={href(`/shop?cat=${cat.slug}`)}
+                <Link
+                  href={`/shop?cat=${cat.slug}`}
                   onClick={() => setOpen(false)}
                   className="group mt-auto inline-flex items-center gap-2 pt-4 text-[13.5px] font-bold text-ink"
                 >
                   Explore {cat.short}
                   <ArrowRight className="h-4 w-4 text-brand-700 transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </div>
             </div>
           </Panel>
@@ -240,9 +242,9 @@ function SolutionsMenu({ active }: { active: boolean }) {
           <Panel>
             <div className="grid w-[560px] grid-cols-2 gap-2 rounded-[24px] border border-line bg-surface p-3 shadow-pop">
               {SOLUTIONS.map((s) => (
-                <a
+                <Link
                   key={s.slug}
-                  href={href(`/solutions/${s.slug}`)}
+                  href={`/solutions/${s.slug}`}
                   onClick={() => setOpen(false)}
                   className="group flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-soft"
                 >
@@ -251,7 +253,7 @@ function SolutionsMenu({ active }: { active: boolean }) {
                     <span className="block text-[14px] font-bold text-ink group-hover:text-brand-700">{s.label}</span>
                     <span className="mt-0.5 block text-[12px] leading-snug text-muted">{s.points[0]}</span>
                   </span>
-                </a>
+                </Link>
               ))}
             </div>
           </Panel>
@@ -270,7 +272,8 @@ const LINKS = [
 ];
 
 export default function Header({ route }: { route: Route }) {
-  const { count, setDrawer } = useStore();
+  const count = useQuoteCount();
+  const { setDrawer } = useStoreActions();
   const [scrolled, setScrolled] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [mSearch, setMSearch] = useState(false);
@@ -306,15 +309,16 @@ export default function Header({ route }: { route: Route }) {
       <span className="hidden text-[13.5px] font-semibold xl:inline">Quote list</span>
       <AnimatePresence>
         {count > 0 && (
-          <motion.span
+          <m.span
             key={count}
-            initial={{ scale: 0.4, opacity: 0 }}
+            initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.4, opacity: 0 }}
+            exit={{ scale: 0.5, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 500, damping: 28 }}
             className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-white ring-2 ring-white tnum"
           >
             {count}
-          </motion.span>
+          </m.span>
         )}
       </AnimatePresence>
     </button>
@@ -347,7 +351,7 @@ export default function Header({ route }: { route: Route }) {
 
       {/* sticky header */}
       <header
-        className={`sticky top-0 z-40 bg-surface/95 backdrop-blur-xl transition-shadow duration-300 ${
+        className={`sticky top-0 z-40 bg-surface transition-shadow duration-300 ${
           scrolled ? "shadow-[0_8px_30px_-12px_rgba(19,19,22,0.18)]" : ""
         }`}
       >
@@ -391,17 +395,17 @@ export default function Header({ route }: { route: Route }) {
 
         <AnimatePresence initial={false}>
           {mSearch && (
-            <motion.div
+            <m.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25, ease: EASE }}
+              transition={{ duration: 0.22, ease: EASE }}
               className="overflow-hidden lg:hidden"
             >
               <Container className="pb-3">
                 <SearchBar onDone={() => setMSearch(false)} />
               </Container>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
@@ -411,27 +415,27 @@ export default function Header({ route }: { route: Route }) {
             <CategoriesMenu />
             <nav className="ml-2 flex items-center" aria-label="Primary">
               {LINKS.slice(0, 2).map((l) => (
-                <a
+                <Link
                   key={l.to}
-                  href={href(l.to)}
+                  href={l.to}
                   className={`relative flex h-11 items-center px-3 text-[14px] font-semibold transition-colors ${
                     isActive(l.to) ? "text-brand-700" : "text-ink hover:text-brand-700"
                   }`}
                 >
                   {l.label}
-                </a>
+                </Link>
               ))}
               <SolutionsMenu active={route.path.startsWith("/solutions")} />
               {LINKS.slice(2).map((l) => (
-                <a
+                <Link
                   key={l.to}
-                  href={href(l.to)}
+                  href={l.to}
                   className={`relative flex h-11 items-center px-3 text-[14px] font-semibold transition-colors ${
                     isActive(l.to) ? "text-brand-700" : "text-ink hover:text-brand-700"
                   }`}
                 >
                   {l.label}
-                </a>
+                </Link>
               ))}
             </nav>
             <button
@@ -450,18 +454,19 @@ export default function Header({ route }: { route: Route }) {
       <AnimatePresence>
         {mobile && (
           <div className="fixed inset-0 z-[60] lg:hidden">
-            <motion.div
-              className="absolute inset-0 bg-deep/50 backdrop-blur-sm"
+            <m.div
+              className="absolute inset-0 bg-deep/60"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
               onClick={() => setMobile(false)}
             />
-            <motion.aside
+            <m.aside
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
-              transition={{ duration: 0.35, ease: EASE }}
+              transition={{ type: "spring", stiffness: 360, damping: 34 }}
               className="absolute inset-y-0 left-0 flex w-[88%] max-w-[380px] flex-col overflow-y-auto bg-surface"
             >
               <div className="flex items-center justify-between border-b border-line p-4">
@@ -479,38 +484,38 @@ export default function Header({ route }: { route: Route }) {
               </div>
               <nav className="px-2" aria-label="Mobile">
                 {LINKS.map((l) => (
-                  <a
+                  <Link
                     key={l.to}
-                    href={href(l.to)}
+                    href={l.to}
                     className={`flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-bold ${
                       isActive(l.to) ? "text-brand-700" : "text-ink"
                     }`}
                   >
                     {l.label}
                     <ChevronRight className="h-4 w-4 opacity-40" />
-                  </a>
+                  </Link>
                 ))}
               </nav>
               <p className="eyebrow mt-4 px-5">Solutions</p>
               <div className="grid grid-cols-2 gap-2 p-4 pt-3">
                 {SOLUTIONS.map((s) => (
-                  <a key={s.slug} href={href(`/solutions/${s.slug}`)} className="overflow-hidden rounded-2xl bg-soft">
+                  <Link key={s.slug} href={`/solutions/${s.slug}`} className="overflow-hidden rounded-2xl bg-soft">
                     <img src={s.image} alt="" className="aspect-[3/2] w-full object-cover" loading="lazy" />
                     <span className="block px-3 py-2 text-[13px] font-bold text-ink">{s.label}</span>
-                  </a>
+                  </Link>
                 ))}
               </div>
               <p className="eyebrow mt-2 px-5">Categories</p>
               <ul className="p-2">
                 {CATEGORIES.map((c) => (
                   <li key={c.slug}>
-                    <a
-                      href={href(`/shop?cat=${c.slug}`)}
+                    <Link
+                      href={`/shop?cat=${c.slug}`}
                       className="flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-semibold text-body"
                     >
                       <span className="h-3 w-3 rounded-full ring-1 ring-black/10" style={{ background: c.bg }} />
                       {c.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -526,7 +531,7 @@ export default function Header({ route }: { route: Route }) {
                   {CONTACT.hq.join(", ")}
                 </p>
               </div>
-            </motion.aside>
+            </m.aside>
           </div>
         )}
       </AnimatePresence>

@@ -1,7 +1,7 @@
-import { Fragment, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import { href } from "../lib/router";
+import { gsap, prefersReducedMotion } from "../lib/gsap";
 
 export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -16,22 +16,50 @@ export function PageHero({
   text?: string;
   children?: ReactNode;
 }) {
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      const targets = el.querySelectorAll("[data-hero-anim]");
+      if (!targets.length) return;
+      gsap.from(targets, {
+        opacity: 0,
+        y: 16,
+        duration: 0.55,
+        stagger: 0.06,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+    }, el);
+    return () => ctx.revert();
+  }, [title, text]);
+
   return (
-    <section className="relative overflow-hidden border-b border-line bg-soft">
-      <span className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-brand/10 blur-3xl" />
-      <span className="pointer-events-none absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-[#1a8fd8]/[0.07] blur-3xl" />
+    <section ref={ref} className="relative overflow-hidden border-b border-line bg-soft">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(222,185,121,0.16) 0%, rgba(222,185,121,0) 70%)" }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-40 left-1/4 h-80 w-80 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(26,143,216,0.11) 0%, rgba(26,143,216,0) 70%)" }}
+      />
       <div className="relative mx-auto w-full max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-muted">
-          <a href={href("/")} className="transition-colors hover:text-ink">
+        <nav data-hero-anim aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-muted">
+          <Link href={"/"} className="transition-colors hover:text-ink">
             Home
-          </a>
+          </Link>
           {crumbs.map((c) => (
             <Fragment key={c.label}>
               <ChevronRight className="h-3.5 w-3.5 opacity-60" />
               {c.to ? (
-                <a href={href(c.to)} className="transition-colors hover:text-ink">
+                <Link href={c.to} className="transition-colors hover:text-ink">
                   {c.label}
-                </a>
+                </Link>
               ) : (
                 <span className="font-semibold text-ink" aria-current="page">
                   {c.label}
@@ -40,10 +68,10 @@ export function PageHero({
             </Fragment>
           ))}
         </nav>
-        <h1 className="mt-4 max-w-[22ch] text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
+        <h1 data-hero-anim className="mt-4 max-w-[22ch] text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
           {title}
         </h1>
-        {text && <p className="mt-3 max-w-[62ch] text-[15.5px] leading-relaxed text-body">{text}</p>}
+        {text && <p data-hero-anim className="mt-3 max-w-[62ch] text-[15.5px] leading-relaxed text-body">{text}</p>}
         {children}
       </div>
     </section>
@@ -57,28 +85,64 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 export function Reveal({
   children,
   delay = 0,
+  y = 22,
   className = "",
 }: {
   children: ReactNode;
   delay?: number;
+  y?: number;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const inView = el.getBoundingClientRect().top <= window.innerHeight * 0.96;
+      if (inView) {
+        gsap.from(el, {
+          opacity: 0,
+          y: Math.min(y, 16),
+          duration: 0.55,
+          delay,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      } else {
+        gsap.from(el, {
+          opacity: 0,
+          y,
+          duration: 0.6,
+          delay,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 96%",
+            once: true,
+            fastScrollEnd: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      }
+    }, el);
+
+    return () => ctx.revert();
+  }, [delay, y]);
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function SectionHeading({
   eyebrow,
   title,
+  titleId,
   text,
   link,
   center = false,
@@ -86,6 +150,7 @@ export function SectionHeading({
 }: {
   eyebrow?: string;
   title: ReactNode;
+  titleId?: string;
   text?: string;
   link?: { label: string; to: string };
   center?: boolean;
@@ -105,6 +170,7 @@ export function SectionHeading({
           </p>
         )}
         <h2
+          id={titleId}
           className={`mt-3 text-[clamp(1.75rem,3.2vw,2.6rem)] font-extrabold leading-[1.1] tracking-[-0.025em] ${
             dark ? "!text-white" : ""
           }`}
@@ -116,8 +182,8 @@ export function SectionHeading({
         )}
       </div>
       {link && (
-        <a
-          href={href(link.to)}
+        <Link
+          href={link.to}
           className={`group inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${
             dark
               ? "border-white/20 text-white hover:border-white hover:bg-surface hover:text-ink"
@@ -126,7 +192,7 @@ export function SectionHeading({
         >
           {link.label}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </a>
+        </Link>
       )}
     </div>
   );
@@ -145,7 +211,7 @@ type BtnProps = {
 };
 
 const VARIANTS = {
-  primary: "bg-accent text-white hover:bg-[#79351c] shadow-[0_10px_24px_-10px_rgba(151,67,34,0.6)]",
+  primary: "bg-accent text-white hover:bg-[#60451d] shadow-[0_10px_24px_-10px_rgba(121,89,37,0.6)]",
   dark: "bg-deep text-white hover:bg-ink-2",
   outline: "border border-line bg-surface text-ink hover:border-ink",
   light: "bg-surface text-ink hover:bg-brand-50",
@@ -168,12 +234,12 @@ export function Button({
   type = "button",
   ariaLabel,
 }: BtnProps) {
-  const cls = `group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-all duration-200 active:scale-[0.98] ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
+  const cls = `group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[transform,background-color,border-color,color,box-shadow,filter] duration-150 active:scale-[0.98] ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
   if (to)
     return (
-      <a href={href(to)} className={cls} aria-label={ariaLabel} onClick={onClick}>
+      <Link href={to} className={cls} aria-label={ariaLabel} onClick={onClick}>
         {children}
-      </a>
+      </Link>
     );
   if (external)
     return (

@@ -1,30 +1,30 @@
-import { useEffect, useState } from "react";
+import Router, { useRouter } from "next/router";
+import { useEffect, useMemo, useState } from "react";
 
-export type Route = {
-  path: string;
-  parts: string[];
-  query: URLSearchParams;
-};
+const EMPTY_QUERY = new URLSearchParams();
+let hydrated = false;
 
-function parse(): Route {
-  const raw = window.location.hash.replace(/^#/, "") || "/";
-  const [p, q = ""] = raw.split("?");
-  const path = p.startsWith("/") ? p : `/${p}`;
-  return { path, parts: path.split("/").filter(Boolean), query: new URLSearchParams(q) };
-}
+export function useRoute() {
+  const router = useRouter();
+  const [ready, setReady] = useState(() => hydrated);
+  const address = router.asPath;
 
-export function useRoute(): Route {
-  const [route, setRoute] = useState<Route>(parse);
   useEffect(() => {
-    const onChange = () => setRoute(parse());
-    window.addEventListener("hashchange", onChange);
-    return () => window.removeEventListener("hashchange", onChange);
+    hydrated = true;
+    setReady(true);
   }, []);
-  return route;
+
+  return useMemo(() => {
+    const url = new URL(address, "https://athletictrends.invalid");
+    return {
+      path: url.pathname,
+      query: ready ? url.searchParams : EMPTY_QUERY,
+    };
+  }, [address, ready]);
 }
 
-export const href = (to: string) => `#${to}`;
+export type Route = ReturnType<typeof useRoute>;
 
 export function navigate(to: string) {
-  window.location.hash = to;
+  void Router.push(to, undefined, { scroll: Router.pathname !== "/shop" });
 }
