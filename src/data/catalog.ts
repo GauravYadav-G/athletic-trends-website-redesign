@@ -244,6 +244,139 @@ const CATALOGUE_META: Record<
       "/at/p-multi-play-station-ati-mps-20-3.jpg",
     ],
   },
+  "multi-play-station-ati-mps-21": {
+    ref: "ATI-MPS-21",
+    dimensions: "29 × 18.7 × 12.66 ft",
+    safePlayArea: "31 × 20.66 ft",
+    users: "Multi-user",
+    focus: "Double slide, straight slide, fish tunnel, 2 swings & leaf climber · Safe Play: 31 × 20.66 ft",
+    description:
+      "Multi Play Station ATI-MPS-21 featuring a yellow double slide, green straight slide, red fish-themed crawl tunnel, two swings, leaf climber, access staircase with safety handrails, snail topper, and blue dome canopy. Equipment size: 29 × 18.7 × 12.66 ft. Safe play area: 31 × 20.66 ft.",
+    image: "/at/p-multi-play-station-ati-mps-21-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-21-1.jpg",
+      "/at/p-multi-play-station-ati-mps-21-2.jpg",
+      "/at/p-multi-play-station-ati-mps-21-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-22": {
+    ref: "ATI-MPS-22",
+    dimensions: "28.6 × 14.33 × 12.66 ft",
+    safePlayArea: "29 × 17 ft",
+    users: "Multi-user",
+    focus: "Spiral slide, straight slide, crawl tunnel & 2 swings · Safe Play: 29 × 17 ft",
+    description:
+      "Multi Play Station ATI-MPS-22 featuring a blue spiral slide, yellow straight slide, green crawl tunnel, two swings, access staircase with safety handrails, bubble observation panel, palm tree and flower accents, and crab-themed roof canopy. Equipment size: 28.6 × 14.33 × 12.66 ft. Safe play area: 29 × 17 ft.",
+    image: "/at/p-multi-play-station-ati-mps-22-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-22-1.jpg",
+      "/at/p-multi-play-station-ati-mps-22-2.jpg",
+      "/at/p-multi-play-station-ati-mps-22-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-23": {
+    ref: "ATI-MPS-23",
+    dimensions: "20 × 14 × 12 ft",
+    safePlayArea: "23 × 17 ft",
+    users: "Multi-user",
+    focus: "Double slide, spiral slide, climber & dual canopies · Safe Play: 23 × 17 ft",
+    description:
+      "Multi Play Station ATI-MPS-23 featuring a green double slide, blue spiral slide, yellow rock climber, access staircase with safety handrails, interactive elephant panels, and dual themed roof canopies. Equipment size: 20 × 14 × 12 ft. Safe play area: 23 × 17 ft.",
+    image: "/at/p-multi-play-station-ati-mps-23-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-23-1.jpg",
+      "/at/p-multi-play-station-ati-mps-23-2.jpg",
+      "/at/p-multi-play-station-ati-mps-23-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-24": {
+    ref: "ATI-MPS-24",
+    dimensions: "26.6 × 16 × 12 ft",
+    safePlayArea: "29 × 18 ft",
+    users: "Multi-user",
+    focus: "Spiral slide, double slide, tunnel slide & crawl tunnel · Safe Play: 29 × 18 ft",
+    description:
+      "Multi Play Station ATI-MPS-24 featuring a red spiral slide, orange-yellow straight slide, green double slide, multi-color tunnel slide, blue-green crawl tunnel, palm tree accent, and dual themed roof canopies. Equipment size: 26.6 × 16 × 12 ft. Safe play area: 29 × 18 ft.",
+    image: "/at/p-multi-play-station-ati-mps-24-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-24-1.jpg",
+      "/at/p-multi-play-station-ati-mps-24-2.jpg",
+      "/at/p-multi-play-station-ati-mps-24-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-25": {
+    ref: "ATI-MPS-25",
+    dimensions: "L 25.7 × W 16.8 × H 12.66 ft",
+    safePlayArea: "L 28 × W 19 ft",
+    users: "Multi-user",
+    focus: "2 straight slides, crawl tunnel, 2 swings & dual staircases · Safe Play: 28 × 19 ft",
+    description:
+      "Multi Play Station ATI-MPS-25 featuring red and yellow straight slides, green-blue crawl tunnel, two swings, dual access staircases with safety handrails, side rung climber, and yellow gable roof canopy. Equipment size: L 25.7 × W 16.8 × H 12.66 ft. Safe play area: L 28 × W 19 ft.",
+    image: "/at/p-multi-play-station-ati-mps-25-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-25-1.jpg",
+      "/at/p-multi-play-station-ati-mps-25-2.jpg",
+      "/at/p-multi-play-station-ati-mps-25-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-26": {
+    ref: "ATI-MPS-26",
+    dimensions: "L 31.2 × W 24.1 × H 12.66 ft",
+    safePlayArea: "L 33 × W 26 ft",
+    users: "Multi-user",
+    focus: "2 straight slides, tunnel slide, 2 swings, bridge & monkey bar · Safe Play: 33 × 26 ft",
+    description:
+      "Multi Play Station ATI-MPS-26 featuring red and blue straight slides, green-yellow tunnel slide, two swings, arched connecting bridge, overhead monkey bar ladder, access staircase, and dual character-themed roof canopies. Equipment size: L 31.2 × W 24.1 × H 12.66 ft. Safe play area: L 33 × W 26 ft.",
+    image: "/at/p-multi-play-station-ati-mps-26-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-26-1.jpg",
+      "/at/p-multi-play-station-ati-mps-26-2.jpg",
+      "/at/p-multi-play-station-ati-mps-26-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-27": {
+    ref: "ATI-MPS-27",
+    dimensions: "26 × 12.9 × 12.66 ft",
+    safePlayArea: "29.33 × 15.33 ft",
+    users: "Multi-user",
+    focus: "2 wave slides, tunnel slide, staircase & flower toppers · Safe Play: 29.33 × 15.33 ft",
+    description:
+      "Multi Play Station ATI-MPS-27 featuring red and yellow wave slides, blue-yellow tunnel slide, access staircase with safety handrails, disc climber, and dual palm tree and flower accents. Equipment size: 26 × 12.9 × 12.66 ft. Safe play area: 29.33 × 15.33 ft.",
+    image: "/at/p-multi-play-station-ati-mps-27-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-27-1.jpg",
+      "/at/p-multi-play-station-ati-mps-27-2.jpg",
+      "/at/p-multi-play-station-ati-mps-27-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-28": {
+    ref: "ATI-MPS-28",
+    dimensions: "19.7 × 23.9 × 12.66 ft",
+    safePlayArea: "22 × 26 ft",
+    users: "Multi-user",
+    focus: "Spiral slide, tunnel slide, 2 swings & activity panels · Safe Play: 22 × 26 ft",
+    description:
+      "Multi Play Station ATI-MPS-28 featuring a red spiral slide, blue-yellow tunnel slide, two swings, access staircase with safety handrails, interactive tic-tac-toe and giraffe panels, and flower-themed roof canopy. Equipment size: 19.7 × 23.9 × 12.66 ft. Safe play area: 22 × 26 ft.",
+    image: "/at/p-multi-play-station-ati-mps-28-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-28-1.jpg",
+      "/at/p-multi-play-station-ati-mps-28-2.jpg",
+      "/at/p-multi-play-station-ati-mps-28-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-29": {
+    ref: "ATI-MPS-29",
+    dimensions: "29 × 27.5 × 12.66 ft",
+    safePlayArea: "32 × 30 ft",
+    users: "Multi-user",
+    focus: "2 straight slides, crawl tunnel, hanging steppers & dual canopies · Safe Play: 32 × 30 ft",
+    description:
+      "Multi Play Station ATI-MPS-29 featuring red and yellow straight slides, blue-yellow crawl tunnel, suspended disc steppers, rope ladder climber, snail topper, and dual mushroom and leaf roof canopies. Equipment size: 29 × 27.5 × 12.66 ft. Safe play area: 32 × 30 ft.",
+    image: "/at/p-multi-play-station-ati-mps-29-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-29-1.jpg",
+    ],
+  },
   "double-arc-swing": {
     ref: "AT-PG-01",
     area: "L-9 × B-4 × H-7 Feet",
