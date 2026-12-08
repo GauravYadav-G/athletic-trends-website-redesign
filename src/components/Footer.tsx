@@ -10,7 +10,7 @@ function Col({ title, children, className = "" }: { title: string; children: Rea
   return (
     <div className={className}>
       <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-white">{title}</p>
-      <ul className="mt-5 space-y-3 text-[14px]">{children}</ul>
+      <ul className="mt-5 space-y-2.5 text-[14px]">{children}</ul>
     </div>
   );
 }
@@ -27,7 +27,7 @@ export default function Footer() {
         className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand/50 to-transparent"
       />
       <Container>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.5fr_0.9fr_1.1fr_1fr_1.4fr] lg:gap-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.5fr_0.9fr_1.1fr_1fr_1.4fr] lg:gap-7">
           <div className="col-span-2 sm:col-span-1">
             <Logo light />
             <p className="mt-5 max-w-[34ch] text-[14px] leading-relaxed">

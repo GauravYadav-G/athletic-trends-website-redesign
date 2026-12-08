@@ -30,7 +30,7 @@ export function Logo({ light = false, compact = false }: { light?: boolean; comp
         alt=""
         width={48}
         height={48}
-        className={`${compact ? "h-10 w-10" : "h-10 w-10 sm:h-12 sm:w-12"} shrink-0 object-contain`}
+        className={`${compact ? "h-10 w-10" : "h-10 w-10 sm:h-11 sm:w-11"} shrink-0 object-contain`}
       />
       <span className="leading-none">
         <span
@@ -355,7 +355,7 @@ export default function Header({ route }: { route: Route }) {
           scrolled ? "shadow-[0_8px_30px_-12px_rgba(19,19,22,0.18)]" : ""
         }`}
       >
-        <Container className="flex h-[68px] items-center gap-3 lg:h-[84px] lg:gap-8">
+        <Container className="flex h-[68px] items-center gap-3 lg:h-[72px] lg:gap-6">
           <Logo />
           <div className="hidden min-w-0 flex-1 lg:block">
             <SearchBar className="w-full" />
@@ -363,7 +363,6 @@ export default function Header({ route }: { route: Route }) {
           <div className="ml-auto flex items-center gap-2 sm:gap-2.5 lg:ml-0">
             <a href={CONTACT.phoneHref} className="hidden items-center gap-3 pr-2 xl:flex">
               <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-                <span className="ping-soft absolute inset-0 rounded-full bg-brand/30" />
                 <Phone className="relative h-[18px] w-[18px]" />
               </span>
               <span className="leading-tight">
@@ -411,7 +410,7 @@ export default function Header({ route }: { route: Route }) {
 
         {/* nav row */}
         <div className="hidden border-t border-line lg:block">
-          <Container className="flex h-[60px] items-center gap-3">
+          <Container className="flex h-[46px] items-center gap-3">
             <CategoriesMenu />
             <nav className="ml-2 flex items-center" aria-label="Primary">
               {LINKS.slice(0, 2).map((l) => (
