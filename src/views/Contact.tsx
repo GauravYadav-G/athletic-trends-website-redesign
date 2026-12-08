@@ -16,10 +16,10 @@ export default function Contact() {
     const ctx = gsap.context(() => {
       gsap.from("[data-contact-anim]", {
         opacity: 0,
-        y: 18,
-        duration: 0.52,
-        stagger: 0.06,
-        ease: "power3.out",
+        y: 22,
+        duration: 0.72,
+        stagger: 0.07,
+        ease: "expo.out",
         clearProps: "transform,opacity",
       });
     }, el);
@@ -61,13 +61,17 @@ export default function Contact() {
       <Container className="grid gap-8 py-12 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:py-16">
         <div className="space-y-3">
           {cards.map(({ icon: I, title, body, link }) => (
-            <div key={title} data-contact-anim className="flex gap-4 rounded-[22px] border border-line p-5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
-                <I className="h-5 w-5" />
+            <div
+              key={title}
+              data-contact-anim
+              className="flex gap-4 rounded-[22px] border border-line/90 bg-surface p-5 transition-[border-color,box-shadow] hover:border-brand-600/35 hover:shadow-card"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-brand-100 bg-brand-50 text-brand-800">
+                <I aria-hidden="true" className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <p className="text-[15px] font-bold text-ink">{title}</p>
-                <p className="mt-1 break-words text-[14px] leading-relaxed text-body">{body}</p>
+                <p className="text-[14.5px] font-bold text-ink">{title}</p>
+                <p className="mt-1 break-words text-[13.5px] leading-relaxed text-body">{body}</p>
                 {link && (
                   <a
                     href={link.href}
@@ -165,7 +169,7 @@ export default function Contact() {
       </Container>
 
       <Container className="pb-16">
-        <div className="overflow-hidden rounded-[28px] border border-line">
+        <div className="overflow-hidden rounded-[28px] border border-line/90 shadow-card ring-1 ring-black/[0.03]">
           <iframe
             title="Athletic Trends headquarters map"
             src={`https://www.google.com/maps?q=${encodeURIComponent(CONTACT.mapQuery)}&output=embed`}

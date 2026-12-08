@@ -63,9 +63,9 @@ export default function Shop({ route }: { route: Route }) {
         {
           opacity: 1,
           y: 0,
-          duration: 0.34,
-          stagger: 0.02,
-          ease: "power2.out",
+          duration: 0.45,
+          stagger: 0.03,
+          ease: "expo.out",
           clearProps: "transform,opacity",
         }
       );

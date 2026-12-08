@@ -15,12 +15,13 @@ export function useSmoothScroll(overlayOpen: boolean) {
       autoRaf: false,
       smoothWheel: true,
       syncTouch: false,
-      lerp: 0.12,
+      lerp: 0.1,
       wheelMultiplier: 1,
       allowNestedScroll: true,
     });
     lenisRef.current = lenis;
 
+    // Lenis owns the scroll position; ScrollTrigger reads it from the same frame.
     lenis.on("scroll", ScrollTrigger.update);
 
     const tick = (time: number) => {
@@ -43,33 +44,39 @@ export function useSmoothScroll(overlayOpen: boolean) {
     resizeObserver?.observe(document.body);
     window.addEventListener("load", scheduleRefresh);
 
-    let lastPath = Router.asPath.split("?")[0];
-    const onRouteStart = (url: string) => {
-      const nextPath = url.split("?")[0];
-      if (nextPath !== lastPath) {
-        lenis.scrollTo(0, { immediate: true });
-        lastPath = nextPath;
-      }
-    };
-    const onRouteDone = () => {
-      scheduleRefresh();
-      setTimeout(scheduleRefresh, 140);
-    };
-
-    Router.events.on("routeChangeStart", onRouteStart);
-    Router.events.on("routeChangeComplete", onRouteDone);
-
     return () => {
       cancelAnimationFrame(rafRefresh);
       resizeObserver?.disconnect();
       window.removeEventListener("load", scheduleRefresh);
-      Router.events.off("routeChangeStart", onRouteStart);
-      Router.events.off("routeChangeComplete", onRouteDone);
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
     };
   }, [reducedMotion]);
+
+  // Route changes mount a new page tree; re-measure triggers for touch devices too, where the
+  // Lenis effect above never runs.
+  useEffect(() => {
+    const onRouteStart = (url: string) => {
+      if (url.split("?")[0] !== Router.asPath.split("?")[0]) {
+        lenisRef.current?.scrollTo(0, { immediate: true });
+      }
+    };
+    let refreshTimer = 0;
+    const onRouteDone = () => {
+      ScrollTrigger.refresh();
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 160);
+    };
+
+    Router.events.on("routeChangeStart", onRouteStart);
+    Router.events.on("routeChangeComplete", onRouteDone);
+    return () => {
+      window.clearTimeout(refreshTimer);
+      Router.events.off("routeChangeStart", onRouteStart);
+      Router.events.off("routeChangeComplete", onRouteDone);
+    };
+  }, []);
 
   useEffect(() => {
     const lenis = lenisRef.current;

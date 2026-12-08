@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import { gsap, prefersReducedMotion } from "../lib/gsap";
+import { MOTION, gsap, prefersReducedMotion } from "../lib/gsap";
 
 export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -26,10 +26,10 @@ export function PageHero({
       if (!targets.length) return;
       gsap.from(targets, {
         opacity: 0,
-        y: 16,
-        duration: 0.55,
-        stagger: 0.06,
-        ease: "power3.out",
+        y: 20,
+        duration: MOTION.duration,
+        stagger: 0.08,
+        ease: MOTION.ease,
         clearProps: "transform,opacity",
       });
     }, el);
@@ -48,30 +48,44 @@ export function PageHero({
         className="pointer-events-none absolute -bottom-40 left-1/4 h-80 w-80 rounded-full"
         style={{ background: "radial-gradient(circle, rgba(26,143,216,0.11) 0%, rgba(26,143,216,0) 70%)" }}
       />
-      <div className="relative mx-auto w-full max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <nav data-hero-anim aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-muted">
+      <div className="relative mx-auto w-full max-w-[1320px] px-4 pb-10 pt-7 sm:px-6 lg:px-8 lg:pb-14 lg:pt-9">
+        <nav
+          data-hero-anim
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.16em] text-muted"
+        >
           <Link href={"/"} className="transition-colors hover:text-ink">
             Home
           </Link>
           {crumbs.map((c) => (
             <Fragment key={c.label}>
-              <ChevronRight className="h-3.5 w-3.5 opacity-60" />
+              <ChevronRight aria-hidden="true" className="h-3 w-3 shrink-0 text-line" />
               {c.to ? (
                 <Link href={c.to} className="transition-colors hover:text-ink">
                   {c.label}
                 </Link>
               ) : (
-                <span className="font-semibold text-ink" aria-current="page">
+                <span className="text-brand-700" aria-current="page">
                   {c.label}
                 </span>
               )}
             </Fragment>
           ))}
         </nav>
-        <h1 data-hero-anim className="mt-4 max-w-[22ch] text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
-          {title}
-        </h1>
-        {text && <p data-hero-anim className="mt-3 max-w-[62ch] text-[15.5px] leading-relaxed text-body">{text}</p>}
+
+        <div className="mt-7 grid gap-5 border-t border-line/70 pt-7 lg:grid-cols-[1.18fr_0.82fr] lg:items-end lg:gap-16">
+          <h1
+            data-hero-anim
+            className="max-w-[19ch] text-[clamp(2rem,4.4vw,3.4rem)] font-extrabold leading-[1.01] tracking-[-0.04em]"
+          >
+            {title}
+          </h1>
+          {text && (
+            <p data-hero-anim className="max-w-[54ch] text-[14.5px] leading-[1.72] text-body lg:pb-1.5">
+              {text}
+            </p>
+          )}
+        </div>
         {children}
       </div>
     </section>
@@ -100,27 +114,27 @@ export function Reveal({
     if (!el || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      const inView = el.getBoundingClientRect().top <= window.innerHeight * 0.96;
+      const inView = el.getBoundingClientRect().top <= window.innerHeight * 0.92;
       if (inView) {
         gsap.from(el, {
           opacity: 0,
-          y: Math.min(y, 16),
-          duration: 0.55,
+          y: Math.min(y, 18),
+          duration: MOTION.duration,
           delay,
-          ease: "power3.out",
+          ease: MOTION.ease,
           clearProps: "transform,opacity",
         });
       } else {
         gsap.from(el, {
           opacity: 0,
           y,
-          duration: 0.6,
+          duration: MOTION.duration,
           delay,
-          ease: "power3.out",
+          ease: MOTION.ease,
           clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: el,
-            start: "top 96%",
+            start: "top 92%",
             once: true,
             fastScrollEnd: true,
             invalidateOnRefresh: true,
@@ -234,7 +248,7 @@ export function Button({
   type = "button",
   ariaLabel,
 }: BtnProps) {
-  const cls = `group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[transform,background-color,border-color,color,box-shadow,filter] duration-150 active:scale-[0.98] ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
+  const cls = `group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[transform,background-color,border-color,color,box-shadow,filter] duration-200 ease-premium active:scale-[0.98] ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
   if (to)
     return (
       <Link href={to} className={cls} aria-label={ariaLabel} onClick={onClick}>

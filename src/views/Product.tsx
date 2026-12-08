@@ -23,10 +23,10 @@ export default function ProductPage({ slug }: { slug: string }) {
     const ctx = gsap.context(() => {
       gsap.from("[data-prod-anim]", {
         opacity: 0,
-        y: 18,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: "power3.out",
+        y: 22,
+        duration: 0.72,
+        stagger: 0.09,
+        ease: "expo.out",
         clearProps: "transform,opacity",
       });
     }, el);
@@ -74,9 +74,9 @@ export default function ProductPage({ slug }: { slug: string }) {
 
       <Container className="grid gap-10 py-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-14">
         <div data-prod-anim className="lg:sticky lg:top-[168px] lg:self-start">
-          <div className="stage relative aspect-square overflow-hidden rounded-[32px]">
+          <div className="stage relative aspect-square overflow-hidden rounded-[32px] ring-1 ring-black/[0.045]">
             <img src={p.photos?.[photo] ?? p.image} alt={p.name} decoding="async" className="absolute inset-0 h-full w-full object-contain p-[9%] mix-blend-multiply" />
-            <span className="absolute left-5 top-5 rounded-full bg-surface px-3 py-1.5 text-[12px] font-bold text-ink shadow-sm">
+            <span className="absolute left-5 top-5 rounded-full border border-line/60 bg-surface/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-ink shadow-sm backdrop-blur-sm">
               {p.ref}
             </span>
             {p.users && (
@@ -88,16 +88,22 @@ export default function ProductPage({ slug }: { slug: string }) {
           {p.photos && p.photos.length > 1 && (
             <div className="mt-3 flex flex-wrap gap-2">
               {p.photos.map((image, index) => (
-                <button key={image} onClick={() => setPhoto(index)} aria-pressed={photo === index} aria-label={`View ${p.title} photo ${index + 1}`} className="rounded-lg border border-line p-1 aria-pressed:border-ink">
-                  <img src={image} alt="" className="h-14 w-14 object-contain" />
+                <button
+                  key={image}
+                  onClick={() => setPhoto(index)}
+                  aria-pressed={photo === index}
+                  aria-label={`View ${p.title} photo ${index + 1}`}
+                  className="rounded-xl border border-line/80 bg-surface p-1 transition-[border-color,box-shadow] hover:border-brand-600/60 aria-pressed:border-deep aria-pressed:shadow-card aria-pressed:ring-1 aria-pressed:ring-deep"
+                >
+                  <img src={image} alt="" className="h-14 w-14 object-contain mix-blend-multiply" />
                 </button>
               ))}
             </div>
           )}
           <div className="mt-4 grid grid-cols-3 gap-3">
             {PERKS.map(({ icon: I, text }) => (
-              <div key={text} className="rounded-2xl border border-line p-3.5">
-                <I className="h-5 w-5 text-brand-700" />
+              <div key={text} className="rounded-2xl border border-line/90 bg-surface p-3.5">
+                <I aria-hidden="true" className="h-5 w-5 text-brand-700" />
                 <p className="mt-2 text-[12px] font-semibold leading-snug text-ink">{text}</p>
               </div>
             ))}

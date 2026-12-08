@@ -1,109 +1,135 @@
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CATEGORIES, PRODUCTS, SOLUTIONS, solutionBySlug, waLink } from "../data/catalog";
 import { useStoreActions } from "../lib/store";
-import { gsap, prefersReducedMotion } from "../lib/gsap";
 import { ProductCard } from "../components/Commerce";
-import { Button, Container, PageHero, Reveal, SectionHeading, WhatsAppIcon } from "../components/ui";
+import { Button, Container, Reveal, SectionHeading, WhatsAppIcon } from "../components/ui";
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function SolutionsPage({ slug }: { slug?: string }) {
   const s = solutionBySlug(slug) ?? SOLUTIONS[0];
   const { setDrawer } = useStoreActions();
   const cats = s.cats.map((c) => CATEGORIES.find((x) => x.slug === c)).filter(Boolean) as typeof CATEGORIES;
-  const showGym = s.cats.includes("outdoor-gym");
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = contentRef.current;
-    if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      gsap.from("[data-sol-intro]", {
-        opacity: 0,
-        y: 16,
-        duration: 0.45,
-        stagger: 0.06,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-    }, el);
-    return () => ctx.revert();
-  }, [s.slug]);
+  const picks = PRODUCTS.filter((p) => s.cats.includes(p.category)).slice(0, 4);
 
   return (
-    <>
-      <PageHero
-        crumbs={[{ label: "Solutions" }, { label: s.label }]}
-        title="Solutions for every space"
-        text="Complete play and fitness zones — planned, manufactured and installed by one team."
-      >
-        <div className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          {SOLUTIONS.map((x) => (
-            <Link
-              key={x.slug}
-              href={`/solutions/${x.slug}`}
-              aria-current={x.slug === s.slug ? "page" : undefined}
-              className={`flex shrink-0 items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-4 text-[14px] font-bold transition-colors ${
-                x.slug === s.slug ? "border-ink bg-deep text-white" : "border-line bg-surface text-ink hover:border-ink"
-              }`}
-            >
-              <img src={x.image} alt="" className="h-8 w-8 rounded-full object-cover" />
-              {x.label}
-            </Link>
-          ))}
-        </div>
-      </PageHero>
-
-      <div ref={contentRef}>
-      <Container className="grid items-center gap-10 py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-16">
-        <div data-sol-intro>
-          <div className="relative overflow-hidden rounded-[30px]">
-            <img src={s.image} alt={s.title} className="aspect-[3/2] w-full object-cover" />
-            <span className="absolute left-5 top-5 rounded-full bg-surface/95 px-3.5 py-1.5 text-[12.5px] font-bold text-ink">
+    <div>
+      {/* hero */}
+      <section className="bg-canvas pb-14 pt-12 lg:pb-16 lg:pt-16">
+        <Container>
+          <div className="mx-auto max-w-[780px] text-center">
+            <p className="eyebrow flex items-center justify-center gap-2">
+              <span className="inline-block h-[3px] w-7 rounded-full bg-brand-600/70" />
               {s.label}
-            </span>
+            </p>
+            <h1 className="mt-5 text-[clamp(2.1rem,4.6vw,3.6rem)] font-extrabold leading-[1.03] tracking-[-0.04em]">
+              {s.title}
+            </h1>
+            <p className="mx-auto mt-5 max-w-[54ch] text-[15px] leading-[1.75] text-body">{s.blurb}</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button size="lg" onClick={() => setDrawer(true)}>
+                Get a free layout <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Button>
+              <Button
+                size="lg"
+                variant="wa"
+                external={waLink(`Hello Athletic Trends, I'd like a proposal for ${s.label.toLowerCase()}.`)}
+              >
+                <WhatsAppIcon className="h-4 w-4" /> WhatsApp
+              </Button>
+            </div>
           </div>
-        </div>
-        <div data-sol-intro>
-          <p className="eyebrow flex items-center gap-2">
-            <span className="inline-block h-[3px] w-5 rounded-full bg-brand" /> {s.label}
-          </p>
-          <h2 className="mt-3 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.025em]">{s.title}</h2>
-          <p className="mt-4 text-[15.5px] leading-relaxed text-body">{s.blurb}</p>
-          <ul className="mt-6 space-y-3">
-            {s.points.map((pt) => (
-              <li key={pt} className="flex items-center gap-3 text-[15px] font-semibold text-ink">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-50">
-                  <Check className="h-3.5 w-3.5 text-brand-700" />
-                </span>
-                {pt}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" onClick={() => setDrawer(true)}>
-              Get a free layout <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Button size="lg" variant="wa" external={waLink(`Hello Athletic Trends, I'd like a proposal ${s.label.toLowerCase()}.`)}>
-              <WhatsAppIcon className="h-5 w-5" /> WhatsApp
-            </Button>
-          </div>
-        </div>
-      </Container>
+        </Container>
+      </section>
 
-      <section className="bg-transparent pb-16">
+      {/* what's included */}
+      <section className="bg-canvas pb-16 lg:pb-24">
+        <Container>
+          <div className="grid gap-3.5 sm:grid-cols-3 lg:gap-4">
+            {s.points.map((point, index) => (
+              <Reveal key={point} delay={index * 0.05}>
+                <div className="h-full rounded-[22px] bg-surface p-6 shadow-[0_18px_40px_-32px_rgba(48,37,32,0.55)] ring-1 ring-white/60">
+                  <span className="text-[26px] font-extrabold leading-none tracking-[-0.03em] text-brand-600 tnum">
+                    {pad(index + 1)}
+                  </span>
+                  <p className="mt-5 text-[14.5px] font-bold leading-snug text-ink">{point}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* solution switcher */}
+      <section className="bg-cream py-16 lg:py-24">
         <Container>
           <SectionHeading
+            center
+            eyebrow="Solutions"
+            title="Choose a space"
+            text="Each space gets its own mix of equipment, layout and safety surfacing."
+          />
+          <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+            {SOLUTIONS.map((option) => {
+              const active = option.slug === s.slug;
+              return (
+                <li key={option.slug}>
+                  <Link
+                    href={`/solutions/${option.slug}`}
+                    aria-current={active ? "page" : undefined}
+                    className={`group block rounded-[24px] bg-surface p-2 shadow-card ring-2 transition-[transform,box-shadow,--tw-ring-color] duration-300 hover:-translate-y-1 ${
+                      active ? "ring-brand" : "ring-transparent"
+                    }`}
+                  >
+                    <div className="overflow-hidden rounded-[18px]">
+                      <img
+                        src={option.image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-2 px-2.5 py-3">
+                      <span className="truncate text-[13.5px] font-bold text-ink">{option.label}</span>
+                      <span
+                        className={`grid size-7 shrink-0 place-items-center rounded-full transition-colors ${
+                          active ? "bg-deep text-brand" : "bg-soft text-ink group-hover:bg-deep group-hover:text-brand"
+                        }`}
+                      >
+                        <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </section>
+
+      {/* recommended categories */}
+      <section className="bg-canvas py-16 lg:py-24">
+        <Container>
+          <SectionHeading
+            center
             eyebrow="Recommended equipment"
             title={`Popular categories ${s.label.toLowerCase()}`}
             link={{ label: "Browse all", to: "/shop" }}
           />
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-            {cats.map((c, i) => (
-              <Reveal key={c.slug} delay={i * 0.05}>
+          <div className="mt-10 grid grid-cols-2 gap-3.5 md:grid-cols-3 lg:gap-4">
+            {cats.map((c, index) => (
+              <Reveal key={c.slug} delay={index * 0.04}>
                 <Link href={`/shop?cat=${c.slug}`} className="group block" aria-label={c.name}>
-                  <div className="r-tile overflow-hidden bg-surface transition-[transform,box-shadow] duration-200 group-hover:-translate-y-1 group-hover:shadow-lift">
+                  <div className="r-tile overflow-hidden bg-surface shadow-card ring-1 ring-white/60 transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1 group-hover:shadow-lift">
                     <img src={c.tile} alt={c.name} loading="lazy" decoding="async" className="block w-full" />
+                  </div>
+                  <div className="mt-3 flex items-center justify-between gap-2 px-1">
+                    <span className="truncate text-[13px] font-bold text-ink">{c.short}</span>
+                    <span className="shrink-0 rounded-full bg-surface px-2 py-0.5 text-[10.5px] font-bold text-muted tnum">
+                      {c.productCount}
+                    </span>
                   </div>
                 </Link>
               </Reveal>
@@ -112,19 +138,89 @@ export default function SolutionsPage({ slug }: { slug?: string }) {
         </Container>
       </section>
 
-      {showGym && (
-        <section className="bg-soft py-16">
+      {/* signature equipment */}
+      {picks.length > 0 && (
+        <section className="bg-cream py-16 lg:py-24">
           <Container>
-            <SectionHeading eyebrow="Outdoor gym" title="Stations our clients choose most" link={{ label: "View all", to: "/shop?cat=outdoor-gym" }} />
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {PRODUCTS.slice(0, 4).map((p) => (
+            <SectionHeading
+              center
+              eyebrow="Signature stations"
+              title="Equipment for this space"
+              link={{ label: "Shop all", to: `/shop?cat=${s.cats[0]}` }}
+            />
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+              {picks.map((p) => (
                 <ProductCard key={p.slug} p={p} />
               ))}
             </div>
           </Container>
         </section>
       )}
-      </div>
-    </>
+
+      {/* what happens next */}
+      <section className="bg-canvas py-16 lg:py-24">
+        <Container>
+          <SectionHeading
+            center
+            eyebrow="What happens next"
+            title="Three steps from site visit to installed zone"
+          />
+          <div className="mt-10 grid gap-3.5 md:grid-cols-3 lg:gap-4">
+            {[
+              {
+                title: "Free layout & quotation",
+                text: "Tell us the site and the users — we plan the layout and send a detailed quotation.",
+              },
+              {
+                title: "Manufactured in-house",
+                text: "Powder-coated steel, checked for weld strength and weather resistance before dispatch.",
+              },
+              {
+                title: "Delivered & installed",
+                text: "Our team installs on site so the zone is ready for daily public use.",
+              },
+            ].map(({ title, text }, index) => (
+              <div
+                key={title}
+                className="rounded-[22px] bg-surface p-6 shadow-[0_18px_40px_-32px_rgba(48,37,32,0.55)] ring-1 ring-white/60 sm:p-7"
+              >
+                <span className="text-[26px] font-extrabold leading-none tracking-[-0.03em] text-brand-600 tnum">
+                  {pad(index + 1)}
+                </span>
+                <h3 className="mt-5 text-[15px] font-bold leading-snug text-ink">{title}</h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted">{text}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* closing */}
+      <section className="bg-cream pb-16 lg:pb-24">
+        <Container>
+          <div className="rounded-[32px] bg-surface px-6 py-12 text-center shadow-card ring-1 ring-white/60 sm:px-10 lg:py-16">
+            <p className="eyebrow flex items-center justify-center gap-2">
+              <span className="inline-block h-[3px] w-7 rounded-full bg-brand-600/70" />
+              Next step
+            </p>
+            <h2 className="mx-auto mt-4 max-w-[24ch] text-[clamp(1.7rem,3.2vw,2.5rem)] font-extrabold leading-[1.12] tracking-[-0.03em]">
+              Share your site and get a free equipment layout
+            </h2>
+            <p className="mx-auto mt-4 max-w-[48ch] text-[13.5px] leading-relaxed text-muted">
+              A photo of the space and an idea of the users is enough to start. We recommend the equipment, plan the
+              layout and send a detailed quotation.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button size="lg" onClick={() => setDrawer(true)}>
+                Request a layout <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Button>
+              <Button size="lg" variant="outline" to="/contact">
+                Talk to our team
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }

@@ -50,6 +50,20 @@ const categoryBanners = [
     category: "outdoor-gym",
     pos: { left: "63.5%", bottom: "8%" },
   },
+  {
+    img: "/at/hero-play-tower.webp",
+    alt: "Climb And Slide — yellow-roofed play tower with climbing wall and spiral slide",
+    cta: "Explore Multi Play Stations",
+    category: "multi-play-stations",
+    pos: { left: "7%", bottom: "6%" },
+  },
+  {
+    img: "/at/hero-air-walker.webp",
+    alt: "Move More Outdoors — a woman using an outdoor air walker in a park",
+    cta: "Explore Outdoor Gyms",
+    category: "outdoor-gym",
+    pos: { left: "63%", bottom: "6%" },
+  },
 ];
 
 /* ------------------------------------------------------------ products */
@@ -168,6 +182,66 @@ const CATALOGUE_META: Record<
       "/at/p-multi-play-station-ati-mps-16-1.jpg",
       "/at/p-multi-play-station-ati-mps-16-2.jpg",
       "/at/p-multi-play-station-ati-mps-16-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-17": {
+    ref: "ATI-MPS-17",
+    dimensions: "25 × 15 × 12 ft",
+    safePlayArea: "27 × 18 ft",
+    users: "Multi-user",
+    focus: "Double slide, wave slide, 2 swings & staircase · Safe Play: 27 × 18 ft",
+    description:
+      "Multi Play Station ATI-MPS-17 featuring a yellow double slide, blue wave slide, two swings, access staircase with safety handrails, interactive gear panel, palm tree accent, and red character-themed roof canopy. Equipment size: 25 × 15 × 12 ft. Safe play area: 27 × 18 ft.",
+    image: "/at/p-multi-play-station-ati-mps-17-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-17-1.jpg",
+      "/at/p-multi-play-station-ati-mps-17-2.jpg",
+      "/at/p-multi-play-station-ati-mps-17-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-18": {
+    ref: "ATI-MPS-18",
+    dimensions: "12.66 × 14 × 12 ft",
+    safePlayArea: "16 × 13.66 ft",
+    users: "Multi-user",
+    focus: "Spiral slide, double slide, staircase & activity panels · Safe Play: 16 × 13.66 ft",
+    description:
+      "Multi Play Station ATI-MPS-18 featuring a red spiral slide, blue double slide, access staircase with safety handrails, interactive number-grid and butterfly panels, flower accent, and green character-themed roof canopy. Equipment size: 12.66 × 14 × 12 ft. Safe play area: 16 × 13.66 ft.",
+    image: "/at/p-multi-play-station-ati-mps-18-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-18-1.jpg",
+      "/at/p-multi-play-station-ati-mps-18-2.jpg",
+      "/at/p-multi-play-station-ati-mps-18-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-19": {
+    ref: "ATI-MPS-19",
+    dimensions: "20.5 × 15 × 12.66 ft",
+    safePlayArea: "24 × 18.33 ft",
+    users: "Multi-user",
+    focus: "Spiral slide, straight slide, wave slide & tree canopy · Safe Play: 24 × 18.33 ft",
+    description:
+      "Multi Play Station ATI-MPS-19 featuring a blue spiral slide, red straight slide, yellow wave slide, access staircase with safety handrails, interactive butterfly and tic-tac-toe panels, and green leaf-themed roof canopy. Equipment size: 20.5 × 15 × 12.66 ft. Safe play area: 24 × 18.33 ft.",
+    image: "/at/p-multi-play-station-ati-mps-19-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-19-1.jpg",
+      "/at/p-multi-play-station-ati-mps-19-2.jpg",
+      "/at/p-multi-play-station-ati-mps-19-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-20": {
+    ref: "ATI-MPS-20",
+    dimensions: "29.1 × 16.7 × 12.13 ft",
+    safePlayArea: "31 × 19.66 ft",
+    users: "Multi-user",
+    focus: "Spiral slide, 2 straight slides, 2 swings & climber · Safe Play: 31 × 19.66 ft",
+    description:
+      "Multi Play Station ATI-MPS-20 featuring a red spiral slide, blue and yellow straight slides, two swings, rock climber, interactive number-grid and butterfly panels, palm tree and flower accents, and crab-themed roof canopy. Equipment size: 29.1 × 16.7 × 12.13 ft. Safe play area: 31 × 19.66 ft.",
+    image: "/at/p-multi-play-station-ati-mps-20-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-20-1.jpg",
+      "/at/p-multi-play-station-ati-mps-20-2.jpg",
+      "/at/p-multi-play-station-ati-mps-20-3.jpg",
     ],
   },
   "double-arc-swing": {

@@ -21,7 +21,11 @@ export default function Footer() {
   const { setDrawer } = useStore();
 
   return (
-    <footer className="bg-deep text-white/65">
+    <footer className="relative isolate overflow-hidden bg-deep text-white/65">
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand/50 to-transparent"
+      />
       <Container>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.5fr_0.9fr_1.1fr_1fr_1.4fr] lg:gap-8">
           <div className="col-span-2 sm:col-span-1">
