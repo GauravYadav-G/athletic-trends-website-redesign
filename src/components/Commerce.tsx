@@ -40,16 +40,30 @@ export const ProductCard = memo(function ProductCard({ p }: { p: Product }) {
   };
 
   return (
-    <article className="product-card group relative flex h-full flex-col rounded-[26px] border border-line/90 bg-surface p-2 transition-[transform,box-shadow,border-color] duration-300 motion-safe:hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift focus-within:border-brand-300 focus-within:ring-2 focus-within:ring-brand/25">
+    <article className="product-card group relative flex h-full flex-col rounded-[26px] border border-line/90 bg-surface p-2 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-lift focus-within:border-brand-300 focus-within:ring-2 focus-within:ring-brand/25">
       <div className="stage relative isolate aspect-square overflow-hidden rounded-[20px] ring-1 ring-black/[0.045]">
         <Link href={`/product/${p.slug}`} aria-label={p.name} className="absolute inset-0 z-[1]" />
+
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -top-14 -z-10 size-36 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{ background: "radial-gradient(circle, rgba(222,185,121,0.3) 0%, rgba(222,185,121,0) 70%)" }}
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-y-10 -left-1/2 z-[1] w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/45 to-transparent opacity-0 transition-[transform,opacity] duration-700 ease-out group-hover:translate-x-[320%] group-hover:opacity-100 motion-reduce:hidden"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-[20%] bottom-[8%] h-[7%] rounded-[50%] bg-ink/10 blur-[10px] transition-[opacity,transform] duration-300 group-hover:scale-x-[0.9] group-hover:opacity-75"
+        />
 
         <img
           src={p.image}
           alt={p.name}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-contain p-[8%] mix-blend-multiply transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-[2.5%] motion-safe:group-hover:scale-[1.05]"
+          className="absolute inset-0 h-full w-full object-contain p-[11%] mix-blend-multiply transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-[2.5%] motion-safe:group-hover:scale-[1.05]"
         />
 
         {p.users && (
@@ -102,10 +116,12 @@ export const ProductCard = memo(function ProductCard({ p }: { p: Product }) {
             {p.title}
           </Link>
         </h3>
-        <p className="mb-3 line-clamp-2 text-[13px] leading-relaxed text-body">{p.focus || p.description}</p>
-        {p.dimensions && <p className="mb-3 text-xs font-semibold text-muted">{p.dimensions}</p>}
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
-          <Link href={`/product/${p.slug}`} className="inline-flex items-center gap-1 py-2 text-xs font-bold text-brand-700">View details <ArrowRight size={13}/></Link>
+        <p className="mt-1 line-clamp-1 text-[12.5px] leading-relaxed text-muted">{p.aka ? `Also: ${p.aka}` : p.focus}</p>
+        <div className="mt-auto flex flex-col items-stretch gap-2.5 border-t border-line/70 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <span className="min-w-0">
+            <span className="block text-[9.5px] font-bold uppercase tracking-[0.15em] text-muted/90">Price</span>
+            <span className="mt-0.5 block truncate text-[12.5px] font-semibold text-ink">On request</span>
+          </span>
           <button
             onClick={onAdd}
             className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-bold transition-[background-color,color,box-shadow,transform] active:scale-[0.97] ${
