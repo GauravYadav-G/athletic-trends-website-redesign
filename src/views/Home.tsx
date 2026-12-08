@@ -497,10 +497,10 @@ function Solutions() {
                 className="group relative block aspect-[4/5] overflow-hidden rounded-[26px] bg-soft"
               >
                 <img
-                  src={s.image}
+                  src={`/at/solution-cartoon-${s.slug}.webp`}
                   alt=""
-                  width={880}
-                  height={660}
+                  width={800}
+                  height={1000}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"
@@ -769,72 +769,64 @@ function Trust() {
 /* ================================================================== cta */
 function Cta() {
   const { setDrawer } = useStoreActions();
-  const rig = productBySlug("outdoor-double-lat-pulldown-machine");
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
-      revealInView("[data-cta-box]", el, { y: 20, duration: 0.6, stagger: 0 });
-      gsap.to("[data-gsap-cta-float]", {
-        y: -9,
-        duration: 2.8,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
+      revealInView("[data-cta-box]", el, { y: 18, duration: 0.55, stagger: 0 });
     }, el);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={ref} className="bg-transparent py-16 lg:py-20">
+    <section ref={ref} className="bg-transparent py-12 lg:py-16">
       <Container>
-        <div data-cta-box className="relative overflow-hidden rounded-[32px] bg-deep px-6 py-12 sm:px-12 lg:px-16 lg:py-16">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(222,185,121,0.28) 0%, rgba(222,185,121,0) 70%)" }}
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(26,143,216,0.18) 0%, rgba(26,143,216,0) 70%)" }}
-          />
-          <div className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
-            <div>
-              <p className="eyebrow flex items-center gap-2 !text-brand">
-                <span className="inline-block h-[3px] w-5 rounded-full bg-brand" /> Start your project
-              </p>
-              <h2 className="mt-3 max-w-[18ch] text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.08] !text-white">
+        <div
+          data-cta-box
+          className="relative overflow-hidden rounded-[28px] bg-deep text-white shadow-lift"
+        >
+          {/* Right-side park/playground photo fading smoothly into dark espresso */}
+          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] lg:block">
+            <img
+              src="/at/sol-communities.webp"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/60 to-transparent" />
+          </div>
+
+          <div className="relative z-10 flex flex-col gap-6 px-6 py-8 sm:px-10 sm:py-10 lg:flex-row lg:items-center lg:gap-8 lg:pr-[38%]">
+            <div className="min-w-0 flex-1">
+              <h2 className="max-w-[20ch] text-[clamp(1.5rem,2.4vw,2rem)] font-extrabold leading-[1.15] tracking-[-0.02em] !text-white">
                 Planning a park, school or society project?
               </h2>
-              <p className="mt-4 max-w-[52ch] text-[15.5px] leading-relaxed text-white/70">
-                Share your site details and our team will recommend equipment, prepare a free layout and send a detailed
-                quotation.
+              <p className="mt-2 max-w-[44ch] text-[13.5px] leading-relaxed text-white/75">
+                Share your site details and our team will recommend equipment, prepare a free layout and send a detailed quotation.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button size="lg" onClick={() => setDrawer(true)}>
-                  Request a free quote <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-                <Button size="lg" variant="wa" external={waLink("Hello Athletic Trends, I am planning a project and would like a quotation.")}>
-                  <WhatsAppIcon className="h-5 w-5" /> WhatsApp us
-                </Button>
-                <a href={CONTACT.phoneHref} className="ml-1 inline-flex items-center gap-2 text-[14.5px] font-bold text-white hover:text-brand">
-                  <Phone className="h-4 w-4" /> <span className="tnum">{CONTACT.phoneDisplay}</span>
-                </a>
-              </div>
             </div>
-            <div className="relative mx-auto aspect-square w-full max-w-[400px]">
-              <span className="absolute inset-[8%] rounded-full bg-white/[0.06] ring-1 ring-white/10" />
-              {rig && <img src={rig.image} alt="" loading="lazy" decoding="async" data-gsap-cta-float className="relative h-full w-full object-contain p-[8%]" />}
-              <span className="absolute left-0 top-[16%] rounded-full bg-surface px-3.5 py-2 text-[12.5px] font-bold text-ink shadow-card">
-                ✓ Free site layout
-              </span>
-              <span className="absolute bottom-[14%] right-0 rounded-full bg-brand px-3.5 py-2 text-[12.5px] font-bold text-deep shadow-card">
-                Pan-India installation
-              </span>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setDrawer(true)}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[13.5px] font-bold text-white shadow-sm transition hover:brightness-110 active:scale-[0.98]"
+              >
+                <Phone className="h-4 w-4" />
+                <span className="tnum">{CONTACT.phoneDisplay}</span>
+              </button>
+              <a
+                href={waLink("Hello Athletic Trends, I am planning a project and would like a quotation.")}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-wa px-5 text-[13.5px] font-bold text-[#073b1d] transition hover:brightness-95"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>WhatsApp us</span>
+              </a>
             </div>
           </div>
         </div>
