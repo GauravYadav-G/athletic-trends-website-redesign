@@ -859,12 +859,30 @@ const STEPS = [
 
 function Process() {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const lineRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = wrapRef.current;
     if (!el || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       revealInView("[data-process-step]", el, { y: 26, duration: 0.72, stagger: 0.1 });
+      if (lineRef.current && listRef.current) {
+        gsap.fromTo(
+          lineRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: listRef.current,
+              start: "top 75%",
+              end: "bottom 75%",
+              scrub: true,
+            },
+          },
+        );
+      }
     }, el);
     return () => ctx.revert();
   }, []);
@@ -918,7 +936,14 @@ function Process() {
             </Link>
           </div>
 
-          <ol>
+          <ol ref={listRef} className="relative pl-6 sm:pl-8">
+            <span aria-hidden="true" className="absolute bottom-7 left-0 top-7 w-[2px] rounded-full bg-white/15" />
+            <span
+              ref={lineRef}
+              aria-hidden="true"
+              className="absolute bottom-7 left-0 top-7 w-[2px] origin-top rounded-full bg-brand"
+              style={{ transform: "scaleY(0)" }}
+            />
             {STEPS.map((step, index) => (
               <li key={step.title} data-process-step className="group border-b border-white/12 first:border-t">
                 <div className="flex items-start gap-5 py-7 sm:gap-8">
