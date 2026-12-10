@@ -251,7 +251,7 @@ function SolutionsMenu({ active }: { active: boolean }) {
                   <img src={s.image} alt="" loading="lazy" className="h-14 w-20 shrink-0 rounded-xl object-cover" />
                   <span>
                     <span className="block text-[14px] font-bold text-ink group-hover:text-brand-700">{s.label}</span>
-                    <span className="mt-0.5 block text-[12px] leading-snug text-muted">{s.points[0]}</span>
+                    <span className="mt-0.5 block text-[12px] leading-snug text-muted">{s.points[0]?.title}</span>
                   </span>
                 </Link>
               ))}

@@ -85,15 +85,11 @@ export default function Clients() {
               id="clients-title"
               className="mt-3 max-w-2xl text-[clamp(1.75rem,3.2vw,2.6rem)] font-extrabold leading-[1.1] tracking-[-0.025em] !text-white"
             >
-              Your ground, our craft
+              Organisations we’ve served
             </h2>
-            <p className="mt-3 max-w-[48ch] text-[15.5px] leading-relaxed text-white/70">
-              We plan every layout around the people who will use it — the morning walker, the school child, the family
-              that arrives at dusk.
-            </p>
-            <p className="mt-3 max-w-[48ch] text-[15.5px] leading-relaxed text-white/70">
-              Government offices, defence campuses, municipal parks and hotel groups have trusted that approach. Each
-              site is measured, fabricated and installed by one team.
+            <p className="mt-4 max-w-[48ch] text-base leading-7 text-white/80">
+              These logos represent clients we’ve supplied with outdoor gym and playground equipment, including
+              government bodies, defence organisations, hotel groups and real estate developers.
             </p>
 
             <dl className="mt-9 flex flex-wrap items-start gap-x-10 gap-y-6 border-t border-white/12 pt-7">

@@ -314,3 +314,66 @@
 @media (prefers-reduced-motion: reduce) {
   .client-track { animation: none !important; }
 }
+
+.intro-reel { container-type: inline-size; }
+.intro-reel-track {
+  --reel-card: calc(78cqw - 8px);
+  --reel-gap: 12px;
+  display: flex;
+  width: max-content;
+  animation: intro-reel 22s linear infinite paused;
+}
+.intro-reel-track[data-playing="true"] { animation-play-state: running; }
+
+.intro-reel-card {
+  background: linear-gradient(160deg, #fffefb 0%, var(--color-surface) 55%, var(--color-canvas) 100%);
+  box-shadow: inset 0 1px 0 white, 0 1px 2px rgb(38 29 25 / 0.06), 0 18px 34px -28px rgb(38 29 25 / 0.5);
+}
+
+.intro-reel-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.34);
+  background: linear-gradient(125deg, rgb(255 255 255 / 0.22), transparent 57%);
+  opacity: 0.3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro-reel:hover .intro-reel-track { animation-play-state: paused; }
+  .intro-reel-card:hover {
+    border-color: var(--color-brand-200);
+    box-shadow: inset 0 1px 0 white, 0 2px 4px rgb(38 29 25 / 0.07), 0 24px 40px -28px rgb(38 29 25 / 0.55);
+  }
+  .intro-reel-card:hover .intro-reel-photo::after { opacity: 1; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .intro-reel-card { transition: transform 240ms ease-out, border-color 240ms ease-out, box-shadow 240ms ease-out; }
+  .intro-reel-card:hover { transform: translateY(-5px); }
+  .intro-reel-photo::after { transition: opacity 240ms ease-out; }
+}
+
+.intro-reel-group {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, var(--reel-card));
+  gap: var(--reel-gap);
+  padding-inline-end: var(--reel-gap);
+}
+@media (min-width: 768px) {
+  .intro-reel-track {
+    --reel-card: calc(40cqw - 12px);
+    --reel-gap: 16px;
+  }
+}
+@keyframes intro-reel {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-reel { overflow-x: auto; }
+  .intro-reel-track { animation: none; }
+  .intro-reel-group[aria-hidden="true"] { display: none; }
+}

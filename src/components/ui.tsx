@@ -192,7 +192,7 @@ export function SectionHeading({
           {title}
         </h2>
         {text && (
-          <p className={`mt-3 text-[15.5px] leading-relaxed ${dark ? "text-white/70" : "text-body"}`}>{text}</p>
+          <p className={`mt-4 text-base leading-7 ${dark ? "text-white/80" : "text-body"}`}>{text}</p>
         )}
       </div>
       {link && (

@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../lib/useReducedMotion";
 import { gsap, prefersReducedMotion, revealInView } from "../lib/gsap";
 import {
@@ -8,7 +9,12 @@ import {
   BadgeCheck,
   ChevronLeft,
   ChevronRight,
+  ClipboardCheck,
+  Download,
+  DraftingCompass,
+  Factory,
   MapPin,
+  MessageSquareText,
   Phone,
   Plus,
 } from "lucide-react";
@@ -70,79 +76,99 @@ function HeroSlider() {
         }
       }}
     >
-      <div
-        className="r-banner relative overflow-hidden bg-surface shadow-[0_36px_70px_-46px_rgba(38,29,25,0.55)] ring-1 ring-black/[0.06]"
-        style={{ aspectRatio: "1600 / 784" }}
-      >
-        <div className="relative h-full isolate">
-          {BANNERS.map((b, k) => (
-            <Link
-              key={b.img}
-              href={b.to}
-              aria-hidden={k !== i}
-              tabIndex={k === i ? 0 : -1}
+      <div className="relative overflow-hidden rounded-[22px] bg-surface ring-1 ring-line/90 shadow-[0_34px_70px_-52px_rgba(38,29,25,0.55)]">
+        <div className="relative isolate aspect-[4/3] bg-soft sm:aspect-[16/9] lg:aspect-[1600/700]">
+        {BANNERS.map((b, k) => (
+          <Link
+            key={b.img}
+            href={b.to}
+            aria-hidden={k !== i}
+            tabIndex={k === i ? 0 : -1}
+            draggable={false}
+            data-active={k === i}
+            className="hero-frame absolute inset-0 block select-none overflow-hidden"
+          >
+            <img
+              src={b.img}
+              alt={b.alt}
               draggable={false}
-              data-active={k === i}
-              className="hero-frame absolute inset-0 block overflow-hidden select-none"
+              loading="eager"
+              decoding="async"
+              fetchPriority={k === 0 ? "high" : "low"}
+              className="hero-frame-image h-full w-full object-cover"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-4 sm:p-5"
             >
-              <img
-                src={b.img}
-                alt={b.alt}
-                draggable={false}
-                loading="eager"
-                decoding="async"
-                fetchPriority={k === 0 ? "high" : "low"}
-                className="hero-frame-image h-full w-full object-cover"
-              />
-              <span
-                className="absolute hidden items-center gap-2 rounded-full bg-deep py-2.5 pl-5 pr-2.5 text-[13.5px] font-bold text-white shadow-[0_18px_34px_-14px_rgba(19,19,22,0.75)] ring-1 ring-white/10 transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-accent md:inline-flex"
-                style={{ left: b.pos.left, bottom: b.pos.bottom }}
-              >
-                {b.cta}
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
+              <span className="rounded-full bg-surface/95 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-800 shadow-[0_6px_16px_-10px_rgba(38,29,25,0.6)] ring-1 ring-line/70">
+                {b.eyebrow}
               </span>
-            </Link>
-          ))}
+              <span className="rounded-full bg-surface/95 px-3 py-1 text-[11px] font-bold tracking-[0.14em] text-ink/70 shadow-[0_6px_16px_-10px_rgba(38,29,25,0.6)] ring-1 ring-line/70 tnum">
+                {String(k + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+              </span>
+            </span>
+          </Link>
+        ))}
+
+        {(["prev", "next"] as const).map(d => (
+          <button
+            key={d}
+            onClick={() => go(i + (d === "next" ? 1 : -1))}
+            aria-label={d === "next" ? "Next slide" : "Previous slide"}
+            className={`absolute top-1/2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-ink shadow-[0_12px_26px_-16px_rgba(38,29,25,0.6)] ring-1 ring-line/80 backdrop-blur transition-[opacity,background-color,transform] duration-200 hover:bg-deep hover:text-white focus-visible:opacity-100 group-hover/slider:opacity-100 md:flex md:opacity-0 ${
+              d === "prev" ? "left-4" : "right-4"
+            }`}
+          >
+            {d === "prev" ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
+          </button>
+        ))}
         </div>
       </div>
 
-      {(["prev", "next"] as const).map((d) => (
-        <button
-          key={d}
-          onClick={() => go(i + (d === "next" ? 1 : -1))}
-          aria-label={d === "next" ? "Next slide" : "Previous slide"}
-          className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/80 text-ink shadow-[0_12px_26px_-14px_rgba(19,19,22,0.6)] ring-1 ring-black/[0.06] backdrop-blur transition-[background-color,color,transform] duration-200 hover:scale-105 hover:bg-deep hover:text-white md:flex ${
-            d === "prev" ? "left-5" : "right-5"
-          }`}
-        >
-          {d === "prev" ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
-        </button>
-      ))}
+      <div className="relative flex flex-col gap-4 border-t border-line/80 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-700">{BANNERS[i].eyebrow}</p>
+          <p className="mt-1.5 text-[clamp(1.3rem,2.3vw,1.85rem)] font-extrabold leading-[1.1] tracking-[-0.035em] text-ink">
+            {BANNERS[i].headline.join(" ")}
+          </p>
+        </div>
 
-      <div className="mt-4 flex items-center justify-center gap-2">
-        {BANNERS.map((b, k) => (
-          <button
-            key={b.img}
-            onClick={() => go(k)}
-            aria-label={`Show slide ${k + 1}`}
-            aria-current={k === i}
-            className={`relative h-2 overflow-hidden rounded-full transition-[width,background-color] duration-300 ${
-              k === i ? "w-14 bg-ink/10" : "w-2 bg-ink/20 hover:bg-ink/40"
-            }`}
-          >
-            {k === i && !reduced && (
-              <span
-                key={i}
-                className="progress-run absolute inset-0 rounded-full bg-brand"
-                style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
-                onAnimationEnd={() => go(i + 1)}
+        <div className="flex shrink-0 items-center gap-4">
+          <div className="hidden items-center gap-1.5 lg:flex">
+            {BANNERS.map((b, k) => (
+              <button
+                key={b.img}
+                onClick={() => go(k)}
+                aria-label={`Show slide ${k + 1}`}
+                aria-current={k === i}
+                className={`h-[3px] rounded-full transition-[width,background-color] duration-300 ${
+                  k === i ? "w-8 bg-brand-600" : "w-3 bg-line hover:bg-brand-200"
+                }`}
               />
-            )}
-            {k === i && reduced && <span className="absolute inset-0 rounded-full bg-brand" />}
-          </button>
-        ))}
+            ))}
+          </div>
+          <Link
+            href={BANNERS[i].to}
+            className="inline-flex items-center gap-2 rounded-full bg-deep py-2 pl-4 pr-2 text-[12.5px] font-bold text-white shadow-[0_14px_26px_-16px_rgba(38,29,25,0.8)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent"
+          >
+            {BANNERS[i].cta}
+            <span className="grid size-7 place-items-center rounded-full bg-white/15">
+              <ArrowRight className="size-3.5" />
+            </span>
+          </Link>
+        </div>
+
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-line/60">
+          {!reduced && (
+            <span
+              key={i}
+              className="progress-run block h-full bg-brand-600"
+              style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
+              onAnimationEnd={() => go(i + 1)}
+            />
+          )}
+        </span>
       </div>
     </div>
   );
@@ -177,26 +203,35 @@ function Hero() {
   }, []);
 
   return (
-    <section ref={ref} className="bg-transparent pb-10 pt-5 lg:pt-7">
+    <section ref={ref} className="relative pb-10 pt-5 lg:pt-7">
       <Container>
-        <div className="grid gap-4 lg:gap-5 xl:grid-cols-[minmax(0,1fr)_350px]">
-          <div data-hero-item>
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_326px] lg:gap-5">
+          <div data-hero-item className="min-w-0">
             <HeroSlider />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-1 xl:grid-rows-2 xl:pb-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 lg:gap-5">
             <Link
               href={"/shop?cat=outdoor-gym"}
               data-hero-item
-              className="group relative flex min-h-[200px] overflow-hidden rounded-[26px] bg-mint p-6 ring-1 ring-black/[0.05] transition-[box-shadow,transform] duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-lift"
+              className="group relative flex min-h-[200px] overflow-hidden rounded-[22px] bg-surface p-5 text-ink ring-1 ring-line/90 shadow-[0_2px_10px_rgba(38,29,25,0.04)] transition-[transform,box-shadow] duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-lift lg:p-6"
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-14 -right-12 size-48 rounded-full"
+                style={{ background: "radial-gradient(circle, rgba(222,185,121,0.42) 0%, rgba(222,185,121,0) 70%)" }}
+              />
               <div className="relative z-10 flex max-w-[58%] flex-col">
-                <span className="w-fit rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#286343]">
+                <span className="w-fit rounded-full bg-brand-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-800">
                   Bestselling
                 </span>
-                <h3 className="mt-3 text-[21px] font-extrabold leading-[1.15]">Outdoor Gym Equipment</h3>
-                <p className="mt-1.5 text-[13px] font-medium text-ink/65">{PRODUCTS.filter(p => p.category === "outdoor-gym").length} commercial-grade stations</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13.5px] font-bold text-ink">
+                <h3 className="mt-3 text-[20px] font-extrabold leading-[1.12] tracking-[-0.02em]">
+                  Outdoor gym equipment
+                </h3>
+                <p className="mt-1.5 text-[13px] font-medium text-muted">
+                  {PRODUCTS.filter(p => p.category === "outdoor-gym").length} commercial-grade stations
+                </p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-bold text-ink">
                   Shop now
                   <ArrowRight className="h-4 w-4 text-brand-700 transition-transform group-hover:translate-x-1" />
                 </span>
@@ -207,34 +242,41 @@ function Hero() {
                   alt=""
                   decoding="async"
                   data-gsap-float
-                  className="absolute -right-4 bottom-2 h-[88%] w-auto max-w-[58%] object-contain drop-shadow-[0_18px_24px_rgba(38,29,25,0.22)]"
+                  className="absolute -right-4 bottom-2 h-[86%] w-auto max-w-[56%] object-contain drop-shadow-[0_18px_24px_rgba(38,29,25,0.22)]"
                 />
               )}
             </Link>
 
             <div
               data-hero-item
-              className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[26px] bg-deep p-6 text-white ring-1 ring-white/10 shadow-[0_26px_50px_-36px_rgba(38,29,25,0.9)]"
+              className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[22px] bg-brand-50 p-5 text-ink ring-1 ring-brand-200/60 transition-[transform,box-shadow] duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-lift lg:p-6"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full"
-                style={{ background: "radial-gradient(circle, rgba(222,185,121,0.34) 0%, rgba(222,185,121,0) 70%)" }}
+                className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-brand-600/60 via-brand-200/50 to-transparent"
               />
-              <span className="relative w-fit rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-brand">
+              <span className="relative w-fit rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-800 ring-1 ring-brand-200/70">
                 Free service
               </span>
-              <h3 className="relative mt-3 text-[21px] font-extrabold leading-[1.15] !text-white">
+              <h3 className="relative mt-3 text-[20px] font-extrabold leading-[1.12] tracking-[-0.02em]">
                 Site layout &amp; quotation
               </h3>
-              <p className="relative mt-1.5 text-[13px] leading-relaxed text-white/65">
+              <p className="relative mt-2 text-[13.5px] leading-6 text-body">
                 Share your site details — we plan the layout and send a detailed quote.
               </p>
-              <div className="relative mt-auto flex flex-wrap items-center gap-3 pt-4">
-                <Button size="sm" onClick={() => setDrawer(true)}>
+              <div className="relative mt-auto flex flex-wrap items-center gap-4 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setDrawer(true)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-deep px-4 py-2.5 text-[13px] font-bold text-white transition-colors duration-200 hover:bg-accent"
+                >
                   Request a quote
-                </Button>
-                <a href={CONTACT.phoneHref} className="inline-flex items-center gap-1.5 text-[13px] font-bold text-white hover:text-brand">
+                  <ArrowUpRight className="size-4" />
+                </button>
+                <a
+                  href={CONTACT.phoneHref}
+                  className="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink/70 transition-colors hover:text-brand-700"
+                >
                   <Phone className="h-4 w-4" />
                   Call us
                 </a>
@@ -250,58 +292,26 @@ function Hero() {
 /* ============================================================== USP strip */
 
 const USPS = [
-  {
-    label: "Years of experience",
-    value: "8+",
-    text: "Manufacturing since 2018 in Ghaziabad.",
-  },
-  {
-    label: "Export countries",
-    value: "8+",
-    text: "Parks and schools supplied across four continents.",
-  },
-  {
-    label: "Product categories",
-    value: "14",
-    text: "Play, fitness, surfacing and site furniture.",
-  },
-  {
-    label: "Certified",
-    value: "ISO 14001",
-    text: "Tested welds and weather-resistant finishes.",
-  },
+  { label: "Years of experience", value: "8+" },
+  { label: "Export countries", value: "8+" },
+  { label: "Product categories", value: "14" },
+  { label: "Certified", value: "ISO 14001" },
 ];
 
 function UspStrip() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      revealInView("[data-usp-item]", el, { y: 18, duration: 0.7, stagger: 0.06 });
-    }, el);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={ref} aria-label="Company facts" className="bg-transparent pb-6">
+    <section aria-label="Company facts" className="pb-8 sm:pb-10">
       <Container>
-        <ul className="grid grid-cols-2 gap-x-5 border-y border-line/90 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-0">
-          {USPS.map(({ label, value, text }) => (
+        <ul className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-4">
+          {USPS.map(({ label, value }) => (
             <li
               key={label}
-              data-usp-item
-              className="flex min-w-0 flex-col gap-1.5 py-4 nth-[n+3]:border-t nth-[n+3]:border-line/80 sm:py-5 lg:border-l lg:border-line/80 lg:px-5 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0 lg:nth-[n+3]:border-t-0 xl:px-6"
+              className="min-w-0 border-line px-3 py-5 text-center even:border-l [&:nth-child(n+3)]:border-t sm:px-5 lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
             >
-              <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
-                <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-brand" />
-                {label}
-              </p>
-              <p className="text-[clamp(1.5rem,2.2vw,1.9rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink tnum">
+              <p className="text-[clamp(1.35rem,3vw,2.25rem)] font-extrabold leading-tight tracking-tight text-ink tnum">
                 {value}
               </p>
-              <p className="max-w-[22ch] text-[12.5px] leading-[1.5] text-muted">{text}</p>
+              <p className="mt-1 text-sm font-medium leading-snug text-body">{label}</p>
             </li>
           ))}
         </ul>
@@ -551,7 +561,7 @@ function Lookbook() {
   if (LOOKBOOK.length < 3) return null;
 
   return (
-    <section aria-labelledby="lookbook-title" className="bg-transparent py-16 lg:py-24">
+    <section aria-labelledby="lookbook-title" className="bg-transparent py-14 lg:py-20">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
@@ -575,14 +585,14 @@ function Lookbook() {
           </Link>
         </div>
 
-        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           <LookbookTile
             item={LOOKBOOK[0]}
             tint={LOOKBOOK_TINTS[0]}
-            className="min-h-[320px] sm:col-span-2 lg:row-span-2 lg:min-h-[440px]"
+            className="min-h-[280px] sm:col-span-2 lg:row-span-2 lg:min-h-[390px]"
           />
 
-          <div className="relative isolate flex min-h-[200px] flex-col justify-between overflow-hidden rounded-[26px] bg-deep p-7 text-white sm:col-span-2 lg:col-span-2 lg:p-8">
+          <div className="relative isolate flex flex-col overflow-hidden rounded-[26px] bg-deep p-5 text-white sm:col-span-2 lg:col-span-2 lg:p-6">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full"
@@ -592,20 +602,39 @@ function Lookbook() {
               <span className="inline-block h-[3px] w-6 rounded-full bg-brand" />
               Made for public spaces
             </p>
-            <p className="mt-4 max-w-[22ch] text-[clamp(1.25rem,1.9vw,1.6rem)] font-extrabold leading-[1.18] tracking-[-0.02em] !text-white">
-              Powder-coated steel, rounded edges, colours that stay bright.
-            </p>
+            <dl className="mt-4 grid gap-x-5 gap-y-3 sm:grid-cols-2">
+              <div>
+                <dt className="font-bold text-white">Material durability</dt>
+                <dd className="mt-1 text-sm leading-6 text-white/85">Steel frames handle repeated outdoor use.</dd>
+              </div>
+              <div>
+                <dt className="font-bold text-white">Weather resistance</dt>
+                <dd className="mt-1 text-sm leading-6 text-white/85">Powder coating helps protect steel from moisture and corrosion.</dd>
+              </div>
+              <div>
+                <dt className="font-bold text-white">Safety-focused construction</dt>
+                <dd className="mt-1 text-sm leading-6 text-white/85">Rounded edges and textured foot platforms where fitted.</dd>
+              </div>
+              <div>
+                <dt className="font-bold text-white">Surface finishes</dt>
+                <dd className="mt-1 text-sm leading-6 text-white/85">Ask about finish colours and rubber surfacing.</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="font-bold text-white">Maintenance and spare parts</dt>
+                <dd className="mt-1 text-sm leading-6 text-white/85">Check fixings and moving parts regularly. Quote the model number for spares.</dd>
+              </div>
+            </dl>
             <Link
               href="/solutions/parks"
-              className="group mt-6 inline-flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-[0.14em] text-brand"
+              className="group mt-4 inline-flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-[0.14em] text-brand"
             >
               See park projects
               <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <LookbookTile item={LOOKBOOK[1]} tint={LOOKBOOK_TINTS[1]} className="min-h-[210px]" />
-          <LookbookTile item={LOOKBOOK[2]} tint={LOOKBOOK_TINTS[2]} className="min-h-[210px]" />
+          <LookbookTile item={LOOKBOOK[1]} tint={LOOKBOOK_TINTS[1]} className="min-h-[180px]" />
+          <LookbookTile item={LOOKBOOK[2]} tint={LOOKBOOK_TINTS[2]} className="min-h-[180px]" />
         </div>
       </Container>
     </section>
@@ -640,11 +669,11 @@ function Solutions() {
             >
               Designed for every outdoor space
             </h2>
-            <p className="mt-3 text-[15.5px] leading-relaxed text-body">
+            <p className="mt-4 text-base leading-7 text-body">
               From municipal parks to school campuses, we plan, manufacture and install complete play and fitness zones.
             </p>
           </div>
-          <Button to="/solutions/parks" variant="outline">
+          <Button to="/solutions" variant="outline">
             Explore solutions
             <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Button>
@@ -658,17 +687,16 @@ function Solutions() {
                 className="group relative block aspect-[4/5] overflow-hidden rounded-[26px] bg-soft"
               >
                 <img
-                  src={`/at/solution-cartoon-${s.slug}.webp`}
+                  src={s.image}
                   alt=""
-                  width={800}
-                  height={1000}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <h3 className="text-[19px] font-bold leading-snug !text-white">{s.title}</h3>
+                  <h3 className="text-[19px] font-bold leading-snug !text-white">{s.label}</h3>
+                  <p className="mt-1.5 text-sm leading-snug text-white/90">{s.cardText}</p>
                   <span className="mt-4 inline-flex items-center gap-2 text-[13px] font-bold text-white">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent motion-safe:transition-transform motion-safe:group-hover:translate-x-1">
                       <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -820,168 +848,97 @@ function About() {
 /* ============================================================== process */
 const STEPS = [
   {
-    title: "Share your requirement",
-    text: "Tell us about your site, expected users and budget — a photo of the space helps.",
-    icon: (
-      <>
-        <path d="M6 8h18v13H13l-7 5V8Z" fill="currentColor" fillOpacity=".12" />
-        <path d="M27 11h3v14h-4l-4 4v-4h-5M10 12h10m-10 5h7" />
-      </>
-    ),
+    title: "Consultation",
+    text: "Tell us about the site, who will use it, and your budget. Photos and approximate dimensions help us understand the space.",
+    image: "/at/step-consultation.jpg",
+    alt: "Hands photographing an empty park site with a phone, clipboard with measurements in hand",
+    icon: MessageSquareText,
   },
   {
-    title: "Free layout & quotation",
-    text: "We recommend the right equipment, plan the layout and send a detailed quotation.",
-    icon: (
-      <>
-        <path d="M5 7h19v19H5z" fill="currentColor" fillOpacity=".10" />
-        <path d="M5 16h8v10m0-14V7m4 5h7m-7 8h3" />
-        <path d="M23 29 30 22l-3-3-7 7-1 4 4-1Z" fill="currentColor" fillOpacity=".2" />
-      </>
-    ),
+    title: "Planning and design",
+    text: "We recommend equipment, sketch a layout and prepare an itemised quote for your review.",
+    image: "/at/step-planning.jpg",
+    alt: "A printed park layout on a table with a scale model of a gym machine",
+    icon: DraftingCompass,
   },
   {
-    title: "Manufacturing & QC",
-    text: "Fabricated in powder-coated steel and checked for weld strength and weather resistance.",
-    icon: (
-      <>
-        <path d="M4 28V14l8 4v-6l8 4V9h6l2 19H4Z" fill="currentColor" fillOpacity=".12" />
-        <path d="M9 23h2m4 0h2m4 0h2M20 6h6" />
-      </>
-    ),
+    title: "Manufacturing and quality control",
+    text: "We fabricate the equipment in Ghaziabad and check welds, finishes and moving parts before dispatch.",
+    image: "/at/step-manufacturing.jpg",
+    alt: "Workers welding a blue steel outdoor gym frame in a workshop",
+    icon: Factory,
   },
   {
-    title: "Delivery & installation",
-    text: "Delivered to site and installed by our team — ready for daily public use.",
-    icon: (
-      <>
-        <path d="M4 7h16v17H4z" fill="currentColor" fillOpacity=".12" />
-        <path d="M20 13h6l4 5v6h-3m-7 0h2m1-7h5M8 12h8m-8 4h5" />
-        <circle cx="10" cy="25" r="3" fill="var(--color-brand-50)" />
-        <circle cx="25" cy="25" r="3" fill="var(--color-brand-50)" />
-      </>
-    ),
+    title: "Installation and handover",
+    text: "Our team assembles the equipment on site, checks the installation and walks you through routine upkeep.",
+    image: "/at/step-installation.jpg",
+    alt: "Workers fixing an outdoor gym station onto paving in a park",
+    icon: ClipboardCheck,
   },
 ];
 
 function Process() {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLOListElement>(null);
-  const lineRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      revealInView("[data-process-step]", el, { y: 26, duration: 0.72, stagger: 0.1 });
-      if (lineRef.current && listRef.current) {
-        gsap.fromTo(
-          lineRef.current,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: listRef.current,
-              start: "top 75%",
-              end: "bottom 75%",
-              scrub: true,
-            },
-          },
-        );
-      }
-    }, el);
-    return () => ctx.revert();
-  }, []);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const activeStep = STEPS[selectedIndex];
 
   return (
-    <section
-      aria-labelledby="project-roadmap-title"
-      className="relative isolate overflow-hidden bg-deep py-16 text-surface lg:py-28"
-    >
-      <img
-        src="/at/project-roadmap.webp"
-        alt=""
-        loading="lazy"
-        decoding="async"
-        width={1122}
-        height={1402}
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_65%] opacity-[0.22]"
-      />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-deep via-deep/92 to-deep" />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/4 -z-10 size-[34rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(222,185,121,0.14) 0%, rgba(222,185,121,0) 70%)" }}
-      />
+    <section aria-labelledby="project-roadmap-title" className="bg-deep py-14 text-white sm:py-20 lg:py-24">
+      <Container className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
+        <div>
+          <p className="eyebrow !text-brand">How it works</p>
+          <h2 id="project-roadmap-title" className="mt-3 max-w-[16ch] text-balance text-[clamp(2rem,4vw,3.35rem)] font-extrabold leading-[1.05] tracking-tight !text-white">
+            From first call to final installation
+          </h2>
+          <p className="mt-4 max-w-[44ch] text-base leading-7 text-white/75">
+            One team plans your layout, builds the equipment, and installs it on site.
+          </p>
 
-      <Container>
-        <div ref={wrapRef} className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow flex items-center gap-2 !text-brand">
-              <span className="inline-block h-[3px] w-6 rounded-full bg-brand" />
-              How it works
-            </p>
-            <h2
-              id="project-roadmap-title"
-              className="mt-5 max-w-[14ch] text-[clamp(2rem,3.6vw,3.05rem)] font-extrabold leading-[1.04] tracking-[-0.035em] !text-white"
-            >
-              From first call to final installation
-            </h2>
-            <p className="mt-5 max-w-[38ch] text-[14.5px] leading-relaxed text-white/55">
-              One team handles your project end to end, from planning the layout to installing the equipment.
-            </p>
-            <Link
-              href="/contact"
-              className="group mt-8 inline-flex items-center gap-3 rounded-full border border-white/25 px-5 py-3 text-[13.5px] font-bold text-white transition-colors hover:border-brand hover:bg-brand hover:text-deep"
-            >
-              Discuss your project
-              <ArrowUpRight
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </Link>
-          </div>
-
-          <ol ref={listRef} className="relative pl-6 sm:pl-8">
-            <span aria-hidden="true" className="absolute bottom-7 left-0 top-7 w-[2px] rounded-full bg-white/15" />
-            <span
-              ref={lineRef}
-              aria-hidden="true"
-              className="absolute bottom-7 left-0 top-7 w-[2px] origin-top rounded-full bg-brand"
-              style={{ transform: "scaleY(0)" }}
-            />
+          <ol className="mt-7 divide-y divide-white/15 border-y border-white/15">
             {STEPS.map((step, index) => (
-              <li key={step.title} data-process-step className="group border-b border-white/12 first:border-t">
-                <div className="flex items-start gap-5 py-7 sm:gap-8">
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 shrink-0 text-[clamp(1.9rem,3.2vw,2.6rem)] font-extrabold leading-none tracking-[-0.03em] text-transparent transition-colors duration-200 group-hover:text-brand tnum"
-                    style={{ WebkitTextStroke: "1px rgba(222,185,121,0.45)" }}
-                  >
+              <li key={step.title}>
+                <button
+                  type="button"
+                  aria-pressed={selectedIndex === index}
+                  aria-controls="process-step-details"
+                  onClick={() => setSelectedIndex(index)}
+                  className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 rounded-md px-2 py-3 text-left text-white/80 aria-pressed:bg-white/[0.07] aria-pressed:text-white sm:gap-4 sm:px-3"
+                >
+                  <span aria-hidden="true" className="min-w-[2ch] text-xs font-bold tracking-wide text-brand tnum">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-[17px] font-bold leading-snug !text-white sm:text-[18px]">{step.title}</h3>
-                    <p className="mt-2 max-w-[46ch] text-[13.5px] leading-relaxed text-white/55">{step.text}</p>
-                  </div>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 32 32"
-                    className="mt-1 hidden size-7 shrink-0 text-brand/40 transition-colors group-hover:text-brand sm:block"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.55"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    {step.icon}
-                  </svg>
-                </div>
+                  <span className="text-sm font-semibold sm:text-base">{step.title}</span>
+                  <ArrowRight aria-hidden="true" className="size-4 text-white/45 group-aria-pressed:text-brand" />
+                </button>
               </li>
             ))}
           </ol>
+
+          <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-bold text-brand hover:text-white">
+            Discuss your project <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
         </div>
+
+        <figure id="process-step-details" className="overflow-hidden rounded-[24px] border border-white/15 bg-white/[0.055]">
+          <div className="relative aspect-[16/10] bg-ink">
+            <Image
+              key={activeStep.image}
+              src={activeStep.image}
+              alt={activeStep.alt}
+              fill
+              sizes="(min-width: 1320px) 690px, (min-width: 1024px) 55vw, 100vw"
+              className="page-enter object-cover"
+            />
+          </div>
+          <figcaption aria-live="polite" className="flex min-h-[150px] items-start gap-3 p-4 sm:gap-4 sm:p-6">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
+              <activeStep.icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
+            </span>
+            <div>
+              <h3 className="text-lg font-bold leading-tight !text-white sm:text-xl">{activeStep.title}</h3>
+              <p className="mt-2 max-w-[50ch] text-sm leading-6 text-white/80 sm:text-base sm:leading-7">{activeStep.text}</p>
+            </div>
+          </figcaption>
+        </figure>
       </Container>
     </section>
   );
@@ -1022,7 +979,7 @@ function Trust() {
               <span className="hidden shrink-0 place-items-center rounded-2xl border border-brand-100 bg-brand-50 p-3 text-brand-800 sm:grid">
                 <BadgeCheck aria-hidden="true" className="size-6" />
               </span>
-              <p className="max-w-[38ch] text-[14px] leading-[1.7] text-body">
+              <p className="max-w-[38ch] text-base leading-7 text-body">
                 Manufacturing standards, government registration and export licensing — evidenced for every project
                 order.
               </p>
@@ -1059,7 +1016,7 @@ function Trust() {
                   </svg>
                 </div>
                 <p className="mt-4 text-[19px] font-extrabold leading-tight tracking-[-0.02em] text-ink">{cert.title}</p>
-                <p className="mt-2 max-w-[28ch] text-[13px] leading-relaxed text-muted">{cert.text}</p>
+                <p className="mt-3 max-w-[30ch] text-sm leading-6 text-body">{cert.text}</p>
               </li>
             ))}
           </ul>
@@ -1093,7 +1050,7 @@ function Trust() {
                 <p className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.18em] text-surface/45">
                   Countries &amp; regions served
                 </p>
-                <p className="mt-6 max-w-[34ch] text-[13.5px] leading-relaxed text-surface/55">
+                <p className="mt-5 max-w-[38ch] text-base leading-7 text-surface/80">
                   Parks, schools and residential societies fitted with our equipment across four continents.
                 </p>
               </div>
@@ -1173,7 +1130,7 @@ function Faq() {
               >
                 Answers before you commit.
               </h2>
-              <p className="mt-4 max-w-[34ch] text-[13.5px] leading-[1.75] text-muted">
+              <p className="mt-4 max-w-[36ch] text-base leading-7 text-body">
                 The things buyers ask us most, before a layout is drawn.
               </p>
               <Button to="/contact" variant="outline" className="mt-6">
@@ -1230,7 +1187,7 @@ function Faq() {
                     }`}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <p className="max-w-[56ch] pb-5 pl-[2.1rem] pr-6 text-[13px] leading-[1.8] text-muted">{item.a}</p>
+                      <p className="max-w-[56ch] pb-5 pl-[2.1rem] pr-6 text-base leading-7 text-body">{item.a}</p>
                     </div>
                   </dd>
                 </div>
@@ -1243,117 +1200,56 @@ function Faq() {
   );
 }
 
-/* ================================================================== cta */
 function Cta() {
   const { setDrawer } = useStoreActions();
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      revealInView("[data-cta-box]", el, { y: 26, duration: 0.8, stagger: 0 });
-    }, el);
-    return () => ctx.revert();
-  }, []);
 
   return (
-    <section ref={ref} className="relative isolate overflow-hidden border-b border-white/10 bg-deep text-white">
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand/60 to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[34%] lg:block">
-        <img
-          src="/at/sol-communities.webp"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover object-center opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/70 to-deep/20" />
-        <div className="absolute inset-0 bg-linear-to-t from-deep via-transparent to-deep" />
-      </div>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-32 -top-32 size-[26rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(222,185,121,0.18) 0%, rgba(222,185,121,0) 70%)" }}
-      />
-
-      <Container className="relative z-10 py-16 lg:py-24">
-        <div data-cta-box className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-end lg:gap-16">
-          <div>
-            <p className="eyebrow flex items-center gap-2 !text-brand">
-              <span className="inline-block h-[3px] w-6 rounded-full bg-brand" />
-              Start your project
-            </p>
-            <h2 className="mt-5 max-w-[16ch] text-[clamp(2.1rem,4.6vw,3.55rem)] font-extrabold leading-[1.03] tracking-[-0.038em] !text-white">
-              Planning a park, school or society project?
-            </h2>
-            <p className="mt-5 max-w-[42ch] text-[14.5px] leading-[1.75] text-white/60">
-              Share your site details and our team will recommend equipment, prepare a free layout and send a detailed
-              quotation.
-            </p>
-            <a href="/at/athletic-trends-catalogue-2025.pdf" download className="mt-7 inline-flex items-center gap-3 rounded-xl border border-white/35 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Download catalogue <ArrowRight size={16}/></a>
+    <section aria-labelledby="project-cta-title" className="border-b border-white/15 bg-deep text-white">
+      <Container className="flex flex-col gap-6 py-9 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:py-10">
+        <div>
+          <p className="eyebrow !text-brand">Start your project</p>
+          <h2 id="project-cta-title" className="mt-2 text-[clamp(1.5rem,3vw,2.25rem)] font-extrabold leading-tight !text-white">
+            Planning a park, school or society project?
+          </h2>
+          <p className="mt-3 max-w-[56ch] text-base leading-7 text-white/80">
+            Share your site details for equipment recommendations, a free layout and a quote.
+          </p>
+        </div>
+        <div className="w-full max-w-sm space-y-2.5 lg:w-auto lg:shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Button onClick={() => setDrawer(true)}>Request a quote</Button>
+            <a
+              href="/at/athletic-trends-catalogue-2025.pdf"
+              download
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 px-4 text-sm font-semibold text-white transition-colors hover:border-brand hover:text-brand"
+            >
+              <Download aria-hidden="true" className="size-4" />
+              Download catalogue
+            </a>
           </div>
-
-          <div className="lg:border-l lg:border-white/12 lg:pl-14">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-white/40">Talk to our team</p>
-            <ul className="mt-5 divide-y divide-white/12 border-y border-white/12">
-              <li>
-                <a href={CONTACT.phoneHref} className="group flex items-center justify-between gap-6 py-5">
-                  <span className="min-w-0">
-                    <span className="block text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/40">
-                      Call us
-                    </span>
-                    <span className="mt-1.5 block text-[17px] font-extrabold text-white transition-colors group-hover:text-brand tnum">
-                      {CONTACT.phoneDisplay}
-                    </span>
-                  </span>
-                  <Phone aria-hidden="true" className="h-5 w-5 shrink-0 text-brand/60 transition-colors group-hover:text-brand" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={waLink("Hello Athletic Trends, I am planning a project and would like a quotation.")}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center justify-between gap-6 py-5"
-                >
-                  <span className="min-w-0">
-                    <span className="block text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/40">
-                      WhatsApp
-                    </span>
-                    <span className="mt-1.5 block text-[17px] font-extrabold text-white transition-colors group-hover:text-wa">
-                      Chat with our team
-                    </span>
-                  </span>
-                  <WhatsAppIcon className="h-5 w-5 shrink-0 text-brand/60 transition-colors group-hover:text-wa" />
-                </a>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => setDrawer(true)}
-                  className="group flex w-full items-center justify-between gap-6 py-5 text-left"
-                >
-                  <span className="min-w-0">
-                    <span className="block text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/40">
-                      Quotation
-                    </span>
-                    <span className="mt-1.5 block text-[17px] font-extrabold text-brand">Request a free quote</span>
-                  </span>
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="h-5 w-5 shrink-0 text-brand/60 transition-transform group-hover:translate-x-1 group-hover:text-brand"
-                  />
-                </button>
-              </li>
-            </ul>
+          <div className="flex flex-wrap gap-2.5">
+            <a
+              href={CONTACT.phoneHref}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/[0.08] px-4 text-sm font-semibold text-white/90 transition-colors hover:bg-white/15 hover:text-white"
+            >
+              <Phone aria-hidden="true" className="size-4 text-brand" />
+              Call us
+            </a>
+            <a
+              href={waLink("Hello Athletic Trends, I am planning a project and would like a quotation.")}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/[0.08] px-4 text-sm font-semibold text-white/90 transition-colors hover:bg-white/15 hover:text-white"
+            >
+              <span aria-hidden="true"><WhatsAppIcon className="size-4 text-[#8de7a5]" /></span>
+              WhatsApp
+            </a>
           </div>
         </div>
       </Container>
     </section>
   );
 }
-
 
 export default function Home() {
   return (
@@ -1367,7 +1263,6 @@ export default function Home() {
       <Showcase />
       <Lookbook />
       <Solutions />
-      <About />
       <Process />
       <Trust />
       <Faq />

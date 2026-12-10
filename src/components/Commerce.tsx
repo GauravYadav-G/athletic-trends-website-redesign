@@ -4,15 +4,18 @@ import { memo, useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowRight,
+  Bookmark,
   Check,
   CheckCircle2,
   ClipboardList,
   Eye,
+  Maximize2,
   Minus,
   Plus,
   ShieldCheck,
   Trash2,
   Truck,
+  Users,
   Wrench,
   X,
 } from "lucide-react";
@@ -39,93 +42,66 @@ export const ProductCard = memo(function ProductCard({ p }: { p: Product }) {
     notify(`${p.title} added to your quote list`);
   };
 
+  const area = p.safePlayArea ?? p.area ?? p.dimensions;
+  const areaLabel = p.safePlayArea ? "Safe play area" : p.area ? "Area" : "Dimensions";
+  const iconButton = "grid size-9 place-items-center rounded-xl border border-line/60 bg-surface text-ink transition-colors hover:border-brand hover:bg-brand-50 sm:size-10";
+
   return (
-    <article className="product-card group relative flex h-full flex-col rounded-[26px] border border-line/90 bg-surface p-2 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-lift focus-within:border-brand-300 focus-within:ring-2 focus-within:ring-brand/25">
-      <div className="stage relative isolate aspect-square overflow-hidden rounded-[20px] ring-1 ring-black/[0.045]">
-        <Link href={`/product/${p.slug}`} aria-label={p.name} className="absolute inset-0 z-[1]" />
+    <article className="product-card relative flex h-full min-w-0 flex-col overflow-hidden rounded-[24px] border border-line/70 bg-white shadow-card transition-colors hover:border-brand-200 focus-within:border-brand-300">
+      <div className="relative aspect-[1/1.04]">
+        <Link href={`/product/${p.slug}`} aria-label={`View ${p.title}`} className="absolute inset-0 rounded-t-[24px]">
+          <Image
+            src={p.image}
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 310px, (min-width: 1024px) 35vw, 50vw"
+            className="object-contain px-[8%] pb-[6%] pt-12 sm:pt-14"
+          />
+        </Link>
 
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-14 -z-10 size-36 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{ background: "radial-gradient(circle, rgba(222,185,121,0.3) 0%, rgba(222,185,121,0) 70%)" }}
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-y-10 -left-1/2 z-[1] w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/45 to-transparent opacity-0 transition-[transform,opacity] duration-700 ease-out group-hover:translate-x-[320%] group-hover:opacity-100 motion-reduce:hidden"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[20%] bottom-[8%] h-[7%] rounded-[50%] bg-ink/10 blur-[10px] transition-[opacity,transform] duration-300 group-hover:scale-x-[0.9] group-hover:opacity-75"
-        />
-
-        <Image
-          src={p.image}
-          alt={p.name}
-          fill
-          sizes="(min-width: 1280px) 310px, (min-width: 1024px) 35vw, 50vw"
-          className="object-contain p-[7%] mix-blend-multiply"
-        />
-
-        <div className="absolute right-3 top-3 z-[2] flex flex-col gap-2 transition-[transform,opacity] duration-200 lg:translate-x-3 lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 lg:group-focus-within:translate-x-0 lg:group-focus-within:opacity-100">
+        <div className="absolute right-2 top-2 flex gap-1.5 sm:right-3 sm:top-3">
           <button
+            type="button"
+            onClick={onAdd}
+            aria-label={inQuote ? `Open quote list for ${p.title}` : `Add ${p.title} to quote list`}
+            title={inQuote ? "Open quote list" : "Add to quote list"}
+            className={`${iconButton} ${inQuote ? "border-brand-200 bg-brand-50 text-brand-800" : ""}`}
+          >
+            {inQuote ? <Check aria-hidden="true" className="size-4" /> : <Bookmark aria-hidden="true" className="size-4" />}
+          </button>
+          <button
+            type="button"
             onClick={() => setQuick(p.slug)}
             aria-label={`Quick view: ${p.title}`}
             title="Quick view"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line/60 bg-surface text-ink shadow-card transition hover:border-deep hover:bg-deep hover:text-white"
+            className={iconButton}
           >
-            <Eye className="h-4 w-4" />
+            <Eye aria-hidden="true" className="size-4" />
           </button>
-          <a
-            href={waLink(`Hello Athletic Trends, please share a quotation for the ${p.name} (${p.ref}).`)}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Enquire on WhatsApp: ${p.title}`}
-            title="Enquire on WhatsApp"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line/60 bg-surface text-[#286343] shadow-card transition hover:border-wa hover:bg-wa hover:text-white"
-          >
-            <WhatsAppIcon className="h-4 w-4" />
-          </a>
         </div>
-
-        <button
-          onClick={() => setQuick(p.slug)}
-          className="absolute inset-x-3 bottom-3 z-[2] hidden h-9 items-center justify-center gap-2 rounded-full border border-line/50 bg-surface/95 text-[12.5px] font-bold text-ink opacity-0 shadow-card backdrop-blur-sm transition-[transform,opacity,background-color,color] duration-200 hover:bg-deep hover:text-white lg:flex lg:translate-y-2 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
-        >
-          <Eye className="h-4 w-4" /> Quick view
-        </button>
       </div>
 
-      <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-3.5">
-        <p className="flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-700">
-          <span className="tnum">{p.ref}</span>
-          <span aria-hidden="true" className="size-[3px] shrink-0 rounded-full bg-brand-600/50" />
-          <span className="truncate text-muted">{categoryBySlug(p.category)?.short}</span>
-        </p>
-        <h3 className="mt-1.5 min-h-[2.7em] text-[15.5px] font-bold leading-snug text-ink">
-          <Link
-            href={`/product/${p.slug}`}
-            className="decoration-brand-600/50 decoration-2 underline-offset-4 transition-colors hover:text-brand-700 hover:underline"
-          >
+      <div className="flex flex-1 flex-col px-3 pb-4 pt-1 sm:px-5 sm:pb-5">
+        <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted tnum">{p.ref}</p>
+        <h3 className="mt-1 text-base font-semibold leading-tight text-ink sm:text-lg">
+          <Link href={`/product/${p.slug}`} className="rounded-sm hover:text-brand-700 hover:underline">
             {p.title}
           </Link>
         </h3>
-        <p className="mt-1 line-clamp-1 text-[12.5px] leading-relaxed text-muted">{p.aka ? `Also: ${p.aka}` : p.focus}</p>
-        <div className="mt-auto flex flex-col items-stretch gap-2.5 border-t border-line/70 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="min-w-0">
-            <span className="block text-[9.5px] font-bold uppercase tracking-[0.15em] text-muted/90">Price</span>
-            <span className="mt-0.5 block truncate text-[12.5px] font-semibold text-ink">On request</span>
-          </span>
-          <button
-            onClick={onAdd}
-            className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-bold transition-[background-color,color,box-shadow,transform] active:scale-[0.97] ${
-              inQuote
-                ? "bg-mint text-[#286343] ring-1 ring-[#286343]/15 hover:brightness-[0.98]"
-                : "bg-deep text-white shadow-[0_6px_14px_-8px_rgba(38,29,25,0.8)] hover:bg-accent"
-            }`}
-          >
-            {inQuote ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-            {inQuote ? "Added" : "Add to quote"}
-          </button>
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3 text-xs leading-snug text-body">
+          {area && (
+            <span className="inline-flex items-start gap-1.5">
+              <Maximize2 aria-hidden="true" className="mt-px size-3.5 shrink-0 text-brand-700" />
+              <span><span className="sr-only">{areaLabel}: </span>{area}</span>
+            </span>
+          )}
+          {p.users && (
+            <span className="inline-flex items-start gap-1.5">
+              <Users aria-hidden="true" className="mt-px size-3.5 shrink-0 text-brand-700" />
+              <span><span className="sr-only">Capacity: </span>{p.users}</span>
+            </span>
+          )}
+          {!area && !p.users && <span>{categoryBySlug(p.category)?.short}</span>}
         </div>
       </div>
     </article>

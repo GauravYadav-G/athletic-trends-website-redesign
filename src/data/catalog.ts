@@ -28,41 +28,55 @@ export const waLink = (text: string) =>
   `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
 
 /* ------------------------------------------------------------ banners */
-const categoryBanners = [
+type CategoryBanner = {
+  img: string;
+  alt: string;
+  cta: string;
+  category: string;
+  eyebrow: string;
+  headline: string[];
+};
+
+const categoryBanners: CategoryBanner[] = [
   {
-    img: "/at/banner-1.webp",
-    alt: "Fun for kids — colourful multi play station with slides",
+    img: "/at/hero-play-1.jpg",
+    alt: "Children climbing and sliding on a blue and yellow multi play station in a park",
     cta: "Explore Multi Play Stations",
     category: "multi-play-stations",
-    pos: { left: "8.5%", bottom: "8%" },
+    eyebrow: "Multi-play stations",
+    headline: ["Fun", "For", "Kids"],
   },
   {
-    img: "/at/banner-2.webp",
-    alt: "Play beyond limits — inclusive wheelchair swing in a park",
+    img: "/at/hero-inclusive.webp",
+    alt: "A girl in a wheelchair on an inclusive swing, with two adults beside her",
     cta: "Explore Inclusive Play",
     category: "specially-abled-play",
-    pos: { left: "63.5%", bottom: "8%" },
+    eyebrow: "Inclusive play",
+    headline: ["Play", "Beyond", "Limits"],
   },
   {
-    img: "/at/banner-3.webp",
-    alt: "Stay active together — children playing outdoors",
+    img: "/at/hero-kids-play.jpg",
+    alt: "Three children running hand in hand across a park lawn past cones and hoops",
     cta: "Explore Outdoor Gyms",
     category: "outdoor-gym",
-    pos: { left: "63.5%", bottom: "8%" },
+    eyebrow: "Outdoor gym",
+    headline: ["Stay", "Active", "Together"],
   },
   {
-    img: "/at/hero-play-tower.webp",
-    alt: "Climb And Slide — yellow-roofed play tower with climbing wall and spiral slide",
+    img: "/at/hero-play-tower-2.jpg",
+    alt: "A yellow-roofed play tower with climbing wall, net and green and red tube slides",
     cta: "Explore Multi Play Stations",
     category: "multi-play-stations",
-    pos: { left: "7%", bottom: "6%" },
+    eyebrow: "Play towers",
+    headline: ["Climb", "And", "Slide"],
   },
   {
-    img: "/at/hero-air-walker.webp",
-    alt: "Move More Outdoors — a woman using an outdoor air walker in a park",
+    img: "/at/hero-air-walker-2.webp",
+    alt: "A woman using a green and yellow outdoor air walker in a park",
     cta: "Explore Outdoor Gyms",
     category: "outdoor-gym",
-    pos: { left: "63%", bottom: "6%" },
+    eyebrow: "Outdoor gym",
+    headline: ["Move", "More", "Outdoors"],
   },
 ];
 
@@ -881,6 +895,193 @@ const CATALOGUE_META: Record<
       "/at/p-dual-station-abdominal-bench-curved-sit-up-board.jpg",
     ],
   },
+  "outdoor-ground-parallel-bars-calisthenics-dip-bars": {
+    ref: "AT-OG-11",
+    dimensions: "2500 × 450 × 1400 mm",
+    users: "1–2 users",
+    focus: "Upper-body calisthenics & dip trainer · 2500 × 450 × 1400 mm",
+    description:
+      "AT-OG-11 Parallel Bars featuring dual parallel horizontal bars supported on heavy-duty blue powder-coated steel columns with black domed floor-mounting bases. Dimensions: L – 2500 × B – 450 × H – 1400 mm.",
+    image: "/at/p-outdoor-ground-parallel-bars-calisthenics-dip-bars.jpg",
+    photos: [
+      "/at/p-outdoor-ground-parallel-bars-calisthenics-dip-bars.jpg",
+    ],
+  },
+  "outdoor-double-ski-walker-air-strider": {
+    ref: "AT-OG-12",
+    dimensions: "1100 × 600 × 1600 mm",
+    users: "2 users",
+    focus: "Dual-station full-body cross trainer · 1100 × 600 × 1600 mm",
+    description:
+      "AT-OG-12 Double Cross Trainer featuring a central blue steel support column, four silver moving arms, dual anti-slip foot platforms, precision pivot joints, and a black domed mounting base. Dimensions: L – 1100 × B – 600 × H – 1600 mm.",
+    image: "/at/p-outdoor-double-ski-walker-air-strider.jpg",
+    photos: [
+      "/at/p-outdoor-double-ski-walker-air-strider.jpg",
+    ],
+  },
+  "outdoor-dual-height-pull-up-bars": {
+    ref: "AT-OG-13",
+    dimensions: "2400 × 250 × 2130 mm",
+    users: "2 users",
+    focus: "Dual-height calisthenics pull-up bars · 2400 × 250 × 2130 mm",
+    description:
+      "AT-OG-13 Pull Up Bars Double featuring two dual-height horizontal bars mounted on three heavy-duty blue powder-coated steel columns. Dimensions: 2400 × 250 × 2130 mm.",
+    image: "/at/p-outdoor-dual-height-pull-up-bars.jpg",
+    photos: [
+      "/at/p-outdoor-dual-height-pull-up-bars.jpg",
+    ],
+  },
+  "dual-seated-leg-press-squat-push-station": {
+    ref: "AT-OG-14",
+    dimensions: "1000 × 450 × 1400 mm",
+    users: "2 users",
+    focus: "Dual-station leg press & squat push · 1000 × 450 × 1400 mm",
+    description:
+      "AT-OG-14 Double Leg Press featuring a central blue pillar, silver upper mounting bracket, two curved silver support arms, two perforated footplates, and a lower central pivot assembly. Dimensions: 1000 × 450 × 1400 mm.",
+    image: "/at/p-dual-seated-leg-press-squat-push-station.jpg",
+    photos: [
+      "/at/p-dual-seated-leg-press-squat-push-station.jpg",
+    ],
+  },
+  "dual-seated-chest-press-bench-press-station": {
+    ref: "AT-OG-15",
+    dimensions: "1800 × 700 × 2000 mm",
+    users: "2 users",
+    focus: "Dual-station chest & upper-body press · 1800 × 700 × 2000 mm",
+    description:
+      "AT-OG-15 Double Chest Press featuring a central blue steel column, dual opposing grey seats with backrests, silver articulated press handles with black grips, and heavy-duty linkage arms. Dimensions: 1800 × 700 × 2000 mm.",
+    image: "/at/p-dual-seated-chest-press-bench-press-station.jpg",
+    photos: [
+      "/at/p-dual-seated-chest-press-bench-press-station.jpg",
+    ],
+  },
+  "outdoor-double-lat-pulldown-machine": {
+    ref: "AT-OG-16",
+    dimensions: "1600 × 800 × 1800 mm",
+    users: "2 users",
+    focus: "Dual-station overhead shoulder press · 1600 × 800 × 1800 mm",
+    description:
+      "AT-OG-16 Double Shoulder Press featuring a central blue steel column, dual opposing black seats with backrests, silver overhead press arms, and heavy-duty linkage mechanism. Dimensions: L – 1600 × B – 800 × H – 1800 mm.",
+    image: "/at/p-outdoor-double-lat-pulldown-machine.jpg",
+    photos: [
+      "/at/p-outdoor-double-lat-pulldown-machine.jpg",
+    ],
+  },
+  "vertical-shoulder-stretch": {
+    ref: "AT-OG-17",
+    dimensions: "1000 × 450 × 1400 mm (L × B × H)",
+    focus: "Standing shoulder stretch",
+    description: "The Vertical Shoulder Stretch is an outdoor exercise station with a central upright and hanging handles for standing shoulder stretches.",
+  },
+  bicycle: {
+    ref: "AT-OG-18",
+    dimensions: "1150 × 530 × 1450 mm (L × B × H)",
+    focus: "Seated outdoor cycling",
+    description: "A stationary outdoor bicycle with a raised handlebar, a contoured seat and pedals for seated exercise.",
+  },
+  "four-wheel-shoulder-builder": {
+    ref: "AT-OG-19",
+    dimensions: "1300 × 1200 × 1350 mm (L × B × H)",
+    focus: "Standing shoulder mobility",
+    description: "An outdoor shoulder exercise station with four rotating hand wheels mounted around a central upright.",
+  },
+  "triple-pull-up": {
+    ref: "AT-OG-20",
+    dimensions: "650 × 650 × 2200 mm (L × B × H)",
+    focus: "Bodyweight pull-ups",
+    description: "An outdoor pull-up station with three pairs of overhead grips arranged around a central post.",
+  },
+  "double-air-walker": {
+    ref: "AT-OG-21",
+    dimensions: "2000 × 550 × 1480 mm (L × B × H)",
+    users: "2 users",
+    focus: "Low-impact cardio",
+    description: "A two-station outdoor air walker with three blue support posts and a shared overhead frame. Four swinging arms support four individual foot platforms.",
+  },
+  "push-pull-chair": {
+    ref: "AT-OG-22",
+    dimensions: "1700 × 700 × 2000 mm (L × B × H)",
+    users: "2 users",
+    focus: "Seated upper-body push and pull exercises",
+    description: "A two-station outdoor exercise unit with opposing seats and articulated handles for seated pushing and pulling movements.",
+  },
+  "arm-pedal-bike": {
+    ref: "AT-OG-23",
+    dimensions: "1150 × 530 × 1550 mm (L × B × H)",
+    users: "1 user",
+    focus: "Seated arm and leg cycling",
+    description: "A seated outdoor exercise bike with a backrest, an upper hand crank and foot pedals for arm and leg cycling.",
+  },
+  "waist-back-massager": {
+    ref: "AT-OG-24",
+    dimensions: "1100 × 850 × 1350 mm (L × B × H)",
+    focus: "Standing waist and back massage",
+    description: "An outdoor standing station with vertical and horizontal textured rollers mounted on a central post for waist and back massage.",
+  },
+  "leg-stretch-station": {
+    ref: "AT-OG-25",
+    dimensions: "1000 × 750 × 1350 mm (L × B × H)",
+    focus: "Standing leg stretches",
+    description: "An outdoor leg stretch station with a blue looped frame mounted on a central support, a yellow top cap and a black dome base.",
+  },
+  "push-up-bars": {
+    ref: "AT-OG-26",
+    dimensions: "760 × 600 × 300 mm (L × B × H)",
+    focus: "Bodyweight push-ups",
+    description: "A pair of low outdoor push-up bars with rounded blue rails and bolt-down mounting plates.",
+  },
+  "sit-standing-twister": {
+    ref: "AT-OG-27",
+    dimensions: "1400 × 450 × 1450 mm (L × B × H)",
+    focus: "Seated and standing torso rotations",
+    description: "An outdoor twister with a rotating seat, a standing platform and looped handrails on a shared central post.",
+  },
+  "chinup-dips-leg-raise-station": {
+    ref: "AT-OG-28",
+    dimensions: "1100 × 1130 × 1900 mm (L × B × H)",
+    focus: "Chin-ups, dips and leg raises",
+    description: "An outdoor bodyweight exercise station with overhead grips for chin-ups and parallel handles for dips and leg raises.",
+  },
+  "single-leg-press": {
+    ref: "AT-OG-29",
+    dimensions: "1000 × 450 × 1400 mm (L × B × H)",
+    users: "1 user",
+    focus: "Seated leg press",
+    description: "A single-user outdoor leg press with a seat and a footplate for seated lower-body exercise.",
+  },
+  "single-chest-press": {
+    ref: "AT-OG-30",
+    dimensions: "900 × 700 × 2000 mm (L × B × H)",
+    users: "1 user",
+    focus: "Seated chest press",
+    description: "A single-user outdoor chest press with a seat, backrest and pivoting press handles.",
+  },
+  "twister-with-stepper": {
+    ref: "AT-OG-31",
+    dimensions: "1800 × 700 × 2000 mm (L × B × H)",
+    focus: "Standing torso rotations and stepping",
+    description: "An outdoor exercise station with a rotating platform and two stepper pedals on opposite sides of a shared upright.",
+  },
+  "single-pull-chair": {
+    ref: "AT-OG-32",
+    dimensions: "1600 × 800 × 1800 mm (L × B × H)",
+    users: "1 user",
+    focus: "Seated upper-body pulling",
+    description: "An outdoor pulling station with an overhead handle assembly, a seat and a backrest for seated upper-body exercise.",
+  },
+  "arm-leg-strengthener": {
+    ref: "AT-OG-33",
+    dimensions: "1150 × 750 × 1480 mm (L × B × H)",
+    users: "1 user",
+    focus: "Seated arm and leg exercise",
+    description: "An outdoor exercise station with a seat, backrest, pivoting hand grips and foot platforms for seated arm and leg movements.",
+  },
+  "balancing-beams": {
+    ref: "AT-OG-34",
+    dimensions: "1600 × 110 × 500 mm (L × B × H)",
+    focus: "Balance and coordination",
+    description: "A pair of low outdoor balance beams with rounded end caps and bolt-down mounting plates.",
+  },
   "double-arc-swing": {
     ref: "AT-PG-01",
     area: "L-9 × B-4 × H-7 Feet",
@@ -1632,8 +1833,9 @@ export type Solution = {
   slug: string;
   label: string;
   title: string;
+  cardText: string;
   blurb: string;
-  points: string[];
+  points: { title: string; text: string }[];
   image: string;
   cats: string[];
 };
@@ -1642,42 +1844,58 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "parks",
     label: "For Parks",
-    title: "Outdoor gyms & play areas for public parks",
-    blurb:
-      "Weatherproof stations for municipal parks, walking tracks and green spaces — engineered for heavy daily use by every age group.",
-    points: ["Multi-station outdoor gym layouts", "Playgrounds, swings & benches", "Safety flooring & dustbins"],
-    image: "/at/solution-photo-parks.webp",
-    cats: ["outdoor-gym", "playground-equipment", "family-swings", "park-benches", "flooring", "dustbins"],
+    title: "Outdoor fitness and play planned around the park",
+    cardText: "Fitness and play zones that follow paths and green spaces.",
+    blurb: "Fit fitness stations, play areas and seating into the landscape. Share your pathways, trees and available space so we can plan around what is already there.",
+    points: [
+      { title: "Follow existing paths", text: "Place fitness stations along the walking route or group them where visitors already stop." },
+      { title: "Separate fitness and play", text: "Allow room around each activity and keep busy routes clear of moving equipment." },
+      { title: "Plan for the landscape", text: "Show us existing trees, slopes and drainage so the layout can account for them." },
+    ],
+    image: "/at/park-drone-loop.jpg",
+    cats: ["outdoor-gym", "playground-equipment", "family-swings", "park-benches", "flooring"],
   },
   {
     slug: "schools",
     label: "For Schools",
-    title: "Safe, colourful play for every campus",
-    blurb:
-      "Multi play stations, climbing walls and sensory play — designed with rounded edges and non-slip surfaces so children can play with confidence.",
-    points: ["Age-appropriate play stations", "Climbing & sensory play", "Indoor & soft play zones"],
+    title: "School playgrounds and activity zones",
+    cardText: "Playgrounds and activity zones for different age groups.",
+    blurb: "Plan separate areas for active play, climbing and quieter activities. Start with pupil ages, the number of children using the space at recess and how staff supervise it.",
+    points: [
+      { title: "Match play to age groups", text: "Choose slides, swings and climbing equipment around the ages and abilities of your pupils." },
+      { title: "Keep supervision clear", text: "Plan sightlines, circulation and access around the areas pupils use most." },
+      { title: "Allow for surfacing", text: "Leave space around equipment and confirm the surface requirements for each model before installation." },
+    ],
     image: "/at/solution-photo-schools.webp",
     cats: ["multi-play-stations", "playground-equipment", "climbing-walls", "sensory-musical", "soft-play", "flooring"],
   },
   {
-    slug: "institutions",
-    label: "For Institutions",
-    title: "Inclusive fitness for hospitals, universities & campuses",
-    blurb:
-      "Wheelchair-accessible gyms, rehabilitation-friendly stations and CrossFit rigs for hospitals, universities, corporates and government bodies.",
-    points: ["Specially abled outdoor gyms", "Inclusive playground items", "Functional training rigs"],
-    image: "/at/solution-photo-institutions.webp",
-    cats: ["specially-abled-gym", "specially-abled-play", "outdoor-gym", "crossfit-rigs", "park-benches", "flooring"],
+    slug: "communities",
+    label: "For Societies",
+    title: "Compact recreation for residential societies",
+    cardText: "Compact play and fitness areas for shared courtyards.",
+    blurb: "Make room for children’s play, everyday exercise and seating in a shared courtyard or garden. We can help you choose equipment that fits the footprint while keeping access routes clear.",
+    points: [
+      { title: "Work with the available footprint", text: "Share dimensions, entrances and existing features so we can recommend a compact equipment mix." },
+      { title: "Make room for different residents", text: "Set children’s play apart from fitness stations and provide somewhere for families to sit nearby." },
+      { title: "Plan installation access", text: "Confirm delivery routes, permitted working hours and where installers can stage materials." },
+    ],
+    image: "/at/solution-photo-communities.webp",
+    cats: ["family-swings", "playground-equipment", "outdoor-gym", "multi-play-stations", "park-benches", "flooring"],
   },
   {
-    slug: "communities",
-    label: "For Communities",
-    title: "Amenities that bring residents together",
-    blurb:
-      "Complete outdoor gym and kids' play zones for residential societies, townships and builders — from layout and manufacturing through to installation.",
-    points: ["Society gym & play zones", "Clubhouse indoor play", "Turnkey layout to installation"],
-    image: "/at/solution-photo-communities.webp",
-    cats: ["outdoor-gym", "multi-play-stations", "family-swings", "indoor-play", "park-benches", "flooring"],
+    slug: "institutions",
+    label: "For Public Spaces",
+    title: "Outdoor equipment for busy public spaces",
+    cardText: "Durable, serviceable equipment for busy shared sites.",
+    blurb: "Equip municipal grounds, campuses and other high-traffic sites for daily use. Plan for peak visitor numbers, accessibility and routine upkeep from the start.",
+    points: [
+      { title: "Plan for peak use", text: "Group complementary stations and allow space for waiting without blocking access routes." },
+      { title: "Consider accessible equipment", text: "Review approach space, surfaces and station choices with the people who will use the site." },
+      { title: "Make upkeep manageable", text: "Ask about inspection schedules, replacement parts and how to identify each installed model." },
+    ],
+    image: "/at/gallery-fitness-trail.jpg",
+    cats: ["outdoor-gym", "specially-abled-gym", "climbing-walls", "park-benches", "flooring", "dustbins"],
   },
 ];
 

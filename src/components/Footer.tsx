@@ -30,11 +30,11 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.5fr_0.9fr_1.1fr_1fr_1.4fr] lg:gap-8">
           <div className="col-span-2 sm:col-span-1">
             <Logo light />
-            <p className="mt-5 max-w-[34ch] text-[14px] leading-relaxed">
+            <p className="mt-5 max-w-[36ch] text-[15px] leading-7">
               Designing and manufacturing durable outdoor gym and playground equipment for parks, schools and
               communities nationwide. <span className="text-white/90">Get Moving, Get Fit, Feel Great.</span>
             </p>
-            <SocialIcons light className="mt-6" />
+            <SocialIcons light className="mt-5" />
           </div>
 
           <Col title="Quick links">

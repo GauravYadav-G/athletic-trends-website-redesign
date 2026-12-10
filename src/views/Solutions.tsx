@@ -11,7 +11,10 @@ export default function SolutionsPage({ slug }: { slug?: string }) {
   const s = solutionBySlug(slug) ?? SOLUTIONS[0];
   const { setDrawer } = useStoreActions();
   const cats = s.cats.map((c) => CATEGORIES.find((x) => x.slug === c)).filter(Boolean) as typeof CATEGORIES;
-  const picks = PRODUCTS.filter((p) => s.cats.includes(p.category)).slice(0, 4);
+  const picks = cats.flatMap(({ slug }) => {
+    const product = PRODUCTS.find(item => item.category === slug);
+    return product ? [product] : [];
+  }).slice(0, 4);
 
   return (
     <div>
@@ -46,14 +49,16 @@ export default function SolutionsPage({ slug }: { slug?: string }) {
       {/* what's included */}
       <section className="bg-canvas pb-16 lg:pb-24">
         <Container>
-          <div className="grid gap-3.5 sm:grid-cols-3 lg:gap-4">
+          <SectionHeading title="What to plan for" />
+          <div className="mt-6 grid gap-3.5 sm:grid-cols-3 lg:gap-4">
             {s.points.map((point, index) => (
-              <Reveal key={point} delay={index * 0.05}>
+              <Reveal key={point.title} delay={index * 0.05}>
                 <div className="h-full rounded-[22px] bg-surface p-6 shadow-[0_18px_40px_-32px_rgba(48,37,32,0.55)] ring-1 ring-white/60">
                   <span className="text-[26px] font-extrabold leading-none tracking-[-0.03em] text-brand-600 tnum">
                     {pad(index + 1)}
                   </span>
-                  <p className="mt-5 text-[14.5px] font-bold leading-snug text-ink">{point}</p>
+                  <h3 className="mt-4 text-base font-bold leading-snug">{point.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-body">{point.text}</p>
                 </div>
               </Reveal>
             ))}
