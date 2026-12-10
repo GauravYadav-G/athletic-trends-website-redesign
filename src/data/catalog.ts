@@ -375,6 +375,510 @@ const CATALOGUE_META: Record<
     image: "/at/p-multi-play-station-ati-mps-29-1.jpg",
     photos: [
       "/at/p-multi-play-station-ati-mps-29-1.jpg",
+      "/at/p-multi-play-station-ati-mps-29-2.jpg",
+      "/at/p-multi-play-station-ati-mps-29-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-30": {
+    ref: "ATI-MPS-30",
+    dimensions: "21 × 24 × 12.66 ft (L × W × H)",
+    safePlayArea: "24 × 26 ft",
+    users: "Multi-user",
+    focus: "Spiral slide, double slide, straight slide & dual canopies · Safe Play: 24 × 26 ft",
+    description:
+      "Multi Play Station ATI-MPS-30 featuring a red spiral slide, blue double slide, green straight slide, yellow rock climber and rung ladder, interactive number-grid and abacus panels, and dual flower-themed roof canopies. Equipment size: 21 × 24 × 12.66 ft (L × W × H). Safe play area: 24 × 26 ft.",
+    image: "/at/p-multi-play-station-ati-mps-30-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-30-1.jpg",
+      "/at/p-multi-play-station-ati-mps-30-2.jpg",
+      "/at/p-multi-play-station-ati-mps-30-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-31": {
+    ref: "ATI-MPS-31",
+    dimensions: "48 × 10.6 × 12 Ft",
+    safePlayArea: "51 × 12.66 Ft",
+    users: "Multi-user",
+    focus: "Spiral slide, double slide, tunnel slide & fish tunnel · Safe Play: 51 × 12.66 Ft",
+    description:
+      "Multi Play Station ATI-MPS-31 featuring a red spiral slide, blue double slide, green straight slide, multi-color tunnel slide, red fish-themed crawl tunnel, covered bridge, access staircase, and dual themed roof canopies. Equipment size: 48 × 10.6 × 12 Ft. Safe play area: 51 × 12.66 Ft.",
+    image: "/at/p-multi-play-station-ati-mps-31-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-31-1.jpg",
+      "/at/p-multi-play-station-ati-mps-31-2.jpg",
+      "/at/p-multi-play-station-ati-mps-31-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-32": {
+    ref: "ATI-MPS-32",
+    dimensions: "30 × 10.6 × 12 Ft",
+    safePlayArea: "32 × 12.66 Ft",
+    users: "Multi-user",
+    focus: "Spiral slide, tunnel slide, 2 straight slides & fish tunnel · Safe Play: 32 × 12.66 Ft",
+    description:
+      "Multi Play Station ATI-MPS-32 featuring a blue spiral slide, blue-orange tunnel slide, green and yellow straight slides, red fish-themed crawl tunnel, snail topper, and dual themed roof canopies. Equipment size: 30 × 10.6 × 12 Ft. Safe play area: 32 × 12.66 Ft.",
+    image: "/at/p-multi-play-station-ati-mps-32-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-32-1.jpg",
+      "/at/p-multi-play-station-ati-mps-32-2.jpg",
+      "/at/p-multi-play-station-ati-mps-32-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-33": {
+    ref: "ATI-MPS-33",
+    dimensions: "52 × 10.6 × 12.66 Ft",
+    safePlayArea: "54 × 13.66 Ft",
+    users: "Multi-user",
+    focus: "Spiral slide, tunnel slide, 3 straight slides & dual tunnels · Safe Play: 54 × 13.66 Ft",
+    description:
+      "Multi Play Station ATI-MPS-33 featuring an orange spiral slide, green-clear-orange tunnel slide, green, blue, and yellow straight slides, red rock climber, yellow fish crawl tunnel, red crawl tunnel, and three themed roof canopies. Equipment size: 52 × 10.6 × 12.66 Ft. Safe play area: 54 × 13.66 Ft.",
+    image: "/at/p-multi-play-station-ati-mps-33-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-33-1.jpg",
+      "/at/p-multi-play-station-ati-mps-33-2.jpg",
+      "/at/p-multi-play-station-ati-mps-33-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-34": {
+    ref: "ATI-MPS-34",
+    dimensions: "38 × 10.6 × 12.66 Ft",
+    safePlayArea: "40 × 12.66 Ft",
+    users: "Multi-user",
+    focus: "Spiral slide, double slide, tunnel slide & hanging steppers · Safe Play: 40 × 12.66 Ft",
+    description:
+      "Multi Play Station ATI-MPS-34 featuring a blue spiral slide, red double slide, blue-clear-yellow tunnel slide, rock climber, suspended disc steppers, covered bridges, and three themed roof canopies. Equipment size: 38 × 10.6 × 12.66 Ft. Safe play area: 40 × 12.66 Ft.",
+    image: "/at/p-multi-play-station-ati-mps-34-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-34-1.jpg",
+      "/at/p-multi-play-station-ati-mps-34-2.jpg",
+      "/at/p-multi-play-station-ati-mps-34-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-35": {
+    ref: "ATI-MPS-35",
+    dimensions: "38 × 16 × 12.66 Ft",
+    safePlayArea: "40 × 18 Ft",
+    users: "Multi-user",
+    focus: "Curved tunnel slide, spiral slide, double slide & bridges · Safe Play: 40 × 18 Ft",
+    description:
+      "Multi Play Station ATI-MPS-35 featuring a red-yellow-clear curved tunnel slide, blue spiral slide, yellow double slide, red-yellow straight slide, spiral climber, arched connecting bridges, and three themed roof canopies. Equipment size: 38 × 16 × 12.66 Ft. Safe play area: 40 × 18 Ft.",
+    image: "/at/p-multi-play-station-ati-mps-35-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-35-1.jpg",
+      "/at/p-multi-play-station-ati-mps-35-2.jpg",
+      "/at/p-multi-play-station-ati-mps-35-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-36": {
+    ref: "ATI-MPS-36",
+    dimensions: "51 × 16 × 16.66 Ft",
+    safePlayArea: "53 × 18 Ft",
+    users: "Multi-user",
+    focus: "Curved tunnel slide, spiral slide, 2 straight slides & 2 swings · Safe Play: 53 × 18 Ft",
+    description:
+      "Multi Play Station ATI-MPS-36 featuring a red-yellow-clear curved tunnel slide, red spiral slide, yellow and green straight slides, two swings, yellow fish crawl tunnel, covered ramp bridge, and three themed roof canopies. Equipment size: 51 × 16 × 16.66 Ft. Safe play area: 53 × 18 Ft.",
+    image: "/at/p-multi-play-station-ati-mps-36-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-36-1.jpg",
+      "/at/p-multi-play-station-ati-mps-36-2.jpg",
+      "/at/p-multi-play-station-ati-mps-36-3.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-37": {
+    ref: "ATI-MPS-37",
+    dimensions: "46 × 21 × 16.66 Ft",
+    safePlayArea: "48 × 23 Ft",
+    users: "Multi-user",
+    focus: "Curved & straight tunnel slides, 2 swings & 3 canopies · Safe Play: 48 × 23 Ft",
+    description:
+      "Multi Play Station ATI-MPS-37 featuring a red-yellow-clear curved tunnel slide, blue-clear-green-yellow tunnel slide, green straight slide, two swings, yellow fish crawl tunnel, covered ramp bridge, and three themed roof canopies. Equipment size: 46 × 21 × 16.66 Ft. Safe play area: 48 × 23 Ft.",
+    image: "/at/p-multi-play-station-ati-mps-37-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-37-1.jpg",
+      "/at/p-multi-play-station-ati-mps-37-2.jpg",
+    ],
+  },
+  "multi-play-station-ati-mps-38": {
+    ref: "ATI-MPS-38",
+    dimensions: "50 × 20 × 19 Ft",
+    safePlayArea: "54 × 24 Ft",
+    users: "Multi-user",
+    focus: "Triple wave slide, tunnel slide, spiral slide & covered bridges · Safe Play: 54 × 24 Ft",
+    description:
+      "Multi Play Station ATI-MPS-38 featuring a triple multi-color wave slide, red-yellow-clear tunnel slide, red spiral slide, green straight slide, dual covered ramp bridges, butterfly topper, and themed roof canopies. Equipment size: 50 × 20 × 19 Ft. Safe play area: 54 × 24 Ft.",
+    image: "/at/p-multi-play-station-ati-mps-38-1.jpg",
+    photos: [
+      "/at/p-multi-play-station-ati-mps-38-1.jpg",
+      "/at/p-multi-play-station-ati-mps-38-2.jpg",
+      "/at/p-multi-play-station-ati-mps-38-3.jpg",
+    ],
+  },
+  "trampoline": {
+    ref: "AT-TR-01",
+    dimensions: "6, 8, 10, 12, 14 & 16 Ft Dia.",
+    users: "Multi-user",
+    focus: "Safety mesh enclosure, padded frame & galvanized U-legs · 6–16 Ft",
+    description:
+      "Safety Enclosure Trampoline available in 6, 8, 10, 12, 14, and 16 feet diameters. Features a circular jumping mat with padded protective frame, full-height fine mesh safety enclosure with front zipper entrance, lime-green padded support poles with upper enclosure ring, and galvanized steel tubular legs with U-shaped ground supports.",
+    image: "/at/p-safety-enclosure-trampoline.jpg",
+    photos: [
+      "/at/p-safety-enclosure-trampoline.jpg",
+    ],
+  },
+  "rock-climbing-wall": {
+    ref: "AT-CW-01",
+    dimensions: "10 ft (L) × 8 ft (W) × 6 ft (H)",
+    users: "Multi-user",
+    focus: "Dual textured rock panels, coloured grips & central ladder · 10 × 8 × 6 ft",
+    description:
+      "Rock Climbing Wall – Dual Panel Configuration featuring two grey rock-textured artificial climbing panels with multi-coloured climbing grips (red, blue, yellow, and green), central black metal climbing ladder with horizontal curved rungs, rounded openings, and lower crawl-through openings. Dimensions: 10 ft (L) × 8 ft (W) × 6 ft (H).",
+    image: "/at/p-rock-climbing-wall-dual-panel.jpg",
+    photos: [
+      "/at/p-rock-climbing-wall-dual-panel.jpg",
+    ],
+  },
+  "dustbin-ati-db-01": {
+    ref: "ATI-DB-01",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L cartoon rabbit dustbin with hinged lid",
+    description:
+      "ATI-DB-01 Rabbit-Shaped Dustbin with 70 Litres capacity. Cartoon rabbit-shaped outdoor dustbin featuring a yellow and peach-coloured body, red ears, hands, and feet, and a blue integrated waste container with hinged lid.",
+    image: "/at/p-rabbit-shaped-dustbin-ati-db-01.jpg",
+    photos: [
+      "/at/p-rabbit-shaped-dustbin-ati-db-01.jpg",
+    ],
+  },
+  "dustbin-ati-db-02": {
+    ref: "ATI-DB-02",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L ice cream cone decorative dustbin",
+    description:
+      "ATI-DB-02 Ice Cream-Shaped Dustbin with 70 Litres capacity. Features a white soft-serve ice cream upper section with large oval waste-disposal opening, brown/golden cone-shaped cylindrical body with vertical spiral fluted detailing, and circular widened support pedestal base.",
+    image: "/at/p-ice-cream-shaped-dustbin-ati-db-02.jpg",
+    photos: [
+      "/at/p-ice-cream-shaped-dustbin-ati-db-02.jpg",
+    ],
+  },
+  "dustbin-ati-db-03": {
+    ref: "ATI-DB-03",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L penguin-shaped decorative dustbin",
+    description:
+      "ATI-DB-03 Penguin-Shaped Dustbin with 70 Litres capacity. Features a glossy black penguin body, white front belly panel, wide open beak disposal opening with yellow outer rim and red interior, white circular eyes with black pupils, and yellow integrated feet.",
+    image: "/at/p-penguin-shaped-dustbin-ati-db-03.jpg",
+    photos: [
+      "/at/p-penguin-shaped-dustbin-ati-db-03.jpg",
+    ],
+  },
+  "dustbin-ati-db-04": {
+    ref: "ATI-DB-04",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L blue penguin-shaped decorative dustbin",
+    description:
+      "ATI-DB-04 Blue Penguin-Shaped Dustbin with 70 Litres capacity. Features a glossy blue penguin body, white front belly section, large open mouth with yellow outer border and red inner lining, red bow tie decoration, and two integrated grey feet.",
+    image: "/at/p-blue-penguin-shaped-dustbin-ati-db-04.jpg",
+    photos: [
+      "/at/p-blue-penguin-shaped-dustbin-ati-db-04.jpg",
+    ],
+  },
+  "dustbin-ati-db-05": {
+    ref: "ATI-DB-05",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L bear-shaped decorative dustbin",
+    description:
+      "ATI-DB-05 Bear-Shaped Dustbin with 70 Litres capacity. Features a golden-yellow bear with textured brown mane and dark claws holding a black cylindrical dustbin with cream side panel, white circular lid, and oval upper waste-disposal opening.",
+    image: "/at/p-bear-shaped-dustbin-ati-db-05.jpg",
+    photos: [
+      "/at/p-bear-shaped-dustbin-ati-db-05.jpg",
+    ],
+  },
+  "dustbin-ati-db-06": {
+    ref: "ATI-DB-06",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L cartoon bear decorative dustbin",
+    description:
+      "ATI-DB-06 Original Bear-Shaped Dustbin with 70 Litres capacity. Features a golden-tan cartoon bear in a glossy red shirt and yellow trousers holding a blue integrated cylindrical dustbin with black opening, rounded ears, cream muzzle, and expressive eyes.",
+    image: "/at/p-original-bear-shaped-dustbin-ati-db-06.jpg",
+    photos: [
+      "/at/p-original-bear-shaped-dustbin-ati-db-06.jpg",
+    ],
+  },
+  "dustbin-ati-db-07": {
+    ref: "ATI-DB-07",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L monkey-shaped decorative dustbin",
+    description:
+      "ATI-DB-07 Construction Worker Monkey-Shaped Dustbin with 70 Litres capacity. Features a friendly cartoon monkey wearing a green safety helmet, yellow shirt, and black overalls holding an integrated green cylindrical dustbin with black top rim, red swing-flap lid, and white platform base with integrated shoes.",
+    image: "/at/p-construction-worker-monkey-shaped-dustbin-ati-db-07.jpg",
+    photos: [
+      "/at/p-construction-worker-monkey-shaped-dustbin-ati-db-07.jpg",
+    ],
+  },
+  "dustbin-ati-db-08": {
+    ref: "ATI-DB-08",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L bear-shaped decorative dustbin",
+    description:
+      "ATI-DB-08 Bear-Shaped Dustbin with 70 Litres capacity. Features a friendly light-tan/cream cartoon bear in a red upper garment and yellow lower body holding a blue cylindrical dustbin with open top waste-disposal opening and black integrated feet.",
+    image: "/at/p-bear-shaped-dustbin-ati-db-08.jpg",
+    photos: [
+      "/at/p-bear-shaped-dustbin-ati-db-08.jpg",
+    ],
+  },
+  "dustbin-ati-db-09": {
+    ref: "ATI-DB-09",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L gorilla-shaped decorative dustbin",
+    description:
+      "ATI-DB-09 Gorilla Character Dustbin with 70 Litres capacity. Features a cartoon gorilla sanitation worker wearing a purple cap, yellow shirt with dark blue collar, and green overalls holding a large green tapered cylindrical dustbin with wide oval top rim opening.",
+    image: "/at/p-gorilla-character-dustbin-ati-db-09.jpg",
+    photos: [
+      "/at/p-gorilla-character-dustbin-ati-db-09.jpg",
+    ],
+  },
+  "dustbin-ati-db-10": {
+    ref: "ATI-DB-10",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L white & grey rabbit decorative dustbin",
+    description:
+      "ATI-DB-10 Rabbit-Shaped Dustbin with 70 Litres capacity. Features a white and grey cartoon rabbit with two long upright ears holding a blue cylindrical dustbin with wide black circular top rim and black circular bottom support.",
+    image: "/at/p-rabbit-shaped-dustbin-ati-db-10.jpg",
+    photos: [
+      "/at/p-rabbit-shaped-dustbin-ati-db-10.jpg",
+    ],
+  },
+  "dustbin-ati-db-11": {
+    ref: "ATI-DB-11",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L mouse-shaped decorative dustbin",
+    description:
+      "ATI-DB-11 Mouse Character Dustbin with 70 Litres capacity. Features an orange cartoon mouse in a green polka-dot shirt and shorts with blue rectangular platform base, holding a dark-green tapered cylindrical dustbin with light-green hinged lid.",
+    image: "/at/p-mouse-character-dustbin-ati-db-11.jpg",
+    photos: [
+      "/at/p-mouse-character-dustbin-ati-db-11.jpg",
+    ],
+  },
+  "dustbin-ati-db-12": {
+    ref: "ATI-DB-12",
+    dimensions: "70 Litres Capacity",
+    users: "Outdoor",
+    focus: "70L modern cylindrical outdoor dustbin",
+    description:
+      "ATI-DB-12 Outdoor Cylindrical Dustbin with 70 Litres capacity. Features orange vertical panels with black separators, wide circular black top cover with stainless-steel ashtray insert, horizontal rectangular disposal opening, and black cylindrical pedestal with circular floor-mounting flange.",
+    image: "/at/p-outdoor-cylindrical-dustbin-ati-db-12.jpg",
+    photos: [
+      "/at/p-outdoor-cylindrical-dustbin-ati-db-12.jpg",
+    ],
+  },
+  "sbr-floor-tiles": {
+    ref: "AT-FL-01",
+    users: "Gyms & Indoor Halls",
+    focus: "Matte speckled SBR rubber & interlocking floor tiles",
+    description:
+      "SBR Floor Tiles crafted from recycled SBR rubber granules with a fine speckled, matte, non-slip finish. Available in straight-edge square tiles (charcoal grey, terracotta red, blue, green, and black) and puzzle-shaped interlocking modular tiles (grey, charcoal black, and reddish brown) for gyms, indoor halls, and multipurpose spaces.",
+    image: "/at/p-sbr-floor-tiles-1.jpg",
+    photos: [
+      "/at/p-sbr-floor-tiles-1.jpg",
+      "/at/p-sbr-floor-tiles-2.jpg",
+      "/at/p-sbr-floor-tiles-3.jpg",
+      "/at/p-sbr-floor-tiles-4.jpg",
+    ],
+  },
+  "grass-turf": {
+    users: "Playgrounds & Sports",
+    focus: "Dense artificial grass turf for playgrounds, lawns & sports halls",
+    description:
+      "High-quality artificial Grass Turf with dense green pile, uniform coverage, and durable black grid backing. Ideal for outdoor playgrounds, residential lawns, pet-friendly surfaces, recreational football grounds, and indoor sports halls with boundary markings.",
+    image: "/at/p-grass-turf-1.jpg",
+    photos: [
+      "/at/p-grass-turf-1.jpg",
+      "/at/p-grass-turf-2.jpg",
+      "/at/p-grass-turf-3.jpg",
+      "/at/p-grass-turf-4.jpg",
+    ],
+  },
+  "epdm-flooring": {
+    users: "Playgrounds & Schools",
+    focus: "Seamless granular EPDM safety surfacing in custom patterns",
+    description:
+      "Seamless EPDM Rubber Safety Flooring with fine granular texture and smooth colour transitions. Custom-installed in vibrant patterned zones, hopscotch markings, floral motifs, and geometric designs for outdoor playgrounds, spinner zones, and covered play areas.",
+    image: "/at/p-epdm-flooring-1.jpg",
+    photos: [
+      "/at/p-epdm-flooring-1.jpg",
+      "/at/p-epdm-flooring-2.jpg",
+      "/at/p-epdm-flooring-3.jpg",
+      "/at/p-epdm-flooring-4.jpg",
+    ],
+  },
+  "volleyball-court": {
+    users: "Sports & Schools",
+    focus: "Textured acrylic volleyball court with teal-green & royal blue finish",
+    description:
+      "Synthetic / Acrylic Flooring – Volleyball Court featuring a smooth, textured acrylic sports coating with teal-green playing area, royal blue outer border, and precise white boundary, centre, and service lines for outdoor courts.",
+    image: "/at/p-volleyball-court.jpg",
+    photos: [
+      "/at/p-volleyball-court.jpg",
+    ],
+  },
+  "basketball-court": {
+    users: "Sports & Schools",
+    focus: "Bright blue & red acrylic basketball court with green perimeter",
+    description:
+      "Synthetic / Acrylic Flooring – Basketball Court featuring bright blue acrylic coating, red key areas and centre circle, green outer perimeter, and crisp white court lines, arcs, and boundaries.",
+    image: "/at/p-basketball-court.jpg",
+    photos: [
+      "/at/p-basketball-court.jpg",
+    ],
+  },
+  "badminton-court": {
+    users: "Sports & Clubs",
+    focus: "Green acrylic badminton court with contrasting red perimeter",
+    description:
+      "Synthetic / Acrylic Flooring – Badminton Court featuring a green acrylic playing surface with contrasting red perimeter and precise white court markings.",
+    image: "/at/p-badminton-court.jpg",
+    photos: [
+      "/at/p-badminton-court.jpg",
+    ],
+  },
+  "tennis-court": {
+    users: "Sports & Clubs",
+    focus: "Cobalt-blue acrylic tennis court with green outer perimeter",
+    description:
+      "Synthetic / Acrylic Flooring – Tennis Court featuring a cobalt-blue acrylic playing surface, green outer perimeter, and precise white tennis markings.",
+    image: "/at/p-tennis-court.jpg",
+    photos: [
+      "/at/p-tennis-court.jpg",
+    ],
+  },
+  "single-air-walker-air-strider": {
+    ref: "AT-OG-01",
+    dimensions: "1100 × 550 × 1480 mm",
+    users: "1 user",
+    focus: "Cardio stride trainer · 1100 × 550 × 1480 mm",
+    description:
+      "AT-OG-01 Air Walker with heavy-duty blue-painted steel frame, curved horizontal silver handrail, dual independent swinging anti-slip metal footplates, integrated pivot and bearing mechanism, and central floor-mounting assembly. Dimensions: 1100 × 550 × 1480 mm.",
+    image: "/at/p-single-air-walker-air-strider.jpg",
+    photos: [
+      "/at/p-single-air-walker-air-strider.jpg",
+    ],
+  },
+  "outdoor-double-air-walker-surfboard-station": {
+    ref: "AT-OG-02",
+    dimensions: "1150 × 900 × 1250 mm",
+    users: "2 users",
+    focus: "Waist & core balance trainer · 1150 × 900 × 1250 mm",
+    description:
+      "AT-OG-02 Surf Board with central blue powder-coated steel column, four horizontal blue grip arms with rounded ends, two silver anti-slip foot platforms on dual angled tubular supports, side-mounted pivot assemblies, and black domed mounting cover. Dimensions: 1150 × 900 × 1250 mm.",
+    image: "/at/p-outdoor-double-air-walker-surfboard-station.jpg",
+    photos: [
+      "/at/p-outdoor-double-air-walker-surfboard-station.jpg",
+    ],
+  },
+  "standing-waist-twister-3-station-rotator": {
+    ref: "AT-OG-03",
+    dimensions: "1700 × 1300 × 1350 mm",
+    users: "3 users",
+    focus: "3-station waist rotator · 1700 × 1300 × 1350 mm",
+    description:
+      "AT-OG-03 Triple Twister featuring a blue central post, circular silver handrail, and three radial arms with anti-slip foot platforms. Dimensions: 1700 × 1300 × 1350 mm (L × B × H).",
+    image: "/at/p-standing-waist-twister-3-station-rotator.jpg",
+    photos: [
+      "/at/p-standing-waist-twister-3-station-rotator.jpg",
+    ],
+  },
+  "horse-riding-machine-body-rider": {
+    ref: "AT-OG-04",
+    dimensions: "1700 × 1300 × 1350 mm",
+    users: "1 user",
+    focus: "Full-body rowing & riding trainer · 1700 × 1300 × 1350 mm",
+    description:
+      "AT-OG-04 Horse Rider featuring a blue powder-coated steel frame with a grey saddle seat, angled silver handlebar with black grips, dual footrests, and integrated pivot mechanism. Dimensions (L × B × H): 1700 × 1300 × 1350 mm.",
+    image: "/at/p-horse-riding-machine-body-rider.jpg",
+    photos: [
+      "/at/p-horse-riding-machine-body-rider.jpg",
+    ],
+  },
+  "outdoor-elliptical-cross-trainer-ski-stepper": {
+    ref: "AT-OG-05",
+    dimensions: "1200 × 540 × 1600 mm",
+    users: "1 user",
+    focus: "Full-body elliptical cross trainer · 1200 × 540 × 1600 mm",
+    description:
+      "AT-OG-05 Elliptical Exerciser featuring a blue and silver outdoor elliptical trainer frame, two vertical black-grip handles, dual anti-slip foot platforms, connecting linkage arms, and a central mounting base. Dimensions (L × B × H): 1200 × 540 × 1600 mm.",
+    image: "/at/p-outdoor-elliptical-cross-trainer-ski-stepper.jpg",
+    photos: [
+      "/at/p-outdoor-elliptical-cross-trainer-ski-stepper.jpg",
+    ],
+  },
+  "outdoor-rowing-machine": {
+    ref: "AT-OG-06",
+    dimensions: "1280 × 800 × 1150 mm",
+    users: "1 user",
+    focus: "Upper-body & back rowing trainer · 1280 × 800 × 1150 mm",
+    description:
+      "AT-OG-06 Rowing Machine featuring a blue rectangular steel base frame, silver articulated rowing handles with black rubber grips, integrated grey seat and backrest, dual pivot-linkage support mechanism, and front stabilising crossbar with black grips. Dimensions (L × B × H): 1280 × 800 × 1150 mm.",
+    image: "/at/p-outdoor-rowing-machine.jpg",
+    photos: [
+      "/at/p-outdoor-rowing-machine.jpg",
+    ],
+  },
+  "outdoor-double-shoulder-wheel-tai-chi-wheel": {
+    ref: "AT-OG-07",
+    dimensions: "850 × 800 × 1800 mm",
+    users: "2 users",
+    focus: "Shoulder mobility & rotator cuff trainer · 850 × 800 × 1800 mm",
+    description:
+      "AT-OG-07 Shoulder Wheel featuring two large vertical rotating six-spoke metal wheels with spherical hand-grips, central blue powder-coated steel support, silver metallic hubs and rotating axle assemblies, and black domed floor-mounting base. Dimensions (L × B × H): 850 × 800 × 1800 mm.",
+    image: "/at/p-outdoor-double-shoulder-wheel-tai-chi-wheel.jpg",
+    photos: [
+      "/at/p-outdoor-double-shoulder-wheel-tai-chi-wheel.jpg",
+    ],
+  },
+  "outdoor-parallel-bars-station-dual-dip-station": {
+    ref: "AT-OG-08",
+    dimensions: "1800 × 550 × 1560 mm",
+    users: "2 users",
+    focus: "Double-loop calisthenics & dip bars · 1800 × 550 × 1560 mm",
+    description:
+      "AT-OG-08 Exercising Bar featuring a blue powder-coated central post with silver dome caps, symmetrical double-loop tubular rails, and a floor-mounted base. Dimensions (L × B × H): 1800 × 550 × 1560 mm.",
+    image: "/at/p-outdoor-parallel-bars-station-dual-dip-station.jpg",
+    photos: [
+      "/at/p-outdoor-parallel-bars-station-dual-dip-station.jpg",
+    ],
+  },
+  "outdoor-fitness-stepper-machine": {
+    ref: "AT-OG-09",
+    dimensions: "1000 × 800 × 1400 mm",
+    users: "1 user",
+    focus: "Lower-body pivoting stepper · 1000 × 800 × 1400 mm",
+    description:
+      "AT-OG-09 Stepper featuring a central vertical silver steel column, blue horizontal handlebar with black rubber handgrips, dual independent black anti-slip pivoting footplates, and floor-mounted supporting frame. Dimensions (L × B × H): 1000 × 800 × 1400 mm.",
+    image: "/at/p-outdoor-fitness-stepper-machine.jpg",
+    photos: [
+      "/at/p-outdoor-fitness-stepper-machine.jpg",
+    ],
+  },
+  "dual-station-abdominal-bench-curved-sit-up-board": {
+    ref: "AT-OG-10",
+    dimensions: "1500 × 1150 × 650 mm",
+    users: "2 users",
+    focus: "Dual-station core & abdominal trainer · 1500 × 1150 × 650 mm",
+    description:
+      "AT-OG-10 Double Situp Board featuring two opposing elevated curved platforms with parallel horizontal metal slats, heavy-duty blue-painted tubular steel frame, central vertical column with silver protective cap, and foot support bars with black rubber grip sleeves. Dimensions: 1500 × 1150 × 650 mm.",
+    image: "/at/p-dual-station-abdominal-bench-curved-sit-up-board.jpg",
+    photos: [
+      "/at/p-dual-station-abdominal-bench-curved-sit-up-board.jpg",
     ],
   },
   "double-arc-swing": {
@@ -923,16 +1427,19 @@ const originalProducts: Product[] = RAW_PRODUCTS.map((r) => {
 const catalogueProducts: Product[] = catalogue.map(item => {
   const original = originalProducts.find(product => product.slug === item.slug);
   const photos = item.photos.map(id => `/catalogue-2025/${id}.webp`);
+  const meta = CATALOGUE_META[item.slug];
   if (original) {
+    const gallery = meta?.photos ?? (meta?.image ? [meta.image] : [original.image, ...photos]);
     return {
       ...original,
+      ...meta,
       name: item.name,
       title: item.name,
       aka: original.name,
-      photos: [original.image, ...photos],
+      image: gallery[0],
+      photos: gallery,
     };
   }
-  const meta = CATALOGUE_META[item.slug];
   const gallery = meta?.photos ?? (meta?.image ? [meta.image] : photos);
   return {
     slug: item.slug,

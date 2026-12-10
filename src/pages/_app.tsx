@@ -9,6 +9,7 @@ import { StoreProvider, useDrawerState, useQuickState } from "../lib/store";
 import { useRoute } from "../lib/router";
 import { useSmoothScroll } from "../lib/useSmoothScroll";
 import { categoryBySlug, productBySlug, solutionBySlug } from "../data/catalog";
+import { postBySlug } from "../data/blog";
 import "lenis/dist/lenis.css";
 import "../index.css";
 
@@ -35,6 +36,8 @@ export default function App({ Component, pageProps, router }: AppProps) {
     "/solutions": "Solutions",
     "/solutions/[slug]": solutionBySlug(pageProps.slug)?.label,
     "/about": "About us", "/contact": "Contact us",
+    "/gallery": "Gallery", "/blog": "Blog", "/blog/[slug]": postBySlug(pageProps.slug)?.title,
+    "/careers": "Careers",
   };
   return (
     <LazyMotion features={domAnimation}>

@@ -1,0 +1,23 @@
+Homepage client artwork
+The source images were cropped, resized, centered on a shared canvas, and converted to WebP.
+
+Air Force crest — Indian Air Force, Government Open Data License - India
+https://commons.wikimedia.org/wiki/File:Indian_Air_Force_Crest.svg
+Army circular insignia — Indian Army, vector by HunterdeltaX15, Government Open Data License - India
+https://commons.wikimedia.org/wiki/File:Indian_Army_Circular_Insignia.svg
+https://data.gov.in/government-open-data-license-india
+
+Navy insignia — Indian Navy, vector by Swapnil1101
+https://commons.wikimedia.org/wiki/File:Indian_Navy_Insignia.svg
+Reserve Bank of India seal
+https://commons.wikimedia.org/wiki/File:Seal_of_the_Reserve_Bank_of_India.svg
+Taj Hotels wordmark — Taj Hotels, based on the 2017 annual report
+https://commons.wikimedia.org/wiki/File:Taj_Hotels_logo.svg
+Gaurs Group wordmark
+https://www.gaursonsindia.com/images/logo.png
+Gurugram Metropolitan Development Authority logo
+https://www.gmda.gov.in/asset/images/gmda_logo_trans.png
+Municipal Corporation of Delhi crest
+https://mcdonline.nic.in/portal/static/images/mcd.png
+
+CAG and Development Authorities use the existing artwork from public/company/colour.

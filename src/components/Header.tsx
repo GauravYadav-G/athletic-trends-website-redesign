@@ -266,8 +266,11 @@ function SolutionsMenu({ active }: { active: boolean }) {
 /* ---------------------------------------------------------------- header */
 const LINKS = [
   { label: "Home", to: "/" },
-  { label: "Shop", to: "/shop" },
   { label: "About Us", to: "/about" },
+  { label: "Shop", to: "/shop" },
+  { label: "Gallery", to: "/gallery" },
+  { label: "Blog", to: "/blog" },
+  { label: "Careers", to: "/careers" },
   { label: "Contact Us", to: "/contact" },
 ];
 

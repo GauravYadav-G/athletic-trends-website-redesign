@@ -11,9 +11,6 @@ import {
   MapPin,
   Phone,
   Plus,
-  ShieldCheck,
-  SwatchBook,
-  Truck,
 } from "lucide-react";
 import {
   BANNERS,
@@ -29,6 +26,9 @@ import {
   waLink,
 } from "../data/catalog";
 import { useStoreActions } from "../lib/store";
+import Clients from "../components/Clients";
+import CompanyIntro from "../components/CompanyIntro";
+import Showcase from "../components/Showcase";
 import { ProductCard } from "../components/Commerce";
 import { ProjectIcon } from "../components/ProjectIcon";
 import { Button, Container, Reveal, SectionHeading, WhatsAppIcon } from "../components/ui";
@@ -70,7 +70,10 @@ function HeroSlider() {
         }
       }}
     >
-      <div className="r-banner relative overflow-hidden bg-surface" style={{ aspectRatio: "1600 / 784" }}>
+      <div
+        className="r-banner relative overflow-hidden bg-surface shadow-[0_36px_70px_-46px_rgba(38,29,25,0.55)] ring-1 ring-black/[0.06]"
+        style={{ aspectRatio: "1600 / 784" }}
+      >
         <div className="relative h-full isolate">
           {BANNERS.map((b, k) => (
             <Link
@@ -92,7 +95,7 @@ function HeroSlider() {
                 className="hero-frame-image h-full w-full object-cover"
               />
               <span
-                className="absolute hidden items-center gap-2 rounded-full bg-deep py-2.5 pl-5 pr-2.5 text-[13.5px] font-bold text-white shadow-[0_14px_28px_-12px_rgba(19,19,22,0.6)] transition-colors hover:bg-accent md:inline-flex"
+                className="absolute hidden items-center gap-2 rounded-full bg-deep py-2.5 pl-5 pr-2.5 text-[13.5px] font-bold text-white shadow-[0_18px_34px_-14px_rgba(19,19,22,0.75)] ring-1 ring-white/10 transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-accent md:inline-flex"
                 style={{ left: b.pos.left, bottom: b.pos.bottom }}
               >
                 {b.cta}
@@ -110,8 +113,8 @@ function HeroSlider() {
           key={d}
           onClick={() => go(i + (d === "next" ? 1 : -1))}
           aria-label={d === "next" ? "Next slide" : "Previous slide"}
-          className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/95 text-ink shadow-card transition-[opacity,background-color,color] duration-200 hover:bg-deep hover:text-white md:flex md:opacity-0 md:group-hover/slider:opacity-100 ${
-            d === "prev" ? "left-4" : "right-4"
+          className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/80 text-ink shadow-[0_12px_26px_-14px_rgba(19,19,22,0.6)] ring-1 ring-black/[0.06] backdrop-blur transition-[background-color,color,transform] duration-200 hover:scale-105 hover:bg-deep hover:text-white md:flex ${
+            d === "prev" ? "left-5" : "right-5"
           }`}
         >
           {d === "prev" ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
@@ -126,7 +129,7 @@ function HeroSlider() {
             aria-label={`Show slide ${k + 1}`}
             aria-current={k === i}
             className={`relative h-2 overflow-hidden rounded-full transition-[width,background-color] duration-300 ${
-              k === i ? "w-12 bg-ink/10" : "w-2 bg-ink/20 hover:bg-ink/40"
+              k === i ? "w-14 bg-ink/10" : "w-2 bg-ink/20 hover:bg-ink/40"
             }`}
           >
             {k === i && !reduced && (
@@ -185,7 +188,7 @@ function Hero() {
             <Link
               href={"/shop?cat=outdoor-gym"}
               data-hero-item
-              className="group relative flex min-h-[200px] overflow-hidden rounded-[26px] bg-mint p-6 transition-shadow hover:shadow-lift"
+              className="group relative flex min-h-[200px] overflow-hidden rounded-[26px] bg-mint p-6 ring-1 ring-black/[0.05] transition-[box-shadow,transform] duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-lift"
             >
               <div className="relative z-10 flex max-w-[58%] flex-col">
                 <span className="w-fit rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#286343]">
@@ -204,12 +207,15 @@ function Hero() {
                   alt=""
                   decoding="async"
                   data-gsap-float
-                  className="absolute -right-4 bottom-2 h-[88%] w-auto max-w-[58%] object-contain"
+                  className="absolute -right-4 bottom-2 h-[88%] w-auto max-w-[58%] object-contain drop-shadow-[0_18px_24px_rgba(38,29,25,0.22)]"
                 />
               )}
             </Link>
 
-            <div data-hero-item className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[26px] bg-deep p-6 text-white">
+            <div
+              data-hero-item
+              className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[26px] bg-deep p-6 text-white ring-1 ring-white/10 shadow-[0_26px_50px_-36px_rgba(38,29,25,0.9)]"
+            >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full"
@@ -245,24 +251,24 @@ function Hero() {
 
 const USPS = [
   {
-    icon: ShieldCheck,
-    title: "Weatherproof steel",
-    text: "Powder-coated for outdoor use",
+    label: "Years of experience",
+    value: "8+",
+    text: "Manufacturing since 2018 in Ghaziabad.",
   },
   {
-    icon: Truck,
-    title: "Pan-India installation",
-    text: "Site planning and on-site assembly",
+    label: "Export countries",
+    value: "8+",
+    text: "Parks and schools supplied across four continents.",
   },
   {
-    icon: BadgeCheck,
-    title: "Certified quality",
-    text: "ISO 14001 · DIN 79000",
+    label: "Product categories",
+    value: "14",
+    text: "Play, fitness, surfacing and site furniture.",
   },
   {
-    icon: SwatchBook,
-    title: "Custom colours",
-    text: "Finishes chosen for your project",
+    label: "Certified",
+    value: "ISO 14001",
+    text: "Tested welds and weather-resistant finishes.",
   },
 ];
 
@@ -279,22 +285,23 @@ function UspStrip() {
   }, []);
 
   return (
-    <section ref={ref} aria-label="Equipment and service benefits" className="bg-transparent pb-6">
+    <section ref={ref} aria-label="Company facts" className="bg-transparent pb-6">
       <Container>
         <ul className="grid grid-cols-2 gap-x-5 border-y border-line/90 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-0">
-          {USPS.map(({ icon: Icon, title, text }) => (
+          {USPS.map(({ label, value, text }) => (
             <li
-              key={title}
+              key={label}
               data-usp-item
-              className="flex min-w-0 flex-col items-start gap-2.5 py-4 nth-[n+3]:border-t nth-[n+3]:border-line/80 sm:flex-row sm:gap-4 sm:py-5 lg:border-l lg:border-line/80 lg:px-5 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0 lg:nth-[n+3]:border-t-0 xl:px-6"
+              className="flex min-w-0 flex-col gap-1.5 py-4 nth-[n+3]:border-t nth-[n+3]:border-line/80 sm:py-5 lg:border-l lg:border-line/80 lg:px-5 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0 lg:nth-[n+3]:border-t-0 xl:px-6"
             >
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-brand-100/80 bg-brand-50/70 text-brand-700 sm:mt-0">
-                <Icon aria-hidden="true" strokeWidth={1.5} className="size-5" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[15.5px] font-bold leading-snug text-ink">{title}</p>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-muted">{text}</p>
-              </div>
+              <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
+                <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-brand" />
+                {label}
+              </p>
+              <p className="text-[clamp(1.5rem,2.2vw,1.9rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink tnum">
+                {value}
+              </p>
+              <p className="max-w-[22ch] text-[12.5px] leading-[1.5] text-muted">{text}</p>
             </li>
           ))}
         </ul>
@@ -740,10 +747,10 @@ function About() {
           <div className="mt-12 grid gap-3 lg:grid-cols-12 lg:gap-4">
             <div className="group relative overflow-hidden rounded-[28px] bg-deep lg:col-span-7">
               <img
-                src="/at/about-community-park.webp"
-                alt="A woman on an outdoor air walker and a man using shoulder wheels in a tree-lined park"
-                width={1200}
-                height={800}
+                src="/at/about-community-park.jpg"
+                alt="A woman on an outdoor air walker in a tree-lined park, with a play tower and shoulder wheels behind"
+                width={1248}
+                height={832}
                 loading="lazy"
                 decoding="async"
                 className="h-full min-h-[280px] w-full object-cover transition-transform duration-[1.2s] ease-out motion-safe:group-hover:scale-[1.03]"
@@ -1353,8 +1360,11 @@ export default function Home() {
     <>
       <Hero />
       <UspStrip />
+      <CompanyIntro />
+      <Clients />
       <Categories />
       <Featured />
+      <Showcase />
       <Lookbook />
       <Solutions />
       <About />

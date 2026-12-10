@@ -256,3 +256,61 @@
     opacity: 1;
   }
 }
+
+/* ------------------------------------------------------- work showcase */
+@keyframes show-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes show-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.show-track {
+  display: flex;
+  gap: 0.875rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.show-track--left { animation: show-left 64s linear infinite; }
+.show-track--right { animation: show-right 78s linear infinite; }
+
+.show-row:hover .show-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .show-track { animation: none !important; }
+}
+
+/* --------------------------------------------------- client logo train */
+@keyframes client-up {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+
+@keyframes client-down {
+  from { transform: translate3d(0, -50%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes client-glow {
+  0%, 100% { opacity: .45; }
+  50% { opacity: .75; }
+}
+
+.client-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.client-track--up { animation: client-up 40s linear infinite; }
+.client-track--down { animation: client-down 54s linear infinite; }
+
+.client-column:hover .client-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .client-track { animation: none !important; }
+}

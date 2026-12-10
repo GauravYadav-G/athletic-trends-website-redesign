@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { memo, useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, m } from "framer-motion";
@@ -12,7 +13,6 @@ import {
   ShieldCheck,
   Trash2,
   Truck,
-  Users,
   Wrench,
   X,
 } from "lucide-react";
@@ -58,20 +58,13 @@ export const ProductCard = memo(function ProductCard({ p }: { p: Product }) {
           className="pointer-events-none absolute inset-x-[20%] bottom-[8%] h-[7%] rounded-[50%] bg-ink/10 blur-[10px] transition-[opacity,transform] duration-300 group-hover:scale-x-[0.9] group-hover:opacity-75"
         />
 
-        <img
+        <Image
           src={p.image}
           alt={p.name}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-contain p-[11%] mix-blend-multiply transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-[2.5%] motion-safe:group-hover:scale-[1.05]"
+          fill
+          sizes="(min-width: 1280px) 310px, (min-width: 1024px) 35vw, 50vw"
+          className="object-contain p-[7%] mix-blend-multiply"
         />
-
-        {p.users && (
-          <span className="absolute bottom-3 left-3 z-[2] inline-flex items-center gap-1 rounded-full bg-deep/80 px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.02em] text-white backdrop-blur-sm">
-            <Users aria-hidden="true" className="h-3 w-3" />
-            {p.users}
-          </span>
-        )}
 
         <div className="absolute right-3 top-3 z-[2] flex flex-col gap-2 transition-[transform,opacity] duration-200 lg:translate-x-3 lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 lg:group-focus-within:translate-x-0 lg:group-focus-within:opacity-100">
           <button

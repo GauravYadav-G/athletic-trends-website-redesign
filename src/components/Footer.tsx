@@ -41,6 +41,9 @@ export default function Footer() {
             {[
               ["Home", "/"],
               ["Shop", "/shop"],
+              ["Gallery", "/gallery"],
+              ["Blog", "/blog"],
+              ["Careers", "/careers"],
               ["About Us", "/about"],
               ["Contact Us", "/contact"],
             ].map(([l, to]) => (

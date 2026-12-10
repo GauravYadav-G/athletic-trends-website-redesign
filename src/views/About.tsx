@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight, Globe2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Globe2 } from "lucide-react";
+import Image from "next/image";
 import { CONTACT, MARKETS, SOLUTIONS, STATS, VALUES } from "../data/catalog";
 import { useStoreActions } from "../lib/store";
 import { Button, Container, Reveal, SectionHeading } from "../components/ui";
@@ -45,15 +46,15 @@ export default function About() {
       {/* hero */}
       <section className="bg-canvas pb-14 pt-12 lg:pb-20 lg:pt-16">
         <Container>
-          <div className="mx-auto max-w-[780px] text-center">
-            <p className="eyebrow flex items-center justify-center gap-2">
-              <span className="inline-block h-[3px] w-7 rounded-full bg-brand-600/70" />
+          <div className="mx-auto max-w-[820px] text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-line/80 bg-surface/85 px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-700 shadow-[0_2px_10px_-6px_rgba(48,37,32,0.5)]">
+              <Building2 aria-hidden="true" className="h-3.5 w-3.5" />
               About Athletic Trends
-            </p>
-            <h1 className="mt-5 text-[clamp(2.2rem,4.9vw,3.9rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
+            </span>
+            <h1 className="mt-6 text-[clamp(2.1rem,4.6vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
               Equipment for the way India plays, trains and gathers
             </h1>
-            <p className="mx-auto mt-5 max-w-[54ch] text-[15px] leading-[1.75] text-body">
+            <p className="mx-auto mt-5 max-w-[58ch] text-[15px] leading-[1.75] text-body">
               Designing and manufacturing durable outdoor gym and playground equipment for parks, schools and
               communities nationwide — from our facility in Ghaziabad.
             </p>
@@ -67,18 +68,51 @@ export default function About() {
             </div>
           </div>
 
-          <Reveal className="mt-12">
-            <div className="relative overflow-hidden rounded-[32px] shadow-card">
+          <Reveal className="mt-12 lg:mt-14">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[0.92fr_1.26fr_0.92fr] lg:gap-4">
+              <div className="flex flex-col gap-3 lg:gap-4">
+                <img
+                  src="/at/about-wheel-hub.jpg"
+                  alt="Two technicians inspecting the hub of an outdoor exercise wheel in our workshop"
+                  width={1184}
+                  height={880}
+                  className="aspect-[4/3] w-full rounded-[24px] object-cover"
+                />
+                <div className="flex flex-1 flex-col justify-between rounded-[24px] bg-accent p-6 text-white sm:p-7">
+                  <p className="text-[clamp(2.3rem,3.4vw,3rem)] font-extrabold leading-none tracking-[-0.05em] !text-white tnum">
+                    14
+                  </p>
+                  <p className="mt-6 max-w-[20ch] text-[12.5px] leading-[1.55] text-white/75">
+                    Product categories for play, fitness, surfacing and park furniture.
+                  </p>
+                </div>
+              </div>
+
               <img
-                src="/at/about-workshop-hero.webp"
-                alt="Two technicians inspecting the hub of an outdoor exercise wheel in a workshop"
-                width={1600}
-                height={750}
-                className="aspect-[16/10] w-full object-cover lg:aspect-[21/9]"
+                src="/at/about-hero.jpg"
+                alt="A woman on an outdoor air walker and a man using shoulder wheels in a tree-lined park"
+                width={1184}
+                height={880}
+                className="h-[260px] w-full rounded-[24px] object-cover sm:h-[340px] lg:h-full lg:min-h-[420px]"
               />
-              <span className="absolute bottom-5 left-5 rounded-full border border-white/40 bg-surface/90 px-4 py-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-ink backdrop-blur-sm">
-                Ghaziabad · Since 2018
-              </span>
+
+              <div className="flex flex-col gap-3 lg:gap-4">
+                <div className="flex flex-1 flex-col justify-between rounded-[24px] bg-deep p-6 text-white sm:p-7">
+                  <p className="text-[clamp(2.3rem,3.4vw,3rem)] font-extrabold leading-none tracking-[-0.05em] text-brand tnum">
+                    8+
+                  </p>
+                  <p className="mt-6 max-w-[18ch] text-[12.5px] leading-[1.55] text-white/55">
+                    Export countries served across four continents.
+                  </p>
+                </div>
+                <img
+                  src="/at/about-play-install.jpg"
+                  alt="Two fitters installing a colourful play tower on a park lawn"
+                  width={1184}
+                  height={880}
+                  className="aspect-[4/3] w-full rounded-[24px] object-cover"
+                />
+              </div>
             </div>
           </Reveal>
         </Container>
@@ -253,14 +287,16 @@ export default function About() {
             {clients.map(([id, name]) => (
               <li
                 key={id}
-                className="flex flex-col items-center justify-between gap-3 rounded-[20px] bg-surface p-5 text-center shadow-[0_14px_34px_-30px_rgba(48,37,32,0.6)] transition-transform duration-300 hover:-translate-y-1"
+                className="flex flex-col items-center justify-between gap-3 rounded-[20px] bg-surface px-3 py-5 text-center shadow-[0_14px_34px_-30px_rgba(48,37,32,0.6)] transition-transform duration-300 hover:-translate-y-1"
               >
                 <img
-                  src={`/company/${id}.webp`}
+                  src={`/company/home-clients/${id}.webp`}
                   alt=""
+                  width={480}
+                  height={360}
                   loading="lazy"
                   decoding="async"
-                  className="h-12 w-full object-contain mix-blend-multiply"
+                  className="h-auto w-full max-w-[144px] mix-blend-multiply sm:max-w-[168px]"
                 />
                 <span className="text-[11.5px] font-semibold leading-snug text-body">{name}</span>
               </li>
@@ -278,24 +314,21 @@ export default function About() {
             title="Certifications and registration"
             text="Our 2025 catalogue reproduces the following documents. Select one to read its scope and dates."
           />
-          <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {documents.map(([id, title, scope], index) => (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {documents.map(([id, title, scope]) => (
               <a
                 key={id}
-                href={`/company/${id}.webp`}
-                className="group flex flex-col gap-4 rounded-[22px] bg-surface p-6 shadow-[0_18px_40px_-32px_rgba(48,37,32,0.55)] ring-1 ring-white/60 transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-card"
+                href={`/company/certificates/${id}.webp`}
+                className="group flex flex-col gap-4 rounded-[22px] bg-surface p-4 shadow-[0_18px_40px_-32px_rgba(48,37,32,0.55)] ring-1 ring-white/60 transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-card sm:p-5"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <img
-                    src={`/company/${id}.webp`}
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line/50 bg-white">
+                  <Image
+                    src={`/company/certificates/${id}.webp`}
                     alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-20 w-auto rounded-lg border border-line/50 bg-white object-contain p-1"
+                    fill
+                    sizes="(min-width: 1280px) 360px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                    className="object-contain p-3"
                   />
-                  <span className="text-[10.5px] font-bold tracking-[0.18em] text-brand-600 tnum">
-                    {pad(index + 1)}
-                  </span>
                 </div>
                 <div>
                   <h3 className="text-[14.5px] font-bold leading-snug text-ink">{title}</h3>
