@@ -28,55 +28,41 @@ export const waLink = (text: string) =>
   `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
 
 /* ------------------------------------------------------------ banners */
-type CategoryBanner = {
-  img: string;
-  alt: string;
-  cta: string;
-  category: string;
-  eyebrow: string;
-  headline: string[];
-};
-
-const categoryBanners: CategoryBanner[] = [
+const categoryBanners = [
   {
-    img: "/at/hero-play-1.jpg",
-    alt: "Children climbing and sliding on a blue and yellow multi play station in a park",
+    img: "/at/banner-1.webp",
+    alt: "Fun for kids — colourful multi play station with slides",
     cta: "Explore Multi Play Stations",
     category: "multi-play-stations",
-    eyebrow: "Multi-play stations",
-    headline: ["Fun", "For", "Kids"],
+    pos: { left: "8.5%", bottom: "8%" },
   },
   {
-    img: "/at/hero-inclusive.webp",
-    alt: "A girl in a wheelchair on an inclusive swing, with two adults beside her",
+    img: "/at/banner-2.webp",
+    alt: "Play beyond limits — inclusive wheelchair swing in a park",
     cta: "Explore Inclusive Play",
     category: "specially-abled-play",
-    eyebrow: "Inclusive play",
-    headline: ["Play", "Beyond", "Limits"],
+    pos: { left: "63.5%", bottom: "8%" },
   },
   {
-    img: "/at/hero-kids-play.jpg",
-    alt: "Three children running hand in hand across a park lawn past cones and hoops",
+    img: "/at/banner-3.webp",
+    alt: "Stay active together — children playing outdoors",
     cta: "Explore Outdoor Gyms",
     category: "outdoor-gym",
-    eyebrow: "Outdoor gym",
-    headline: ["Stay", "Active", "Together"],
+    pos: { left: "63.5%", bottom: "8%" },
   },
   {
-    img: "/at/hero-play-tower-2.jpg",
-    alt: "A yellow-roofed play tower with climbing wall, net and green and red tube slides",
+    img: "/at/hero-play-tower.webp",
+    alt: "Climb And Slide — yellow-roofed play tower with climbing wall and spiral slide",
     cta: "Explore Multi Play Stations",
     category: "multi-play-stations",
-    eyebrow: "Play towers",
-    headline: ["Climb", "And", "Slide"],
+    pos: { left: "7%", bottom: "6%" },
   },
   {
-    img: "/at/hero-air-walker-2.webp",
-    alt: "A woman using a green and yellow outdoor air walker in a park",
+    img: "/at/hero-air-walker.webp",
+    alt: "Move More Outdoors — a woman using an outdoor air walker in a park",
     cta: "Explore Outdoor Gyms",
     category: "outdoor-gym",
-    eyebrow: "Outdoor gym",
-    headline: ["Move", "More", "Outdoors"],
+    pos: { left: "63%", bottom: "6%" },
   },
 ];
 
@@ -969,30 +955,35 @@ const CATALOGUE_META: Record<
   },
   "vertical-shoulder-stretch": {
     ref: "AT-OG-17",
+    image: "/at/p-at-og-17.webp",
     dimensions: "1000 × 450 × 1400 mm (L × B × H)",
     focus: "Standing shoulder stretch",
     description: "The Vertical Shoulder Stretch is an outdoor exercise station with a central upright and hanging handles for standing shoulder stretches.",
   },
   bicycle: {
     ref: "AT-OG-18",
+    image: "/at/p-at-og-18.webp",
     dimensions: "1150 × 530 × 1450 mm (L × B × H)",
     focus: "Seated outdoor cycling",
     description: "A stationary outdoor bicycle with a raised handlebar, a contoured seat and pedals for seated exercise.",
   },
   "four-wheel-shoulder-builder": {
     ref: "AT-OG-19",
+    image: "/at/p-at-og-19.webp",
     dimensions: "1300 × 1200 × 1350 mm (L × B × H)",
     focus: "Standing shoulder mobility",
     description: "An outdoor shoulder exercise station with four rotating hand wheels mounted around a central upright.",
   },
   "triple-pull-up": {
     ref: "AT-OG-20",
+    image: "/at/p-at-og-20.webp",
     dimensions: "650 × 650 × 2200 mm (L × B × H)",
     focus: "Bodyweight pull-ups",
     description: "An outdoor pull-up station with three pairs of overhead grips arranged around a central post.",
   },
   "double-air-walker": {
     ref: "AT-OG-21",
+    image: "/at/p-at-og-21.webp",
     dimensions: "2000 × 550 × 1480 mm (L × B × H)",
     users: "2 users",
     focus: "Low-impact cardio",
@@ -1000,6 +991,7 @@ const CATALOGUE_META: Record<
   },
   "push-pull-chair": {
     ref: "AT-OG-22",
+    image: "/at/p-at-og-22.webp",
     dimensions: "1700 × 700 × 2000 mm (L × B × H)",
     users: "2 users",
     focus: "Seated upper-body push and pull exercises",
@@ -1007,6 +999,7 @@ const CATALOGUE_META: Record<
   },
   "arm-pedal-bike": {
     ref: "AT-OG-23",
+    image: "/at/p-at-og-23.webp",
     dimensions: "1150 × 530 × 1550 mm (L × B × H)",
     users: "1 user",
     focus: "Seated arm and leg cycling",
@@ -1014,36 +1007,42 @@ const CATALOGUE_META: Record<
   },
   "waist-back-massager": {
     ref: "AT-OG-24",
+    image: "/at/p-at-og-24.webp",
     dimensions: "1100 × 850 × 1350 mm (L × B × H)",
     focus: "Standing waist and back massage",
     description: "An outdoor standing station with vertical and horizontal textured rollers mounted on a central post for waist and back massage.",
   },
   "leg-stretch-station": {
     ref: "AT-OG-25",
+    image: "/at/p-at-og-25.webp",
     dimensions: "1000 × 750 × 1350 mm (L × B × H)",
     focus: "Standing leg stretches",
     description: "An outdoor leg stretch station with a blue looped frame mounted on a central support, a yellow top cap and a black dome base.",
   },
   "push-up-bars": {
     ref: "AT-OG-26",
+    image: "/at/p-at-og-26.webp",
     dimensions: "760 × 600 × 300 mm (L × B × H)",
     focus: "Bodyweight push-ups",
     description: "A pair of low outdoor push-up bars with rounded blue rails and bolt-down mounting plates.",
   },
   "sit-standing-twister": {
     ref: "AT-OG-27",
+    image: "/at/p-at-og-27.webp",
     dimensions: "1400 × 450 × 1450 mm (L × B × H)",
     focus: "Seated and standing torso rotations",
     description: "An outdoor twister with a rotating seat, a standing platform and looped handrails on a shared central post.",
   },
   "chinup-dips-leg-raise-station": {
     ref: "AT-OG-28",
+    image: "/at/p-at-og-28.webp",
     dimensions: "1100 × 1130 × 1900 mm (L × B × H)",
     focus: "Chin-ups, dips and leg raises",
     description: "An outdoor bodyweight exercise station with overhead grips for chin-ups and parallel handles for dips and leg raises.",
   },
   "single-leg-press": {
     ref: "AT-OG-29",
+    image: "/at/p-at-og-29.webp",
     dimensions: "1000 × 450 × 1400 mm (L × B × H)",
     users: "1 user",
     focus: "Seated leg press",
@@ -1051,6 +1050,7 @@ const CATALOGUE_META: Record<
   },
   "single-chest-press": {
     ref: "AT-OG-30",
+    image: "/at/p-at-og-30.webp",
     dimensions: "900 × 700 × 2000 mm (L × B × H)",
     users: "1 user",
     focus: "Seated chest press",
@@ -1058,12 +1058,14 @@ const CATALOGUE_META: Record<
   },
   "twister-with-stepper": {
     ref: "AT-OG-31",
+    image: "/at/p-at-og-31.webp",
     dimensions: "1800 × 700 × 2000 mm (L × B × H)",
     focus: "Standing torso rotations and stepping",
     description: "An outdoor exercise station with a rotating platform and two stepper pedals on opposite sides of a shared upright.",
   },
   "single-pull-chair": {
     ref: "AT-OG-32",
+    image: "/at/p-at-og-32.webp",
     dimensions: "1600 × 800 × 1800 mm (L × B × H)",
     users: "1 user",
     focus: "Seated upper-body pulling",
@@ -1071,6 +1073,7 @@ const CATALOGUE_META: Record<
   },
   "arm-leg-strengthener": {
     ref: "AT-OG-33",
+    image: "/at/p-at-og-33.webp",
     dimensions: "1150 × 750 × 1480 mm (L × B × H)",
     users: "1 user",
     focus: "Seated arm and leg exercise",
@@ -1078,6 +1081,7 @@ const CATALOGUE_META: Record<
   },
   "balancing-beams": {
     ref: "AT-OG-34",
+    image: "/at/p-at-og-34.webp",
     dimensions: "1600 × 110 × 500 mm (L × B × H)",
     focus: "Balance and coordination",
     description: "A pair of low outdoor balance beams with rounded end caps and bolt-down mounting plates.",

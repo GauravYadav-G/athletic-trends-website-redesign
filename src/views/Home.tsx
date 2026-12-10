@@ -76,99 +76,79 @@ function HeroSlider() {
         }
       }}
     >
-      <div className="relative overflow-hidden rounded-[22px] bg-surface ring-1 ring-line/90 shadow-[0_34px_70px_-52px_rgba(38,29,25,0.55)]">
-        <div className="relative isolate aspect-[4/3] bg-soft sm:aspect-[16/9] lg:aspect-[1600/700]">
-        {BANNERS.map((b, k) => (
-          <Link
-            key={b.img}
-            href={b.to}
-            aria-hidden={k !== i}
-            tabIndex={k === i ? 0 : -1}
-            draggable={false}
-            data-active={k === i}
-            className="hero-frame absolute inset-0 block select-none overflow-hidden"
-          >
-            <img
-              src={b.img}
-              alt={b.alt}
+      <div
+        className="r-banner relative overflow-hidden bg-surface shadow-[0_36px_70px_-46px_rgba(38,29,25,0.55)] ring-1 ring-black/[0.06]"
+        style={{ aspectRatio: "1600 / 784" }}
+      >
+        <div className="relative h-full isolate">
+          {BANNERS.map((b, k) => (
+            <Link
+              key={b.img}
+              href={b.to}
+              aria-hidden={k !== i}
+              tabIndex={k === i ? 0 : -1}
               draggable={false}
-              loading="eager"
-              decoding="async"
-              fetchPriority={k === 0 ? "high" : "low"}
-              className="hero-frame-image h-full w-full object-cover"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-4 sm:p-5"
+              data-active={k === i}
+              className="hero-frame absolute inset-0 block overflow-hidden select-none"
             >
-              <span className="rounded-full bg-surface/95 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-800 shadow-[0_6px_16px_-10px_rgba(38,29,25,0.6)] ring-1 ring-line/70">
-                {b.eyebrow}
+              <img
+                src={b.img}
+                alt={b.alt}
+                draggable={false}
+                loading="eager"
+                decoding="async"
+                fetchPriority={k === 0 ? "high" : "low"}
+                className="hero-frame-image h-full w-full object-cover"
+              />
+              <span
+                className="absolute hidden items-center gap-2 rounded-full bg-deep py-2.5 pl-5 pr-2.5 text-[13.5px] font-bold text-white shadow-[0_18px_34px_-14px_rgba(19,19,22,0.75)] ring-1 ring-white/10 transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-accent md:inline-flex"
+                style={{ left: b.pos.left, bottom: b.pos.bottom }}
+              >
+                {b.cta}
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </span>
-              <span className="rounded-full bg-surface/95 px-3 py-1 text-[11px] font-bold tracking-[0.14em] text-ink/70 shadow-[0_6px_16px_-10px_rgba(38,29,25,0.6)] ring-1 ring-line/70 tnum">
-                {String(k + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-              </span>
-            </span>
-          </Link>
-        ))}
-
-        {(["prev", "next"] as const).map(d => (
-          <button
-            key={d}
-            onClick={() => go(i + (d === "next" ? 1 : -1))}
-            aria-label={d === "next" ? "Next slide" : "Previous slide"}
-            className={`absolute top-1/2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-ink shadow-[0_12px_26px_-16px_rgba(38,29,25,0.6)] ring-1 ring-line/80 backdrop-blur transition-[opacity,background-color,transform] duration-200 hover:bg-deep hover:text-white focus-visible:opacity-100 group-hover/slider:opacity-100 md:flex md:opacity-0 ${
-              d === "prev" ? "left-4" : "right-4"
-            }`}
-          >
-            {d === "prev" ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
-          </button>
-        ))}
+            </Link>
+          ))}
         </div>
       </div>
 
-      <div className="relative flex flex-col gap-4 border-t border-line/80 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
-        <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-700">{BANNERS[i].eyebrow}</p>
-          <p className="mt-1.5 text-[clamp(1.3rem,2.3vw,1.85rem)] font-extrabold leading-[1.1] tracking-[-0.035em] text-ink">
-            {BANNERS[i].headline.join(" ")}
-          </p>
-        </div>
+      {(["prev", "next"] as const).map((d) => (
+        <button
+          key={d}
+          onClick={() => go(i + (d === "next" ? 1 : -1))}
+          aria-label={d === "next" ? "Next slide" : "Previous slide"}
+          className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/80 text-ink shadow-[0_12px_26px_-14px_rgba(19,19,22,0.6)] ring-1 ring-black/[0.06] backdrop-blur transition-[background-color,color,transform] duration-200 hover:scale-105 hover:bg-deep hover:text-white md:flex ${
+            d === "prev" ? "left-5" : "right-5"
+          }`}
+        >
+          {d === "prev" ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
+        </button>
+      ))}
 
-        <div className="flex shrink-0 items-center gap-4">
-          <div className="hidden items-center gap-1.5 lg:flex">
-            {BANNERS.map((b, k) => (
-              <button
-                key={b.img}
-                onClick={() => go(k)}
-                aria-label={`Show slide ${k + 1}`}
-                aria-current={k === i}
-                className={`h-[3px] rounded-full transition-[width,background-color] duration-300 ${
-                  k === i ? "w-8 bg-brand-600" : "w-3 bg-line hover:bg-brand-200"
-                }`}
-              />
-            ))}
-          </div>
-          <Link
-            href={BANNERS[i].to}
-            className="inline-flex items-center gap-2 rounded-full bg-deep py-2 pl-4 pr-2 text-[12.5px] font-bold text-white shadow-[0_14px_26px_-16px_rgba(38,29,25,0.8)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent"
+      <div className="mt-4 flex items-center justify-center gap-2">
+        {BANNERS.map((b, k) => (
+          <button
+            key={b.img}
+            onClick={() => go(k)}
+            aria-label={`Show slide ${k + 1}`}
+            aria-current={k === i}
+            className={`relative h-2 overflow-hidden rounded-full transition-[width,background-color] duration-300 ${
+              k === i ? "w-14 bg-ink/10" : "w-2 bg-ink/20 hover:bg-ink/40"
+            }`}
           >
-            {BANNERS[i].cta}
-            <span className="grid size-7 place-items-center rounded-full bg-white/15">
-              <ArrowRight className="size-3.5" />
-            </span>
-          </Link>
-        </div>
-
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-line/60">
-          {!reduced && (
-            <span
-              key={i}
-              className="progress-run block h-full bg-brand-600"
-              style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
-              onAnimationEnd={() => go(i + 1)}
-            />
-          )}
-        </span>
+            {k === i && !reduced && (
+              <span
+                key={i}
+                className="progress-run absolute inset-0 rounded-full bg-brand"
+                style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
+                onAnimationEnd={() => go(i + 1)}
+              />
+            )}
+            {k === i && reduced && <span className="absolute inset-0 rounded-full bg-brand" />}
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -203,35 +183,26 @@ function Hero() {
   }, []);
 
   return (
-    <section ref={ref} className="relative pb-10 pt-5 lg:pt-7">
+    <section ref={ref} className="bg-transparent pb-10 pt-5 lg:pt-7">
       <Container>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_326px] lg:gap-5">
-          <div data-hero-item className="min-w-0">
+        <div className="grid gap-4 lg:gap-5 xl:grid-cols-[minmax(0,1fr)_350px]">
+          <div data-hero-item>
             <HeroSlider />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 lg:gap-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-1 xl:grid-rows-2 xl:pb-6">
             <Link
               href={"/shop?cat=outdoor-gym"}
               data-hero-item
-              className="group relative flex min-h-[200px] overflow-hidden rounded-[22px] bg-surface p-5 text-ink ring-1 ring-line/90 shadow-[0_2px_10px_rgba(38,29,25,0.04)] transition-[transform,box-shadow] duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-lift lg:p-6"
+              className="group relative flex min-h-[200px] overflow-hidden rounded-[26px] bg-mint p-6 ring-1 ring-black/[0.05] transition-[box-shadow,transform] duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-lift"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-14 -right-12 size-48 rounded-full"
-                style={{ background: "radial-gradient(circle, rgba(222,185,121,0.42) 0%, rgba(222,185,121,0) 70%)" }}
-              />
               <div className="relative z-10 flex max-w-[58%] flex-col">
-                <span className="w-fit rounded-full bg-brand-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-800">
+                <span className="w-fit rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#286343]">
                   Bestselling
                 </span>
-                <h3 className="mt-3 text-[20px] font-extrabold leading-[1.12] tracking-[-0.02em]">
-                  Outdoor gym equipment
-                </h3>
-                <p className="mt-1.5 text-[13px] font-medium text-muted">
-                  {PRODUCTS.filter(p => p.category === "outdoor-gym").length} commercial-grade stations
-                </p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-bold text-ink">
+                <h3 className="mt-3 text-[21px] font-extrabold leading-[1.15]">Outdoor Gym Equipment</h3>
+                <p className="mt-1.5 text-[13px] font-medium text-ink/65">{PRODUCTS.filter(p => p.category === "outdoor-gym").length} commercial-grade stations</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13.5px] font-bold text-ink">
                   Shop now
                   <ArrowRight className="h-4 w-4 text-brand-700 transition-transform group-hover:translate-x-1" />
                 </span>
@@ -242,41 +213,34 @@ function Hero() {
                   alt=""
                   decoding="async"
                   data-gsap-float
-                  className="absolute -right-4 bottom-2 h-[86%] w-auto max-w-[56%] object-contain drop-shadow-[0_18px_24px_rgba(38,29,25,0.22)]"
+                  className="absolute -right-4 bottom-2 h-[88%] w-auto max-w-[58%] object-contain drop-shadow-[0_18px_24px_rgba(38,29,25,0.22)]"
                 />
               )}
             </Link>
 
             <div
               data-hero-item
-              className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[22px] bg-brand-50 p-5 text-ink ring-1 ring-brand-200/60 transition-[transform,box-shadow] duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-lift lg:p-6"
+              className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[26px] bg-deep p-6 text-white ring-1 ring-white/10 shadow-[0_26px_50px_-36px_rgba(38,29,25,0.9)]"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-brand-600/60 via-brand-200/50 to-transparent"
+                className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full"
+                style={{ background: "radial-gradient(circle, rgba(222,185,121,0.34) 0%, rgba(222,185,121,0) 70%)" }}
               />
-              <span className="relative w-fit rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-800 ring-1 ring-brand-200/70">
+              <span className="relative w-fit rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-brand">
                 Free service
               </span>
-              <h3 className="relative mt-3 text-[20px] font-extrabold leading-[1.12] tracking-[-0.02em]">
+              <h3 className="relative mt-3 text-[21px] font-extrabold leading-[1.15] !text-white">
                 Site layout &amp; quotation
               </h3>
-              <p className="relative mt-2 text-[13.5px] leading-6 text-body">
+              <p className="relative mt-1.5 text-[13px] leading-relaxed text-white/65">
                 Share your site details — we plan the layout and send a detailed quote.
               </p>
-              <div className="relative mt-auto flex flex-wrap items-center gap-4 pt-4">
-                <button
-                  type="button"
-                  onClick={() => setDrawer(true)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-deep px-4 py-2.5 text-[13px] font-bold text-white transition-colors duration-200 hover:bg-accent"
-                >
+              <div className="relative mt-auto flex flex-wrap items-center gap-3 pt-4">
+                <Button size="sm" onClick={() => setDrawer(true)}>
                   Request a quote
-                  <ArrowUpRight className="size-4" />
-                </button>
-                <a
-                  href={CONTACT.phoneHref}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink/70 transition-colors hover:text-brand-700"
-                >
+                </Button>
+                <a href={CONTACT.phoneHref} className="inline-flex items-center gap-1.5 text-[13px] font-bold text-white hover:text-brand">
                   <Phone className="h-4 w-4" />
                   Call us
                 </a>
