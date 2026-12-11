@@ -7,7 +7,7 @@ import { Button, Container, Reveal, SectionHeading } from "../components/ui";
 const FACTS: [string, string][] = [
   ["Founded", "2018"],
   ["Headquarters", "Ghaziabad, Uttar Pradesh"],
-  ["Leadership", "Mr. Anshul Kumar, CEO"],
+  ["Leadership", "Anshul Kumar, CEO\nMohammad Abbas Haider"],
   ["Business", "Manufacturer · Exporter · Wholesaler"],
   ["Shipment modes", "By air · By cargo · By sea"],
   ["Payment modes", "Bank transfer · Wire transfer · RTGS"],
@@ -43,53 +43,29 @@ export default function About() {
 
   return (
     <div>
-      {/* hero */}
-      <section className="bg-canvas pb-14 pt-8 lg:pb-20 lg:pt-10">
+      <section aria-labelledby="about-company-title" className="bg-canvas py-14 lg:py-20">
         <Container>
           <Reveal>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[0.92fr_1.26fr_0.92fr] lg:gap-4">
-              <div className="flex flex-col gap-3 lg:gap-4">
-                <img
-                  src="/at/about-wheel-hub.jpg"
-                  alt="Two technicians inspecting the hub of an outdoor exercise wheel in our workshop"
-                  width={1184}
-                  height={880}
-                  className="aspect-[4/3] w-full rounded-[24px] object-cover"
-                />
-                <div className="flex flex-1 flex-col justify-between rounded-[24px] bg-accent p-6 text-white sm:p-7">
-                  <p className="text-[clamp(2.3rem,3.4vw,3rem)] font-extrabold leading-none tracking-[-0.05em] !text-white tnum">
-                    14
-                  </p>
-                  <p className="mt-6 max-w-[20ch] text-[12.5px] leading-[1.55] text-white/75">
-                    Product categories for play, fitness, surfacing and park furniture.
-                  </p>
-                </div>
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
+              <div>
+                <p className="eyebrow">About us</p>
+                <h1 id="about-company-title" className="mt-3 text-[clamp(2.25rem,5vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.045em]">
+                  Athletic Trends Industries
+                </h1>
+                <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-body sm:text-lg">
+                  Since 2018, we’ve designed and manufactured outdoor gym and playground equipment in Ghaziabad.
+                  We work with schools, park authorities and residential communities to plan layouts, build equipment
+                  and install it on site.
+                </p>
               </div>
 
-              <img
-                src="/at/about-hero.jpg"
-                alt="A woman on an outdoor air walker and a man using shoulder wheels in a tree-lined park"
-                width={1184}
-                height={880}
-                className="h-[260px] w-full rounded-[24px] object-cover sm:h-[340px] lg:h-full lg:min-h-[420px]"
-              />
-
-              <div className="flex flex-col gap-3 lg:gap-4">
-                <div className="flex flex-1 flex-col justify-between rounded-[24px] bg-deep p-6 text-white sm:p-7">
-                  <p className="text-[clamp(2.3rem,3.4vw,3rem)] font-extrabold leading-none tracking-[-0.05em] text-brand tnum">
-                    8+
-                  </p>
-                  <p className="mt-6 max-w-[18ch] text-[12.5px] leading-[1.55] text-white/55">
-                    Export countries served across four continents.
-                  </p>
-                </div>
-                <img
-                  src="/at/about-play-install.jpg"
-                  alt="Two fitters installing a colourful play tower on a park lawn"
-                  width={1184}
-                  height={880}
-                  className="aspect-[4/3] w-full rounded-[24px] object-cover"
-                />
+              <div className="rounded-[24px] border border-line bg-surface p-6 sm:p-8">
+                <p className="eyebrow">Company leadership</p>
+                <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Anshul Kumar<br />Mohammad Abbas Haider</h2>
+                <p className="mt-4 text-base leading-7 text-body">
+                  They founded Athletic Trends Industries in 2018. Anshul serves as CEO,
+                  leading the company’s work supplying outdoor play and fitness equipment in India and overseas.
+                </p>
               </div>
             </div>
           </Reveal>
@@ -198,7 +174,7 @@ export default function About() {
                 {FACTS.map(([k, v]) => (
                   <div key={k} className="border-b border-line/70 py-3">
                     <dt className="text-[10px] font-bold uppercase tracking-[0.13em] text-muted">{k}</dt>
-                    <dd className="mt-1 text-[13px] font-semibold leading-snug text-ink">{v}</dd>
+                    <dd className="mt-1 whitespace-pre-line text-[13px] font-semibold leading-snug text-ink">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -338,13 +314,13 @@ export default function About() {
                 <p className="text-[clamp(3rem,5.5vw,4.3rem)] font-extrabold leading-[0.85] tracking-[-0.05em] text-brand tnum">
                   {MARKETS.length}+
                 </p>
-                <p className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.18em] text-surface/45">
+                <p className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.18em] text-surface/65">
                   Countries &amp; regions served
                 </p>
                 <h2 className="mt-6 max-w-[16ch] text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold leading-[1.12] tracking-[-0.03em] !text-white">
                   Trusted beyond India
                 </h2>
-                <p className="mt-3 max-w-[38ch] text-[13.5px] leading-relaxed text-surface/55">
+                <p className="mt-3 max-w-[38ch] text-[13.5px] leading-relaxed text-surface/70">
                   We export our equipment to buyers across the Americas, the Middle East, Asia and Africa.
                 </p>
               </div>

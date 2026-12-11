@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { useInView } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays, DraftingCompass, HardHat, MapPin, Settings, Users, Wrench } from "lucide-react";
 import { useStoreActions } from "../lib/store";
 import { Button, Container } from "./ui";
 
@@ -31,24 +31,28 @@ const offerings = [
 const workshopCards = [
   {
     title: "Site planning",
+    icon: DraftingCompass,
     text: "We plan around the space you have, who will use it, and how they’ll move between activity areas.",
     detail: "For a quote, share your site dimensions and intended age groups.",
     image: "/at/about-photo-site.webp",
   },
   {
     title: "Workshop assembly",
+    icon: Wrench,
     text: "Our Ghaziabad workshop builds steel outdoor fitness stations for parks, schools and housing societies.",
     detail: "Ask about equipment sizes and powder-coated finishes.",
     image: "/at/about-photo-assembly.webp",
   },
   {
     title: "On-site installation",
+    icon: HardHat,
     text: "Our fitters assemble play structures and outdoor exercise stations on site.",
     detail: "Discuss site access and surfacing requirements before delivery.",
     image: "/at/about-photo-installation.webp",
   },
   {
     title: "Replacement parts",
+    icon: Settings,
     text: "Replacement seats, grips and moving parts can help keep existing outdoor gym stations in service.",
     detail: "Send the equipment model or a photo of the part you need.",
     image: "/at/about-photo-parts.webp",
@@ -62,38 +66,44 @@ export default function CompanyIntro() {
 
   return (
     <div className="overflow-hidden bg-surface text-ink">
-      <section aria-labelledby="company-about-title" className="py-14 sm:py-20">
+      <section aria-labelledby="company-about-title" className="relative isolate overflow-hidden bg-[#faf6ef] bg-[radial-gradient(ellipse_at_70%_85%,#f5ebde,transparent_56%)] py-14 sm:py-20">
+        <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 -z-10 h-[clamp(9rem,23vw,24rem)] w-[min(46%,46rem)] rounded-tl-[72%_100%] bg-gradient-to-b from-[#f1e2ce] to-transparent" />
         <Container>
-          <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_2fr] lg:gap-12">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,2fr)] lg:gap-12">
             <div>
-              <p className="eyebrow">About us</p>
+              <p className="eyebrow border-l-4 border-brand pl-3">About us</p>
               <h2 id="company-about-title" className="mt-4 text-[clamp(2rem,3.5vw,3.15rem)] font-extrabold leading-[1.02] tracking-[-0.045em]">
                 Athletic Trends Industries
               </h2>
+              <div aria-hidden="true" className="mt-4 h-1 w-16 rounded-full bg-brand" />
               <p className="mt-5 max-w-[48ch] text-base leading-7 text-body">
                 We design and manufacture outdoor gym and playground equipment for school grounds, public parks and
                 housing societies. Our team helps plan layouts, installs equipment on site and supplies replacement
                 parts for existing stations.
               </p>
 
-              <dl className="mt-5 grid grid-cols-2 gap-3 border-y border-line/80 py-4">
-                <div>
-                  <dt className="text-xs font-medium text-muted">Established</dt>
-                  <dd className="mt-1 text-lg font-bold text-ink">2018</dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-muted">Based in</dt>
-                  <dd className="mt-1 text-lg font-bold text-ink">Ghaziabad</dd>
-                </div>
+              <dl className="mt-6 grid grid-cols-2 gap-3">
+                {([[CalendarDays, "Established", "2018"], [MapPin, "Based in", "Ghaziabad"]] as const).map(([Icon, label, value]) => (
+                  <div key={label}>
+                    <dt className="flex items-center gap-2.5 text-xs font-medium text-muted">
+                      <span className="rounded-xl bg-brand-100 p-2 text-brand-800"><Icon aria-hidden="true" className="size-5" /></span>
+                      {label}
+                    </dt>
+                    <dd className="mt-2 pl-11 text-lg font-bold text-ink">{value}</dd>
+                  </div>
+                ))}
               </dl>
 
-              <div className="mt-4 rounded-2xl bg-brand-50 px-4 py-3.5">
+              <div className="mt-7 rounded-3xl bg-brand-100/65 p-5 sm:p-6">
                 <p className="eyebrow">Company leadership</p>
-                <p className="mt-1 text-base font-bold text-ink">Anshul Kumar</p>
-                <p className="text-xs text-body">Chief Executive Officer</p>
-                <p className="mt-3 border-t border-brand-200/60 pt-3 text-base font-bold text-ink">
-                  Mohammad Abbas Haider
-                </p>
+                <div className="mt-4 flex items-center gap-4">
+                  <span className="rounded-xl bg-deep p-3 text-white"><Users aria-hidden="true" className="size-5" /></span>
+                  <div className="flex-1 border-l border-line pl-4">
+                    <p className="text-base font-bold text-ink">Anshul Kumar</p>
+                    <p className="text-xs text-body">CEO</p>
+                    <p className="mt-2 border-t border-line pt-2 text-base font-bold text-ink">Mohammad Abbas Haider</p>
+                  </div>
+                </div>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -104,26 +114,24 @@ export default function CompanyIntro() {
               </div>
             </div>
 
-            <div ref={reelRef} className="intro-reel min-w-0 overflow-hidden" aria-label="Our work">
-              <div className="intro-reel-track py-3" data-playing={reelInView}>
+            <div ref={reelRef} aria-label="Our work" className="intro-reel min-w-0 overflow-hidden">
+              <div className="intro-reel-track py-4 focus-within:[animation-play-state:paused]" data-playing={reelInView}>
                 {[0, 1].map(copy => (
                   <div key={copy} aria-hidden={copy === 1} className="intro-reel-group">
-                    {workshopCards.map(card => (
-                      <article key={card.title} className="intro-reel-card flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-line/80">
-                        <div className="intro-reel-photo relative aspect-square w-full shrink-0 bg-soft">
-                          <Image
-                            src={card.image}
-                            alt=""
-                            fill
-                            loading="eager"
-                            sizes="(min-width: 1320px) 330px, (min-width: 768px) 38vw, 76vw"
-                            className="object-contain"
-                          />
+                    {workshopCards.map(({ title, icon: Icon, image, text, detail }) => (
+                      <article key={title} className="flex flex-col overflow-hidden rounded-[24px] border-2 border-white bg-gradient-to-b from-white to-[#f8efe3] shadow-[0_14px_24px_-16px_#aa7a48]">
+                        <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-[20px] bg-soft">
+                          <Image src={image} alt="" fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 84vw" quality={65} className="object-cover" />
                         </div>
-                        <div className="flex flex-1 flex-col px-4 py-5 sm:px-5">
-                          <h3 className="text-xl font-bold leading-tight tracking-tight">{card.title}</h3>
-                          <p className="mt-2 text-sm leading-6 text-body">{card.text}</p>
-                          <p className="mt-auto pt-3 text-sm leading-5 text-muted">{card.detail}</p>
+                        <div className="flex flex-1 flex-col p-4">
+                          <div className="flex items-center gap-3">
+                            <span className="rounded-xl bg-brand-100 p-2.5 text-brand-800"><Icon aria-hidden="true" className="size-5" /></span>
+                            <h3 className="text-xl font-bold leading-tight tracking-tight">{title}</h3>
+                          </div>
+                          <p className="mb-4 mt-3 text-sm leading-6 text-body">{text}</p>
+                          <button type="button" onClick={() => setDrawer(true)} tabIndex={copy === 1 ? -1 : undefined} aria-label={`Request a quote for ${title}`} title={detail} className="mt-auto grid size-10 place-items-center self-end rounded-full bg-deep text-white">
+                            <ArrowRight aria-hidden="true" className="size-4" />
+                          </button>
                         </div>
                       </article>
                     ))}
@@ -170,7 +178,7 @@ export default function CompanyIntro() {
                     </p>
                   </div>
                   <div className="relative ml-5 aspect-[3/2] overflow-hidden rounded-tl-[15px] lg:ml-7">
-                    <Image src={image} alt="" fill sizes="(min-width: 1320px) 390px, (min-width: 768px) 31vw, 100vw" className="object-cover" />
+                    <Image src={image} alt="" fill sizes="(min-width: 1320px) 390px, (min-width: 768px) 31vw, 100vw" quality={65} className="object-cover" />
                   </div>
                 </Link>
               </li>

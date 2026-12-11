@@ -267,7 +267,7 @@ function SolutionsMenu({ active }: { active: boolean }) {
 const LINKS = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
-  { label: "Shop", to: "/shop" },
+  { label: "Equipment", to: "/shop" },
   { label: "Gallery", to: "/gallery" },
   { label: "Blog", to: "/blog" },
   { label: "Careers", to: "/careers" },

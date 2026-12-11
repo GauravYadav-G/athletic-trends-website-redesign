@@ -401,10 +401,19 @@
 .client-track--up { animation: client-up 40s linear infinite; }
 .client-track--down { animation: client-down 54s linear infinite; }
 
-.client-column:hover .client-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .client-column:hover .client-track { animation-play-state: paused; }
+}
+
+@media (max-width: 639px) {
+  .client-track--up { animation-duration: 27s; }
+  .client-track--down { animation-duration: 34s; }
+}
 
 @media (prefers-reduced-motion: reduce) {
+  .client-column { overflow: auto; }
   .client-track { animation: none !important; }
+  .client-track-group[aria-hidden="true"] { display: none; }
 }
 
 .intro-reel { container-type: inline-size; }

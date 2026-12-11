@@ -477,7 +477,7 @@ function QuoteDrawer() {
                     <div className="mt-3 rounded-2xl border border-dashed border-line bg-soft/60 p-5">
                       <p className="text-[14px] font-semibold text-ink">Your quote list is empty.</p>
                       <p className="mt-1 text-[13px] leading-relaxed text-muted">
-                        Add products from the shop — or simply describe your project below and we'll recommend equipment.
+                        Add equipment from the catalogue or describe your project below for equipment recommendations.
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {CATEGORIES.slice(0, 4).map((c) => (

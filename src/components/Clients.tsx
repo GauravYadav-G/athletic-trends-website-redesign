@@ -20,14 +20,14 @@ const COLUMN_B: Client[] = [
 
 function Column({ items, direction }: { items: Client[]; direction: "up" | "down" }) {
   return (
-    <div className="client-column relative h-[380px] overflow-hidden sm:h-[460px] lg:h-[560px]">
+    <div className="client-column relative h-[320px] min-w-0 overflow-hidden sm:h-[460px] lg:h-[560px]">
       <div className={`client-track client-track--${direction}`}>
         {[0, 1].map((copy) => (
-          <div key={copy} className="flex flex-col gap-3.5 pb-3.5" aria-hidden={copy === 1}>
+          <div key={copy} className="client-track-group flex shrink-0 flex-col gap-3 pb-3 sm:gap-3.5 sm:pb-3.5" aria-hidden={copy === 1}>
             {items.map((client) => (
               <div
                 key={`${copy}-${client.name}`}
-                className="grid h-[158px] place-items-center rounded-[16px] border border-white/10 bg-white px-4 sm:h-[184px]"
+                className="grid h-28 w-full shrink-0 place-items-center rounded-[16px] border border-white/10 bg-white px-4 sm:h-[184px]"
               >
                 <img
                   src={client.src}
@@ -36,7 +36,7 @@ function Column({ items, direction }: { items: Client[]; direction: "up" | "down
                   height={360}
                   loading="lazy"
                   decoding="async"
-                  className="h-auto w-full max-w-[144px] scale-110 sm:max-w-[176px]"
+                  className="h-auto w-full max-w-[144px] sm:scale-110 sm:max-w-[176px]"
                 />
               </div>
             ))}
@@ -45,11 +45,11 @@ function Column({ items, direction }: { items: Client[]; direction: "up" | "down
       </div>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-deep via-deep/70 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b sm:h-20 from-deep via-deep/70 to-transparent"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-deep via-deep/70 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t sm:h-20 from-deep via-deep/70 to-transparent"
       />
     </div>
   );
@@ -112,7 +112,7 @@ export default function Clients() {
             </dl>
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-3.5">
             <Column items={COLUMN_A} direction="up" />
             <Column items={COLUMN_B} direction="down" />
           </div>

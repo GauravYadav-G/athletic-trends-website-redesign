@@ -18,7 +18,6 @@ import {
   Plus,
 } from "lucide-react";
 import {
-  BANNERS,
   CATEGORIES,
   CERTS,
   CONTACT,
@@ -39,16 +38,31 @@ import { ProjectIcon } from "../components/ProjectIcon";
 import { Button, Container, Reveal, SectionHeading, WhatsAppIcon } from "../components/ui";
 
 /* ================================================================= hero */
+const HERO_OVERVIEW = "/hero-slider/hero-outdoor-recreation-v3.webp";
+const HERO_PLAYGROUND = "/hero-slider/vibrant-playground-equipment.webp";
+const HERO_OUTDOOR_GYM = "/hero-slider/hero-outdoor-gym-in-the-park.webp";
+const HERO_SITE_SOLUTIONS = "/hero-slider/hero-sports-flooring-courts-dustbins.webp";
+const HERO_SLIDES = [
+  { img: HERO_OVERVIEW, alt: "Complete Outdoor Recreation Solutions. We design, manufacture and install playgrounds, outdoor gyms and site equipment for schools, parks and communities.", to: "/gallery" },
+  { img: HERO_PLAYGROUND, alt: "Playground Equipment. Safe, durable and inclusive play areas for schools, parks and communities.", to: "/shop?cat=multi-play-stations" },
+  { img: HERO_OUTDOOR_GYM, alt: "Outdoor Gym Equipment. Durable, weather-resistant fitness equipment for parks, schools and community spaces.", to: "/shop?cat=outdoor-gym" },
+  { img: HERO_SITE_SOLUTIONS, alt: "Sports Flooring, Dustbins & Courts. Site solutions for playgrounds, recreational areas and public spaces.", to: "/solutions/parks" },
+];
+
 function HeroSlider() {
+  const { setDrawer } = useStoreActions();
   const [i, setI] = useState(0);
-  const n = BANNERS.length;
+  const n = HERO_SLIDES.length;
   const go = (k: number) => setI(((k % n) + n) % n);
   const start = useRef<number | null>(null);
   const swiped = useRef(false);
 
   return (
     <div
-      className="group/slider relative flex h-full flex-col"
+      aria-label="Outdoor recreation highlights"
+      role="region"
+      className="group/slider relative flex flex-col touch-pan-y"
+      onPointerCancel={() => { start.current = null; }}
       onPointerDown={(e) => {
         start.current = e.clientX;
         swiped.current = false;
@@ -70,54 +84,34 @@ function HeroSlider() {
       }}
     >
       <div
-        className="hero-glass hero-glass-main relative w-full shrink-0 overflow-hidden lg:h-full"
-        style={{ aspectRatio: "1600 / 700" }}
+        className="relative w-full shrink-0 overflow-hidden"
+        style={{ aspectRatio: "1920 / 819" }}
       >
-        <div className="hero-glass-banner relative h-full isolate overflow-hidden">
-          {BANNERS.map((b, k) => (
-            <Link
-              key={b.img}
-              href={b.to}
-              aria-hidden={k !== i}
-              tabIndex={k === i ? 0 : -1}
-              draggable={false}
-              data-active={k === i}
-              className="hero-frame absolute inset-0 block overflow-hidden select-none"
-            >
-              <img
-                src={b.img}
-                alt={b.alt}
-                draggable={false}
-                loading={k === 0 ? "eager" : "lazy"}
-                decoding="async"
-                fetchPriority={k === 0 ? "high" : "low"}
-                className="h-full w-full object-cover object-[30%_50%] sm:object-center"
-              />
-              <span
-                className="absolute hidden items-center gap-2 rounded-full bg-[#103e2a] py-2.5 pl-5 pr-2.5 text-[13.5px] font-bold text-white shadow-[0_18px_34px_-14px_rgba(19,19,22,0.75)] ring-1 ring-white/10 transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-accent md:inline-flex"
-                style={{ left: b.pos.left, bottom: b.pos.bottom }}
-              >
-                {b.cta}
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        <div className="absolute inset-x-0 bottom-4 z-10 flex items-center justify-center gap-2">
-          {BANNERS.map((b, k) => (
-            <button
-              key={b.img}
-              onClick={() => go(k)}
-              aria-label={`Show slide ${k + 1}`}
-              aria-current={k === i}
-              className={`h-2 rounded-full transition-[width,background-color] duration-300 ${
-                k === i ? "w-14 bg-[#deb979]" : "w-2 bg-[#103e2a]/35 hover:bg-[#103e2a]/60"
-              }`}
-            />
-          ))}
+        <div className="relative isolate h-full overflow-hidden">
+          {HERO_SLIDES.map((b, k) => {
+            // Only the current slide and its neighbours load; the rest fetch when swiped to.
+            const near = k === i || k === (i + 1) % n;
+            if (b.img === HERO_OVERVIEW) {
+              return (
+                <div key={b.img} data-active={i === 0} aria-hidden={i !== 0} inert={i !== 0} className="hero-frame absolute inset-0">
+                  <Image src={b.img} alt={b.alt} fill sizes="100vw" priority quality={75} draggable={false} className="object-contain" />
+                  <button type="button" onClick={() => setDrawer(true)} aria-label="Request a quote" className="absolute left-[4.5%] top-[37.8%] h-[5.3%] w-[9.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
+                  <Link href="/gallery" aria-label="See our projects" className="absolute left-[15.3%] top-[37.8%] h-[5.3%] w-[9.8%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
+                  <Link href="/shop?cat=multi-play-stations" aria-label="Explore playgrounds" className="absolute left-[4.8%] top-[70.5%] aspect-square w-[2.7%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
+                  <Link href="/shop?cat=outdoor-gym" aria-label="Explore outdoor gyms" className="absolute left-[53.8%] top-[53.4%] aspect-square w-[2.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
+                  <Link href="/solutions/parks" aria-label="Explore site solutions" className="absolute left-[75.6%] top-[56.5%] aspect-square w-[2.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
+                </div>
+              );
+            }
+            const lowerActions = b.img !== HERO_PLAYGROUND;
+            return (
+              <div key={b.img} data-active={k === i} aria-hidden={k !== i} inert={k !== i} className="hero-frame absolute inset-0">
+                {near && <Image src={b.img} alt={b.alt} fill sizes="100vw" quality={75} draggable={false} className="object-contain" />}
+                <button type="button" onClick={() => setDrawer(true)} aria-label="Request a quote" className={`absolute h-[7%] w-[11%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${lowerActions ? "left-[4.8%] top-[76%]" : "left-[6%] top-[53%]"}`} />
+                <Link href={b.to} aria-label={b.img === HERO_SITE_SOLUTIONS ? "Explore site solutions" : "Explore equipment range"} className={`absolute h-[7%] w-[11%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${lowerActions ? "left-[16.5%] top-[76%]" : "left-[18%] top-[53%]"}`} />
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -126,8 +120,8 @@ function HeroSlider() {
           key={d}
           onClick={() => go(i + (d === "next" ? 1 : -1))}
           aria-label={d === "next" ? "Next slide" : "Previous slide"}
-          className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/72 text-[#103e2a] shadow-[0_12px_28px_-12px_rgba(24,18,12,0.6)] ring-1 ring-white/80 backdrop-blur-md transition-[background-color,color,transform] duration-200 hover:scale-105 hover:bg-[#103e2a] hover:text-white md:flex ${
-            d === "prev" ? "left-5" : "right-5"
+          className={`absolute top-1/2 z-10 flex size-7 sm:size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/72 text-[#103e2a] shadow-[0_12px_28px_-12px_rgba(24,18,12,0.6)] ring-1 ring-white/80 backdrop-blur-md transition-[background-color,color,transform] duration-200 hover:scale-105 hover:bg-[#103e2a] hover:text-white ${
+            d === "prev" ? "left-1 sm:left-5" : "right-1 sm:right-5"
           }`}
         >
           {d === "prev" ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
@@ -138,125 +132,29 @@ function HeroSlider() {
 }
 
 function Hero() {
-  const { setDrawer } = useStoreActions();
-
   return (
-    <section className="relative isolate overflow-hidden pb-8 pt-4 sm:pt-5 lg:pb-10 lg:pt-7">
-      <img
-        src="/at/hero-park-backdrop.webp"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(59,42,28,0.14)_0%,rgba(59,42,28,0.26)_55%,rgba(59,42,28,0.34)_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(95%_75%_at_50%_-5%,rgba(255,252,244,0.5),rgba(255,252,244,0)_62%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[#deb979]/10 mix-blend-soft-light"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-16 bg-gradient-to-b from-transparent to-canvas"
-      />
-      <Container className="relative">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-12">
-          <div>
-            <HeroSlider />
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 lg:gap-10">
-            <HeroSideCard
-              label="Outdoor Fitness"
-              title="Outdoor Gym Equipment"
-              description="Durable, safe and community-ready."
-              image="/at/p-single-air-walker-air-strider.webp"
-              href="/shop?cat=outdoor-gym"
-            />
-            <HeroSideCard
-              label="Our Services"
-              title="Site Layout & Quotation"
-              description="Get a customised layout and detailed quote for your space."
-              image="/at/hero-site-layout.webp"
-              onClick={() => setDrawer(true)}
-            />
-          </div>
-        </div>
-
+    <section className="bg-gradient-to-b from-[#f6ede0] to-canvas pb-8 lg:pb-10">
+      <HeroSlider />
+      <Container>
         <UspStrip />
       </Container>
     </section>
   );
 }
 
-type HeroSideCardProps = {
-  label: string;
-  title: string;
-  description: string;
-  image: string;
-} & ({ href: string; onClick?: never } | { href?: never; onClick: () => void });
-
-function HeroSideCard({ label, title, description, image, href, onClick }: HeroSideCardProps) {
-  const fitness = href !== undefined;
-  const className = `hero-glass relative isolate flex min-h-[176px] w-full overflow-hidden rounded-[30px] p-4 text-left text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${
-    fitness ? "hero-glass-fitness outline-[#21633a]" : "outline-[#99500e]"
-  }`;
-  const content = (
-    <>
-      <span className="hero-glass-art pointer-events-none absolute inset-y-2 right-2 z-[2] w-[48%]">
-        <Image
-          src={image}
-          alt=""
-          fill
-          sizes="(min-width: 1280px) 170px, (min-width: 640px) 24vw, 48vw"
-          className="object-contain object-right drop-shadow-[0_8px_7px_rgba(48,37,24,0.24)]"
-        />
-      </span>
-      <span className="relative z-[2] flex w-[56%] flex-col items-start">
-        <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] ${fitness ? "bg-[#d6e9d2] text-[#21633a]" : "bg-[#faead3] text-[#91480b]"}`}>
-          {label}
-        </span>
-        <span className="mt-2 text-[19px] font-extrabold leading-[1.1] tracking-tight">{title}</span>
-        <span className="mb-2 mt-1.5 text-[13px] leading-snug text-ink/75">{description}</span>
-        <span
-          aria-hidden="true"
-          className={`mt-auto inline-grid size-9 shrink-0 place-items-center rounded-full text-white shadow-[0_10px_18px_-10px_rgba(24,18,12,0.7)] ${fitness ? "bg-[#21633a]" : "bg-[#a3530b]"}`}
-        >
-          <ArrowRight className="size-4" />
-        </span>
-      </span>
-    </>
-  );
-
-  return href ? (
-    <Link href={href} className={className} aria-label={`Shop ${title}`}>
-      {content}
-    </Link>
-  ) : (
-    <button type="button" onClick={onClick} className={className} aria-label="Request a site layout and quotation">
-      {content}
-    </button>
-  );
-}
-
 /* ============================================================== USP strip */
 
 const USPS = [
-  { value: "2018", label: "Founded", note: "Ghaziabad, Uttar Pradesh" },
-  { value: "Anshul Kumar", label: "Founder & CEO", note: "Leadership since 2018", compact: true },
-  { value: "8+", label: "Export countries", note: "US · UAE · Saudi · Canada" },
-  { value: "Pan-India", label: "Supply & installation", note: "On-site fitting included" },
+  { value: "100+", label: "Projects delivered", note: "Across play, fitness and recreation" },
+  { value: "Pan-India", label: "Project delivery", note: "Equipment supply and on-site fitting" },
+  { value: "Free layouts", label: "Site planning", note: "Equipment recommendations for your space", compact: true },
+  { value: "Itemised quotes", label: "Project pricing", note: "Review the equipment list before ordering", compact: true },
 ];
 
 function UspStrip() {
   return (
     <ul
-      aria-label="Company facts"
+      aria-label="Project delivery and support"
       className="hero-glass hero-glass-facts mt-6 grid grid-cols-2 overflow-hidden rounded-[28px] lg:mt-12 lg:grid-cols-4"
     >
       {USPS.map(({ label, value, note, compact }) => (
@@ -272,7 +170,7 @@ function UspStrip() {
             {value}
           </p>
           <p className="mt-1 text-sm font-semibold leading-snug text-ink/75">{label}</p>
-          <p className="mt-0.5 text-[11.5px] leading-snug text-ink/50">{note}</p>
+          <p className="mt-0.5 text-[11.5px] leading-snug text-muted">{note}</p>
         </li>
       ))}
     </ul>
@@ -297,7 +195,7 @@ function Categories() {
       <Container>
         <Reveal>
           <SectionHeading
-            eyebrow="Shop by category"
+            eyebrow="Browse equipment by category"
             title="Everything for play, fitness & parks"
             text="Explore our wide range of high-quality playground, fitness and recreational equipment."
             link={{ label: "View all products", to: "/shop" }}
@@ -500,7 +398,7 @@ function LookbookTile({
       </div>
       <div className="relative flex items-end justify-between gap-3 p-5 pt-2">
         <span className="min-w-0">
-          <span className="block text-[9.5px] font-bold uppercase tracking-[0.16em] text-ink/45">{label}</span>
+          <span className="block text-[9.5px] font-bold uppercase tracking-[0.16em] text-muted">{label}</span>
           <span className="mt-1 block truncate text-[14px] font-bold text-ink">{product.title}</span>
         </span>
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface/80 text-ink shadow-sm transition-[background-color,color,transform] duration-200 group-hover:bg-deep group-hover:text-brand">
@@ -757,7 +655,7 @@ function About() {
                 <p className="mt-4 text-[clamp(3.4rem,6.5vw,4.6rem)] font-extrabold leading-[0.82] tracking-[-0.05em] text-brand tnum">
                   2018
                 </p>
-                <p className="mt-4 text-[13px] leading-relaxed text-surface/55">Ghaziabad, Uttar Pradesh · India</p>
+                <p className="mt-4 text-[13px] leading-relaxed text-surface/70">Ghaziabad, Uttar Pradesh · India</p>
               </div>
               <dl className="mt-8 border-t border-white/12">
                 {ABOUT_SPECS.map((spec) => (
@@ -766,7 +664,7 @@ function About() {
                     data-about-stat
                     className="flex items-baseline justify-between gap-4 border-b border-white/12 py-3.5"
                   >
-                    <dt className="text-[11px] font-bold uppercase tracking-[0.13em] text-surface/50">{spec.label}</dt>
+                    <dt className="text-[11px] font-bold uppercase tracking-[0.13em] text-surface/65">{spec.label}</dt>
                     <dd className="text-[17px] font-extrabold text-surface tnum">{spec.value}</dd>
                   </div>
                 ))}
@@ -786,7 +684,7 @@ function About() {
                   data-about-value
                   className="group border-t border-line pt-5 transition-colors duration-200 hover:border-brand-600"
                 >
-                  <span className="text-[11px] font-bold tracking-[0.18em] text-brand-600 tnum">{v.n}</span>
+                  <span className="text-[11px] font-bold tracking-[0.18em] text-brand-700 tnum">{v.n}</span>
                   <dt className="mt-3 text-[17px] font-bold leading-snug text-ink">{v.title}</dt>
                   <dd className="mt-2 text-[13.5px] leading-relaxed text-muted">{v.text}</dd>
                 </div>
@@ -804,7 +702,7 @@ const STEPS = [
   {
     title: "Consultation",
     text: "Tell us about the site, who will use it, and your budget. Photos and approximate dimensions help us understand the space.",
-    image: "/at/step-consultation.jpg",
+    image: "/at/step-consultation-site.webp",
     alt: "Hands photographing an empty park site with a phone, clipboard with measurements in hand",
     icon: MessageSquareText,
   },
@@ -948,7 +846,7 @@ function Trust() {
                 className="project-glass group border-b border-line py-6 sm:[&:nth-child(-n+2)]:border-b lg:border-b-0 lg:px-7 lg:first:pl-0 lg:last:pr-0"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[10.5px] font-bold tracking-[0.2em] text-brand-600 tnum">
+                  <span className="text-[10.5px] font-bold tracking-[0.2em] text-brand-700 tnum">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <svg
@@ -1001,7 +899,7 @@ function Trust() {
                 <p className="mt-6 text-[clamp(3rem,6vw,4.4rem)] font-extrabold leading-[0.82] tracking-[-0.05em] text-brand tnum">
                   8+
                 </p>
-                <p className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.18em] text-surface/45">
+                <p className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.18em] text-surface/65">
                   Countries &amp; regions served
                 </p>
                 <p className="mt-5 max-w-[38ch] text-base leading-7 text-surface/80">
@@ -1110,7 +1008,7 @@ function Faq() {
                         className="group flex w-full items-start justify-between gap-6 py-5 text-left"
                       >
                         <span className="flex min-w-0 items-baseline gap-4">
-                          <span className="shrink-0 text-[10.5px] font-bold tracking-[0.16em] text-brand-600 tnum">
+                          <span className="shrink-0 text-[10.5px] font-bold tracking-[0.16em] text-brand-700 tnum">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           <span

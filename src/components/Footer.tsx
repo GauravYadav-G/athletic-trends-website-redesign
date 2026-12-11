@@ -40,7 +40,7 @@ export default function Footer() {
           <Col title="Quick links">
             {[
               ["Home", "/"],
-              ["Shop", "/shop"],
+              ["Equipment", "/shop"],
               ["Gallery", "/gallery"],
               ["Blog", "/blog"],
               ["Careers", "/careers"],
