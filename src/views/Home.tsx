@@ -56,12 +56,26 @@ function HeroSlider() {
   const go = (k: number) => setI(((k % n) + n) % n);
   const start = useRef<number | null>(null);
   const swiped = useRef(false);
+  const slider = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const rows = Array.from(document.querySelectorAll<HTMLElement>("[data-site-header-row]"));
+    const updateHeight = () => {
+      const height = rows.reduce((sum, row) => sum + row.getBoundingClientRect().height, 0);
+      slider.current?.style.setProperty("--hero-header-height", `${height}px`);
+    };
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    rows.forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
+      ref={slider}
       aria-label="Outdoor recreation highlights"
       role="region"
-      className="group/slider relative flex flex-col touch-pan-y"
+      className="home-hero-slider group/slider relative mx-auto flex flex-col touch-pan-y"
       onPointerCancel={() => { start.current = null; }}
       onPointerDown={(e) => {
         start.current = e.clientX;
@@ -84,8 +98,7 @@ function HeroSlider() {
       }}
     >
       <div
-        className="relative w-full shrink-0 overflow-hidden"
-        style={{ aspectRatio: "1920 / 819" }}
+        className="home-hero-banner relative mx-auto w-full shrink-0 overflow-hidden"
       >
         <div className="relative isolate h-full overflow-hidden">
           {HERO_SLIDES.map((b, k) => {

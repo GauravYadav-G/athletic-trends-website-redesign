@@ -330,8 +330,8 @@ export default function Header({ route }: { route: Route }) {
   return (
     <>
       {/* top bar */}
-      <div className="bg-deep text-white/75">
-        <Container className="flex h-10 items-center justify-between gap-4 text-[12.5px]">
+      <div data-site-header-row className="bg-deep text-white/75">
+        <Container className="flex h-10 items-center justify-between gap-4 text-[12.5px] lg:h-8">
           <p className="flex min-w-0 items-center gap-2 truncate">
             <Truck className="h-4 w-4 shrink-0 text-brand" />
             <span className="truncate">
@@ -354,11 +354,12 @@ export default function Header({ route }: { route: Route }) {
 
       {/* sticky header */}
       <header
+        data-site-header-row
         className={`sticky top-0 z-40 bg-surface transition-shadow duration-300 ${
           scrolled ? "shadow-[0_8px_30px_-12px_rgba(19,19,22,0.18)]" : ""
         }`}
       >
-        <Container className="flex h-[68px] items-center gap-3 lg:h-[84px] lg:gap-8">
+        <Container className="flex h-[68px] items-center gap-3 lg:h-16 lg:gap-6">
           <Logo />
           <div className="hidden min-w-0 flex-1 lg:block">
             <SearchBar className="w-full" />
@@ -414,18 +415,24 @@ export default function Header({ route }: { route: Route }) {
 
         {/* nav row */}
         <div className="hidden border-t border-line lg:block">
-          <Container className="flex h-[60px] items-center gap-3">
+          <Container className="flex h-[50px] items-center gap-2">
             <CategoriesMenu />
-            <nav className="ml-2 flex items-center" aria-label="Primary">
+            <nav className="ml-1 flex items-center" aria-label="Primary">
               {LINKS.slice(0, 2).map((l) => (
                 <Link
                   key={l.to}
                   href={l.to}
-                  className={`relative flex h-11 items-center px-3 text-[14px] font-semibold transition-colors ${
-                    isActive(l.to) ? "text-brand-700" : "text-ink hover:text-brand-700"
+                  className={`group relative flex h-11 items-center px-3.5 text-[13.5px] font-semibold tracking-[-0.005em] transition-colors ${
+                    isActive(l.to) ? "text-brand-800" : "text-ink hover:text-brand-800"
                   }`}
                 >
                   {l.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-3.5 bottom-1 h-[2px] rounded-full bg-brand-600 transition-opacity duration-200 ${
+                      isActive(l.to) ? "opacity-100" : "opacity-0 group-hover:opacity-40"
+                    }`}
+                  />
                 </Link>
               ))}
               <SolutionsMenu active={route.path.startsWith("/solutions")} />

@@ -178,6 +178,17 @@
   }
 }
 
+.home-hero-slider {
+  --hero-header-height: 108px;
+  width: 100%;
+  max-width: max(0px, calc((100dvh - var(--hero-header-height)) * 1920 / 819));
+}
+.home-hero-banner { aspect-ratio: 1920 / 819; }
+
+@media (min-width: 64rem) {
+  .home-hero-slider { --hero-header-height: 147px; }
+}
+
 .hero-frame {
   opacity: 0;
   pointer-events: none;
