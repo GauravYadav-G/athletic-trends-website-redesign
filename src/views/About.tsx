@@ -44,31 +44,9 @@ export default function About() {
   return (
     <div>
       {/* hero */}
-      <section className="bg-canvas pb-14 pt-12 lg:pb-20 lg:pt-16">
+      <section className="bg-canvas pb-14 pt-8 lg:pb-20 lg:pt-10">
         <Container>
-          <div className="mx-auto max-w-[820px] text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-line/80 bg-surface/85 px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-700 shadow-[0_2px_10px_-6px_rgba(48,37,32,0.5)]">
-              <Building2 aria-hidden="true" className="h-3.5 w-3.5" />
-              About Athletic Trends
-            </span>
-            <h1 className="mt-6 text-[clamp(2.1rem,4.6vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
-              Equipment for the way India plays, trains and gathers
-            </h1>
-            <p className="mx-auto mt-5 max-w-[58ch] text-[15px] leading-[1.75] text-body">
-              Designing and manufacturing durable outdoor gym and playground equipment for parks, schools and
-              communities nationwide — from our facility in Ghaziabad.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button size="lg" onClick={() => setDrawer(true)}>
-                Request a quote <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </Button>
-              <Button size="lg" variant="outline" to="/shop">
-                Explore products
-              </Button>
-            </div>
-          </div>
-
-          <Reveal className="mt-12 lg:mt-14">
+          <Reveal>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[0.92fr_1.26fr_0.92fr] lg:gap-4">
               <div className="flex flex-col gap-3 lg:gap-4">
                 <img

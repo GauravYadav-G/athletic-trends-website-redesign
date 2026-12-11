@@ -30,6 +30,13 @@ export const waLink = (text: string) =>
 /* ------------------------------------------------------------ banners */
 const categoryBanners = [
   {
+    img: "/at/hero-play-tower.webp",
+    alt: "Climb And Slide — yellow-roofed play tower with climbing wall and spiral slide",
+    cta: "Explore Multi Play Stations",
+    category: "multi-play-stations",
+    pos: { left: "7%", bottom: "6%" },
+  },
+  {
     img: "/at/banner-1.webp",
     alt: "Fun for kids — colourful multi play station with slides",
     cta: "Explore Multi Play Stations",
@@ -49,13 +56,6 @@ const categoryBanners = [
     cta: "Explore Outdoor Gyms",
     category: "outdoor-gym",
     pos: { left: "63.5%", bottom: "8%" },
-  },
-  {
-    img: "/at/hero-play-tower.webp",
-    alt: "Climb And Slide — yellow-roofed play tower with climbing wall and spiral slide",
-    cta: "Explore Multi Play Stations",
-    category: "multi-play-stations",
-    pos: { left: "7%", bottom: "6%" },
   },
   {
     img: "/at/hero-air-walker.webp",

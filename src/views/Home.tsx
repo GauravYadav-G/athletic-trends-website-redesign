@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "../lib/useReducedMotion";
 import { gsap, prefersReducedMotion, revealInView } from "../lib/gsap";
 import {
   ArrowRight,
@@ -39,13 +38,9 @@ import { ProductCard } from "../components/Commerce";
 import { ProjectIcon } from "../components/ProjectIcon";
 import { Button, Container, Reveal, SectionHeading, WhatsAppIcon } from "../components/ui";
 
-const SLIDE_MS = 6500;
-
 /* ================================================================= hero */
 function HeroSlider() {
-  const reduced = useReducedMotion();
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
   const n = BANNERS.length;
   const go = (k: number) => setI(((k % n) + n) % n);
   const start = useRef<number | null>(null);
@@ -53,9 +48,7 @@ function HeroSlider() {
 
   return (
     <div
-      className="group/slider relative"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      className="group/slider relative flex h-full flex-col"
       onPointerDown={(e) => {
         start.current = e.clientX;
         swiped.current = false;
@@ -77,10 +70,10 @@ function HeroSlider() {
       }}
     >
       <div
-        className="r-banner relative overflow-hidden bg-surface shadow-[0_36px_70px_-46px_rgba(38,29,25,0.55)] ring-1 ring-black/[0.06]"
-        style={{ aspectRatio: "1600 / 784" }}
+        className="hero-glass hero-glass-main relative w-full shrink-0 overflow-hidden lg:h-full"
+        style={{ aspectRatio: "1600 / 700" }}
       >
-        <div className="relative h-full isolate">
+        <div className="hero-glass-banner relative h-full isolate overflow-hidden">
           {BANNERS.map((b, k) => (
             <Link
               key={b.img}
@@ -95,13 +88,13 @@ function HeroSlider() {
                 src={b.img}
                 alt={b.alt}
                 draggable={false}
-                loading="eager"
+                loading={k === 0 ? "eager" : "lazy"}
                 decoding="async"
                 fetchPriority={k === 0 ? "high" : "low"}
-                className="hero-frame-image h-full w-full object-cover"
+                className="h-full w-full object-cover object-[30%_50%] sm:object-center"
               />
               <span
-                className="absolute hidden items-center gap-2 rounded-full bg-deep py-2.5 pl-5 pr-2.5 text-[13.5px] font-bold text-white shadow-[0_18px_34px_-14px_rgba(19,19,22,0.75)] ring-1 ring-white/10 transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-accent md:inline-flex"
+                className="absolute hidden items-center gap-2 rounded-full bg-[#103e2a] py-2.5 pl-5 pr-2.5 text-[13.5px] font-bold text-white shadow-[0_18px_34px_-14px_rgba(19,19,22,0.75)] ring-1 ring-white/10 transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-accent md:inline-flex"
                 style={{ left: b.pos.left, bottom: b.pos.bottom }}
               >
                 {b.cta}
@@ -112,6 +105,20 @@ function HeroSlider() {
             </Link>
           ))}
         </div>
+
+        <div className="absolute inset-x-0 bottom-4 z-10 flex items-center justify-center gap-2">
+          {BANNERS.map((b, k) => (
+            <button
+              key={b.img}
+              onClick={() => go(k)}
+              aria-label={`Show slide ${k + 1}`}
+              aria-current={k === i}
+              className={`h-2 rounded-full transition-[width,background-color] duration-300 ${
+                k === i ? "w-14 bg-[#deb979]" : "w-2 bg-[#103e2a]/35 hover:bg-[#103e2a]/60"
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
       {(["prev", "next"] as const).map((d) => (
@@ -119,168 +126,156 @@ function HeroSlider() {
           key={d}
           onClick={() => go(i + (d === "next" ? 1 : -1))}
           aria-label={d === "next" ? "Next slide" : "Previous slide"}
-          className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/80 text-ink shadow-[0_12px_26px_-14px_rgba(19,19,22,0.6)] ring-1 ring-black/[0.06] backdrop-blur transition-[background-color,color,transform] duration-200 hover:scale-105 hover:bg-deep hover:text-white md:flex ${
+          className={`absolute top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/72 text-[#103e2a] shadow-[0_12px_28px_-12px_rgba(24,18,12,0.6)] ring-1 ring-white/80 backdrop-blur-md transition-[background-color,color,transform] duration-200 hover:scale-105 hover:bg-[#103e2a] hover:text-white md:flex ${
             d === "prev" ? "left-5" : "right-5"
           }`}
         >
           {d === "prev" ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
         </button>
       ))}
-
-      <div className="mt-4 flex items-center justify-center gap-2">
-        {BANNERS.map((b, k) => (
-          <button
-            key={b.img}
-            onClick={() => go(k)}
-            aria-label={`Show slide ${k + 1}`}
-            aria-current={k === i}
-            className={`relative h-2 overflow-hidden rounded-full transition-[width,background-color] duration-300 ${
-              k === i ? "w-14 bg-ink/10" : "w-2 bg-ink/20 hover:bg-ink/40"
-            }`}
-          >
-            {k === i && !reduced && (
-              <span
-                key={i}
-                className="progress-run absolute inset-0 rounded-full bg-brand"
-                style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
-                onAnimationEnd={() => go(i + 1)}
-              />
-            )}
-            {k === i && reduced && <span className="absolute inset-0 rounded-full bg-brand" />}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }
 
 function Hero() {
   const { setDrawer } = useStoreActions();
-  const walker = productBySlug("outdoor-double-air-walker-surfboard-station");
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      gsap.from("[data-hero-item]", {
-        opacity: 0,
-        y: 18,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-      gsap.to("[data-gsap-float]", {
-        y: -8,
-        duration: 2.6,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
-    }, el);
-    return () => ctx.revert();
-  }, []);
 
   return (
-    <section ref={ref} className="bg-transparent pb-10 pt-5 lg:pt-7">
-      <Container>
-        <div className="grid gap-4 lg:gap-5 xl:grid-cols-[minmax(0,1fr)_350px]">
-          <div data-hero-item>
+    <section className="relative isolate overflow-hidden pb-8 pt-4 sm:pt-5 lg:pb-10 lg:pt-7">
+      <img
+        src="/at/hero-park-backdrop.webp"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(59,42,28,0.14)_0%,rgba(59,42,28,0.26)_55%,rgba(59,42,28,0.34)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(95%_75%_at_50%_-5%,rgba(255,252,244,0.5),rgba(255,252,244,0)_62%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#deb979]/10 mix-blend-soft-light"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-16 bg-gradient-to-b from-transparent to-canvas"
+      />
+      <Container className="relative">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-12">
+          <div>
             <HeroSlider />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-1 xl:grid-rows-2 xl:pb-6">
-            <Link
-              href={"/shop?cat=outdoor-gym"}
-              data-hero-item
-              className="group relative flex min-h-[200px] overflow-hidden rounded-[26px] bg-mint p-6 ring-1 ring-black/[0.05] transition-[box-shadow,transform] duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-lift"
-            >
-              <div className="relative z-10 flex max-w-[58%] flex-col">
-                <span className="w-fit rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#286343]">
-                  Bestselling
-                </span>
-                <h3 className="mt-3 text-[21px] font-extrabold leading-[1.15]">Outdoor Gym Equipment</h3>
-                <p className="mt-1.5 text-[13px] font-medium text-ink/65">{PRODUCTS.filter(p => p.category === "outdoor-gym").length} commercial-grade stations</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13.5px] font-bold text-ink">
-                  Shop now
-                  <ArrowRight className="h-4 w-4 text-brand-700 transition-transform group-hover:translate-x-1" />
-                </span>
-              </div>
-              {walker && (
-                <img
-                  src={walker.image}
-                  alt=""
-                  decoding="async"
-                  data-gsap-float
-                  className="absolute -right-4 bottom-2 h-[88%] w-auto max-w-[58%] object-contain drop-shadow-[0_18px_24px_rgba(38,29,25,0.22)]"
-                />
-              )}
-            </Link>
-
-            <div
-              data-hero-item
-              className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[26px] bg-deep p-6 text-white ring-1 ring-white/10 shadow-[0_26px_50px_-36px_rgba(38,29,25,0.9)]"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full"
-                style={{ background: "radial-gradient(circle, rgba(222,185,121,0.34) 0%, rgba(222,185,121,0) 70%)" }}
-              />
-              <span className="relative w-fit rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-brand">
-                Free service
-              </span>
-              <h3 className="relative mt-3 text-[21px] font-extrabold leading-[1.15] !text-white">
-                Site layout &amp; quotation
-              </h3>
-              <p className="relative mt-1.5 text-[13px] leading-relaxed text-white/65">
-                Share your site details — we plan the layout and send a detailed quote.
-              </p>
-              <div className="relative mt-auto flex flex-wrap items-center gap-3 pt-4">
-                <Button size="sm" onClick={() => setDrawer(true)}>
-                  Request a quote
-                </Button>
-                <a href={CONTACT.phoneHref} className="inline-flex items-center gap-1.5 text-[13px] font-bold text-white hover:text-brand">
-                  <Phone className="h-4 w-4" />
-                  Call us
-                </a>
-              </div>
-            </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 lg:gap-10">
+            <HeroSideCard
+              label="Outdoor Fitness"
+              title="Outdoor Gym Equipment"
+              description="Durable, safe and community-ready."
+              image="/at/p-single-air-walker-air-strider.webp"
+              href="/shop?cat=outdoor-gym"
+            />
+            <HeroSideCard
+              label="Our Services"
+              title="Site Layout & Quotation"
+              description="Get a customised layout and detailed quote for your space."
+              image="/at/hero-site-layout.webp"
+              onClick={() => setDrawer(true)}
+            />
           </div>
         </div>
+
+        <UspStrip />
       </Container>
     </section>
+  );
+}
+
+type HeroSideCardProps = {
+  label: string;
+  title: string;
+  description: string;
+  image: string;
+} & ({ href: string; onClick?: never } | { href?: never; onClick: () => void });
+
+function HeroSideCard({ label, title, description, image, href, onClick }: HeroSideCardProps) {
+  const fitness = href !== undefined;
+  const className = `hero-glass relative isolate flex min-h-[176px] w-full overflow-hidden rounded-[30px] p-4 text-left text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${
+    fitness ? "hero-glass-fitness outline-[#21633a]" : "outline-[#99500e]"
+  }`;
+  const content = (
+    <>
+      <span className="hero-glass-art pointer-events-none absolute inset-y-2 right-2 z-[2] w-[48%]">
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 170px, (min-width: 640px) 24vw, 48vw"
+          className="object-contain object-right drop-shadow-[0_8px_7px_rgba(48,37,24,0.24)]"
+        />
+      </span>
+      <span className="relative z-[2] flex w-[56%] flex-col items-start">
+        <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] ${fitness ? "bg-[#d6e9d2] text-[#21633a]" : "bg-[#faead3] text-[#91480b]"}`}>
+          {label}
+        </span>
+        <span className="mt-2 text-[19px] font-extrabold leading-[1.1] tracking-tight">{title}</span>
+        <span className="mb-2 mt-1.5 text-[13px] leading-snug text-ink/75">{description}</span>
+        <span
+          aria-hidden="true"
+          className={`mt-auto inline-grid size-9 shrink-0 place-items-center rounded-full text-white shadow-[0_10px_18px_-10px_rgba(24,18,12,0.7)] ${fitness ? "bg-[#21633a]" : "bg-[#a3530b]"}`}
+        >
+          <ArrowRight className="size-4" />
+        </span>
+      </span>
+    </>
+  );
+
+  return href ? (
+    <Link href={href} className={className} aria-label={`Shop ${title}`}>
+      {content}
+    </Link>
+  ) : (
+    <button type="button" onClick={onClick} className={className} aria-label="Request a site layout and quotation">
+      {content}
+    </button>
   );
 }
 
 /* ============================================================== USP strip */
 
 const USPS = [
-  { label: "Years of experience", value: "8+" },
-  { label: "Export countries", value: "8+" },
-  { label: "Product categories", value: "14" },
-  { label: "Certified", value: "ISO 14001" },
+  { value: "2018", label: "Founded", note: "Ghaziabad, Uttar Pradesh" },
+  { value: "Anshul Kumar", label: "Founder & CEO", note: "Leadership since 2018", compact: true },
+  { value: "8+", label: "Export countries", note: "US · UAE · Saudi · Canada" },
+  { value: "Pan-India", label: "Supply & installation", note: "On-site fitting included" },
 ];
 
 function UspStrip() {
   return (
-    <section aria-label="Company facts" className="pb-8 sm:pb-10">
-      <Container>
-        <ul className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-4">
-          {USPS.map(({ label, value }) => (
-            <li
-              key={label}
-              className="min-w-0 border-line px-3 py-5 text-center even:border-l [&:nth-child(n+3)]:border-t sm:px-5 lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
-            >
-              <p className="text-[clamp(1.35rem,3vw,2.25rem)] font-extrabold leading-tight tracking-tight text-ink tnum">
-                {value}
-              </p>
-              <p className="mt-1 text-sm font-medium leading-snug text-body">{label}</p>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
+    <ul
+      aria-label="Company facts"
+      className="hero-glass hero-glass-facts mt-6 grid grid-cols-2 overflow-hidden rounded-[28px] lg:mt-12 lg:grid-cols-4"
+    >
+      {USPS.map(({ label, value, note, compact }) => (
+        <li
+          key={label}
+          className="relative z-[2] min-w-0 border-line/60 px-3 py-5 text-center even:border-l [&:nth-child(n+3)]:border-t sm:px-5 lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
+        >
+          <p
+            className={`font-extrabold leading-tight tracking-tight text-[#103e2a] tnum ${
+              compact ? "text-[clamp(1.05rem,2.1vw,1.55rem)]" : "text-[clamp(1.35rem,3vw,2.25rem)]"
+            }`}
+          >
+            {value}
+          </p>
+          <p className="mt-1 text-sm font-semibold leading-snug text-ink/75">{label}</p>
+          <p className="mt-0.5 text-[11.5px] leading-snug text-ink/50">{note}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -360,26 +355,21 @@ const featuredCategories = CATEGORIES.map((category) => ({
   products: PRODUCTS.filter((product) => product.category === category.slug),
 }));
 
-const FEATURED_SLUGS = [
-  "multi-play-station-ati-mps-12",
-  "multi-play-station-ati-mps-14",
-  "multi-play-station-ati-mps-15",
-  "multi-play-station-ati-mps-17",
-  "multi-play-station-ati-mps-13",
-  "multi-play-station-ati-mps-16",
-  "multi-play-station-ati-mps-11",
-  "multi-play-station-ati-mps-01",
+const featuredSlugs = [
+  "multi-play-station-ati-mps-29",
+  "double-air-walker",
+  "basket-a-swing",
+  "jr-tunnel-slide",
+  "dome-climber",
+  "arm-pedal-bike",
+  "epdm-flooring",
+  "dustbin-ati-db-04",
 ];
 
-const featuredProducts = (() => {
-  const picked = FEATURED_SLUGS.map((slug) => PRODUCTS.find((p) => p.slug === slug)).filter(
-    (p): p is NonNullable<typeof p> => Boolean(p),
-  );
-  if (picked.length >= 8) return picked.slice(0, 8);
-  const pickedSlugs = new Set(picked.map((p) => p.slug));
-  const rest = PRODUCTS.filter((p) => !pickedSlugs.has(p.slug) && Boolean(p.photos?.length));
-  return [...picked, ...rest].slice(0, 8);
-})();
+const featuredProducts = featuredSlugs.flatMap(slug => {
+  const product = productBySlug(slug);
+  return product?.image ? [product] : [];
+});
 
 function Featured() {
   const [tab, setTab] = useState("all");
@@ -1219,7 +1209,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <UspStrip />
       <CompanyIntro />
       <Clients />
       <Categories />
