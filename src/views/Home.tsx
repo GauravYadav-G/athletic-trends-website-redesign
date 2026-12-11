@@ -112,7 +112,7 @@ function HeroSlider() {
                   <Image src={b.img} alt={b.alt} fill sizes="100vw" priority quality={75} draggable={false} className="object-fill sm:object-contain" />
                   <button type="button" onClick={() => setDrawer(true)} aria-label="Request a quote" className="absolute left-[4.5%] top-[37.8%] h-[5.3%] w-[9.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
                   <Link href="/gallery" aria-label="See our projects" className="absolute left-[15.3%] top-[37.8%] h-[5.3%] w-[9.8%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
-                  <Link href="/equipment?cat=multi-play-stations" aria-label="Explore playgrounds" className="absolute left-[4.8%] top-[70.5%] aspect-square w-[2.7%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
+                  <Link href="/equipment?cat=playground-equipment" aria-label="Explore playground equipment" className="absolute left-[10%] top-[46%] h-[32%] w-[16%] rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
                   <Link href="/equipment?cat=outdoor-gym" aria-label="Explore outdoor gyms" className="absolute left-[53.8%] top-[53.4%] aspect-square w-[2.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
                   <Link href="/solutions/parks" aria-label="Explore site solutions" className="absolute left-[75.6%] top-[56.5%] aspect-square w-[2.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
                 </div>
