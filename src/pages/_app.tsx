@@ -13,6 +13,10 @@ import { postBySlug } from "../data/blog";
 import "lenis/dist/lenis.css";
 import "../index.css";
 
+const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL || "https://athletictrends.in";
+const shareImage = new URL("/athletic-trends-share.jpg", siteOrigin).href;
+const description = "Based in Ghaziabad, Athletic Trends Industries designs, manufactures and installs outdoor gyms, playgrounds and sports flooring for schools, parks and communities across India.";
+
 function SmoothScrollController() {
   const [drawer] = useDrawerState();
   const [quick] = useQuickState();
@@ -31,7 +35,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
 
   const titles: Record<string, string | undefined> = {
     "/": "Outdoor Gym & Playground Equipment Manufacturer",
-    "/equipment": categoryBySlug(route.query.get("cat"))?.name ?? "Shop all equipment",
+    "/equipment": categoryBySlug(route.query.get("cat"))?.name ?? "Equipment catalogue",
     "/product/[slug]": productBySlug(pageProps.slug)?.title,
     "/solutions": "Solutions",
     "/solutions/[slug]": solutionBySlug(pageProps.slug)?.label,
@@ -39,12 +43,24 @@ export default function App({ Component, pageProps, router }: AppProps) {
     "/gallery": "Gallery", "/blog": "Blog", "/blog/[slug]": postBySlug(pageProps.slug)?.title,
     "/careers": "Careers",
   };
+  const title = `${titles[router.pathname] ?? "Page not found"} | Athletic Trends`;
+  const shareUrl = new URL(route.path, siteOrigin).href;
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
         <Head>
-          <title>{`${titles[router.pathname] ?? "Page not found"} | Athletic Trends`}</title>
-          <meta name="description" content="Athletic Trends Industries, Ghaziabad — manufacturer of outdoor gym equipment, playground equipment and flooring for parks, schools and communities across India." />
+          <title>{title}</title>
+          <meta name="description" content={description} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Athletic Trends Industries" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={shareUrl} />
+          <meta property="og:image" content={shareImage} />
+          <meta property="og:image:type" content="image/jpeg" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="512" />
+          <meta property="og:image:alt" content="Athletic Trends playground, outdoor gym and sports court equipment" />
           <meta name="theme-color" content="#f7f3eb" />
         </Head>
         <StoreProvider>

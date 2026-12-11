@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Self-hosted variable font — no third-party CSS on the critical path. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-latin.woff2") format("woff2");
+}
+
 @theme {
   --color-accent: #795925;
   --color-deep: #261d19;

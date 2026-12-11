@@ -241,6 +241,7 @@ export default function Shop({ route }: { route: Route }) {
 
               {list.length > 0 ? (
                 <>
+                  <h2 className="sr-only">Products</h2>
                   <div ref={gridRef} className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                     {visibleList.map((p) => (
                       <div key={p.slug} data-shop-card className="h-full">

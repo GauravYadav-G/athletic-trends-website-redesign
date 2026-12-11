@@ -55,7 +55,7 @@ export const ProductCard = memo(function ProductCard({ p }: { p: Product }) {
             alt=""
             fill
             sizes="(min-width: 1280px) 310px, (min-width: 1024px) 35vw, 50vw"
-            className="object-contain px-[8%] pb-[6%] pt-12 sm:pt-14"
+            className="object-contain px-[5%] pb-[4%] pt-11 sm:pt-12"
           />
         </Link>
 
@@ -81,28 +81,44 @@ export const ProductCard = memo(function ProductCard({ p }: { p: Product }) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col px-3 pb-4 pt-1 sm:px-5 sm:pb-5">
-        <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted tnum">{p.ref}</p>
-        <h3 className="mt-1 text-base font-semibold leading-tight text-ink sm:text-lg">
+      <div className="flex flex-1 flex-col px-4 pb-4 pt-3 sm:px-5 sm:pb-5">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-700">
+            {categoryBySlug(p.category)?.short}
+          </p>
+          <p className="shrink-0 text-[10.5px] font-medium uppercase tracking-[0.06em] text-muted tnum">{p.ref}</p>
+        </div>
+        <h3 className="mt-2 text-[15px] font-bold leading-[1.22] tracking-[-0.015em] text-ink sm:text-[17px]">
           <Link href={`/product/${p.slug}`} className="rounded-sm hover:text-brand-700 hover:underline">
             {p.title}
           </Link>
         </h3>
-        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3 text-xs leading-snug text-body">
+        <dl className="mt-auto grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-line/70 pt-3">
           {area && (
-            <span className="inline-flex items-start gap-1.5">
-              <Maximize2 aria-hidden="true" className="mt-px size-3.5 shrink-0 text-brand-700" />
-              <span><span className="sr-only">{areaLabel}: </span>{area}</span>
-            </span>
+            <div className="min-w-0">
+              <dt className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">{areaLabel}</dt>
+              <dd className="mt-0.5 flex items-start gap-1 text-[11.5px] font-semibold leading-snug text-ink">
+                <Maximize2 aria-hidden="true" className="mt-px size-3 shrink-0 text-brand-700" />
+                <span className="min-w-0">{area}</span>
+              </dd>
+            </div>
           )}
           {p.users && (
-            <span className="inline-flex items-start gap-1.5">
-              <Users aria-hidden="true" className="mt-px size-3.5 shrink-0 text-brand-700" />
-              <span><span className="sr-only">Capacity: </span>{p.users}</span>
-            </span>
+            <div className="min-w-0">
+              <dt className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">Capacity</dt>
+              <dd className="mt-0.5 flex items-start gap-1 text-[11.5px] font-semibold leading-snug text-ink">
+                <Users aria-hidden="true" className="mt-px size-3 shrink-0 text-brand-700" />
+                <span className="min-w-0">{p.users}</span>
+              </dd>
+            </div>
           )}
-          {!area && !p.users && <span>{categoryBySlug(p.category)?.short}</span>}
-        </div>
+          {!area && !p.users && (
+            <div className="min-w-0">
+              <dt className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">Type</dt>
+              <dd className="mt-0.5 text-[11.5px] font-semibold leading-snug text-ink">{p.type ?? "Outdoor unit"}</dd>
+            </div>
+          )}
+        </dl>
       </div>
     </article>
   );

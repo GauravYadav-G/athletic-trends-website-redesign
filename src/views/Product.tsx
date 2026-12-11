@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ClipboardList, Minus, Phone, Plus, Users } from "lucide-react";
@@ -75,7 +76,16 @@ export default function ProductPage({ slug }: { slug: string }) {
       <Container className="grid gap-10 py-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-14">
         <div data-prod-anim className="lg:sticky lg:top-[168px] lg:self-start">
           <div className="stage relative aspect-square overflow-hidden rounded-[32px] ring-1 ring-black/[0.045]">
-            <img src={p.photos?.[photo] ?? p.image} alt={p.name} decoding="async" className="absolute inset-0 h-full w-full object-contain p-[9%] mix-blend-multiply" />
+            <Image
+              key={p.photos?.[photo] ?? p.image}
+              src={p.photos?.[photo] ?? p.image}
+              alt={p.name}
+              fill
+              priority
+              quality={65}
+              sizes="(min-width: 1024px) 640px, 100vw"
+              className="object-contain p-[9%] mix-blend-multiply"
+            />
             <span className="absolute left-5 top-5 rounded-full border border-line/60 bg-surface/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-ink shadow-sm backdrop-blur-sm">
               {p.ref}
             </span>
@@ -95,7 +105,7 @@ export default function ProductPage({ slug }: { slug: string }) {
                   aria-label={`View ${p.title} photo ${index + 1}`}
                   className="rounded-xl border border-line/80 bg-surface p-1 transition-[border-color,box-shadow] hover:border-brand-600/60 aria-pressed:border-deep aria-pressed:shadow-card aria-pressed:ring-1 aria-pressed:ring-deep"
                 >
-                  <img src={image} alt="" className="h-14 w-14 object-contain mix-blend-multiply" />
+                  <Image src={image} alt="" width={56} height={56} quality={55} className="h-14 w-14 object-contain mix-blend-multiply" />
                 </button>
               ))}
             </div>

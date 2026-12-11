@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { POSTS, formatDate } from "../data/blog";
@@ -25,13 +26,15 @@ export default function Blog() {
                   href={`/blog/${post.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-line/70 bg-surface/70 transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-lift"
                 >
-                  <div className="overflow-hidden bg-soft">
-                    <img
+                  <div className="relative aspect-[16/10] overflow-hidden bg-soft">
+                    <Image
                       src={post.image}
                       alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+                      fill
+                      priority={i === 0}
+                      quality={65}
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 88vw"
+                      className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-5">

@@ -24,7 +24,7 @@ import { Button, Container, EASE, WhatsAppIcon } from "./ui";
 /* ------------------------------------------------------------------ logo */
 export function Logo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
   return (
-    <Link href={"/"} className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Athletic Trends Industries — home">
+    <Link href={"/"} className="flex shrink-0 items-center gap-2.5 sm:gap-3">
       <img
         src={LOGO}
         alt=""
@@ -230,7 +230,7 @@ function SolutionsMenu({ active }: { active: boolean }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="true"
-        className={`flex h-11 items-center gap-1.5 px-3 text-[14px] font-semibold transition-colors ${
+        className={`flex h-11 items-center gap-1.5 px-3.5 text-[13.5px] font-semibold tracking-[-0.005em] transition-colors ${
           active ? "text-brand-700" : "text-ink hover:text-brand-700"
         }`}
       >
@@ -305,7 +305,7 @@ export default function Header({ route }: { route: Route }) {
   const QuoteBtn = (
     <button
       onClick={() => setDrawer(true)}
-      className="relative flex h-11 items-center gap-2 rounded-full border border-line bg-surface px-3 text-ink transition hover:border-ink xl:px-4"
+      className="relative flex h-11 items-center gap-2 rounded-full border border-line/70 bg-soft/60 px-3 text-ink transition hover:border-ink hover:bg-surface xl:px-4"
       aria-label={`Open quote list, ${count} items`}
     >
       <ClipboardList className="h-5 w-5" />
@@ -385,7 +385,13 @@ export default function Header({ route }: { route: Route }) {
             </button>
             {QuoteBtn}
             <div className="hidden md:block">
-              <Button onClick={() => setDrawer(true)}>Request a quote</Button>
+              <Button
+                onClick={() => setDrawer(true)}
+                className="h-11 px-5 text-[13.5px] shadow-[0_12px_26px_-12px_rgba(121,89,37,0.75)]"
+              >
+                Request a quote
+                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Button>
             </div>
             <button
               onClick={() => setMobile(true)}
@@ -440,17 +446,23 @@ export default function Header({ route }: { route: Route }) {
                 <Link
                   key={l.to}
                   href={l.to}
-                  className={`relative flex h-11 items-center px-3 text-[14px] font-semibold transition-colors ${
-                    isActive(l.to) ? "text-brand-700" : "text-ink hover:text-brand-700"
+                  className={`group relative flex h-11 items-center px-3.5 text-[13.5px] font-semibold tracking-[-0.005em] transition-colors ${
+                    isActive(l.to) ? "text-brand-800" : "text-ink hover:text-brand-800"
                   }`}
                 >
                   {l.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-3.5 bottom-1 h-[2px] rounded-full bg-brand-600 transition-opacity duration-200 ${
+                      isActive(l.to) ? "opacity-100" : "opacity-0 group-hover:opacity-40"
+                    }`}
+                  />
                 </Link>
               ))}
             </nav>
             <button
               onClick={() => setDrawer(true)}
-              className="group ml-auto flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 text-[13px] font-semibold text-brand-800 transition hover:bg-brand-100"
+              className="group ml-auto flex items-center gap-2 rounded-full border border-brand-200/70 px-4 py-2 text-[12.5px] font-semibold text-brand-800 transition hover:border-brand-600 hover:bg-brand-50"
             >
               <Sparkles className="h-4 w-4" />
               Free site layout &amp; quotation

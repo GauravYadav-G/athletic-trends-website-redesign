@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { GALLERY, GALLERY_TAGS } from "../data/gallery";
@@ -78,13 +79,17 @@ export default function Gallery() {
                   onClick={() => setOpen(i)}
                   className="group relative block h-full w-full overflow-hidden rounded-[22px] bg-soft text-left ring-1 ring-black/[0.05] transition-shadow duration-300 hover:shadow-lift"
                 >
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
-                  />
+                  <span className="relative block aspect-[4/3] w-full overflow-hidden">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      priority={i < 2}
+                      quality={65}
+                      sizes="(min-width: 1024px) 300px, 50vw"
+                      className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+                    />
+                  </span>
                   <span
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-deep/75 via-deep/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
