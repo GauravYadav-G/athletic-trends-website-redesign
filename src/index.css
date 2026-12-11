@@ -199,7 +199,16 @@
 }
 
 @media (min-width: 64rem) {
-  .home-hero-slider { --hero-header-height: 147px; }
+  .home-hero-slider {
+    --hero-header-height: 147px;
+    max-width: none;
+  }
+  .home-hero-banner {
+    max-height: max(0px, calc(100dvh - var(--hero-header-height)));
+  }
+  .home-hero-banner img {
+    object-fit: fill;
+  }
 }
 
 .hero-frame {
