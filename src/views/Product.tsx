@@ -37,7 +37,7 @@ export default function ProductPage({ slug }: { slug: string }) {
     return (
       <Container className="py-24 text-center">
         <p className="text-[22px] font-extrabold text-ink">Product not found</p>
-        <Button to="/shop" className="mt-6">
+        <Button to="/equipment" className="mt-6">
           Back to shop
         </Button>
       </Container>
@@ -60,11 +60,11 @@ export default function ProductPage({ slug }: { slug: string }) {
             Home
           </Link>
           <span className="opacity-50">/</span>
-          <Link href={"/shop"} className="hover:text-ink">
+          <Link href={"/equipment"} className="hover:text-ink">
             Shop
           </Link>
           <span className="opacity-50">/</span>
-          <Link href={`/shop?cat=${p.category}`} className="hover:text-ink">
+          <Link href={`/equipment?cat=${p.category}`} className="hover:text-ink">
             {category.short}
           </Link>
           <span className="opacity-50">/</span>
@@ -199,7 +199,7 @@ export default function ProductPage({ slug }: { slug: string }) {
           <SectionHeading
             eyebrow="You may also like"
             title={`More ${category.short.toLowerCase()} products`}
-            link={{ label: "View all products", to: "/shop" }}
+            link={{ label: "View all products", to: "/equipment" }}
           />
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {related.map((r) => (
@@ -207,7 +207,7 @@ export default function ProductPage({ slug }: { slug: string }) {
             ))}
           </div>
           <div className="mt-8 flex justify-center lg:hidden">
-            <Link href={"/shop"} className="inline-flex items-center gap-2 text-[14px] font-bold text-ink">
+            <Link href={"/equipment"} className="inline-flex items-center gap-2 text-[14px] font-bold text-ink">
               Browse the full range <ArrowRight className="h-4 w-4 text-brand-700" />
             </Link>
           </div>

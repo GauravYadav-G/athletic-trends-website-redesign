@@ -1,5 +1,8 @@
 export default {
   async redirects() {
-    return [{ source: "/catalogue", destination: "/shop", permanent: true }];
+    return [
+      { source: "/shop", destination: "/equipment", permanent: true },
+      { source: "/catalogue", destination: "/equipment", permanent: true },
+    ];
   },
 };

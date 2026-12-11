@@ -121,12 +121,12 @@ export default function SolutionsPage({ slug }: { slug?: string }) {
             center
             eyebrow="Recommended equipment"
             title={`Popular categories ${s.label.toLowerCase()}`}
-            link={{ label: "Browse all", to: "/shop" }}
+            link={{ label: "Browse all", to: "/equipment" }}
           />
           <div className="mt-10 grid grid-cols-2 gap-3.5 md:grid-cols-3 lg:gap-4">
             {cats.map((c, index) => (
               <Reveal key={c.slug} delay={index * 0.04}>
-                <Link href={`/shop?cat=${c.slug}`} className="group block" aria-label={c.name}>
+                <Link href={`/equipment?cat=${c.slug}`} className="group block" aria-label={c.name}>
                   <div className="r-tile overflow-hidden bg-surface shadow-card ring-1 ring-white/60 transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1 group-hover:shadow-lift">
                     <img src={c.tile} alt={c.name} loading="lazy" decoding="async" className="block w-full" />
                   </div>
@@ -151,7 +151,7 @@ export default function SolutionsPage({ slug }: { slug?: string }) {
               center
               eyebrow="Signature stations"
               title="Equipment for this space"
-              link={{ label: "Shop all", to: `/shop?cat=${s.cats[0]}` }}
+              link={{ label: "Browse equipment", to: `/equipment?cat=${s.cats[0]}` }}
             />
             <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {picks.map((p) => (

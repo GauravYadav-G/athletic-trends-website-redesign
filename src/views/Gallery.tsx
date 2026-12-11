@@ -116,7 +116,7 @@ export default function Gallery() {
               <Button to="/contact" variant="dark">
                 Start your project
               </Button>
-              <Button to="/shop" variant="outline">
+              <Button to="/equipment" variant="outline">
                 Browse the catalogue
               </Button>
             </div>

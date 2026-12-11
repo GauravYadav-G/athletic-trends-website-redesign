@@ -26,5 +26,5 @@ export function useRoute() {
 export type Route = ReturnType<typeof useRoute>;
 
 export function navigate(to: string) {
-  void Router.push(to, undefined, { scroll: Router.pathname !== "/shop" });
+  void Router.push(to, undefined, { scroll: Router.pathname !== "/equipment" });
 }

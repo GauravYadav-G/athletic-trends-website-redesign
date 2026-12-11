@@ -62,7 +62,7 @@ function SearchBar({ onDone, className = "" }: { onDone?: () => void; className?
     if (cat) p.set("cat", cat);
     if (q.trim()) p.set("q", q.trim());
     const qs = p.toString();
-    navigate(`/shop${qs ? `?${qs}` : ""}`);
+    navigate(`/equipment${qs ? `?${qs}` : ""}`);
     onDone?.();
   };
   return (
@@ -168,7 +168,7 @@ function CategoriesMenu() {
                 {CATEGORIES.map((c) => (
                   <li key={c.slug}>
                     <Link
-                      href={`/shop?cat=${c.slug}`}
+                      href={`/equipment?cat=${c.slug}`}
                       onMouseEnter={() => setActive(c.slug)}
                       onFocus={() => setActive(c.slug)}
                       onClick={() => setOpen(false)}
@@ -204,7 +204,7 @@ function CategoriesMenu() {
                 </div>
                 <p className="mt-4 text-[13.5px] leading-relaxed text-ink/75">{cat.blurb}</p>
                 <Link
-                  href={`/shop?cat=${cat.slug}`}
+                  href={`/equipment?cat=${cat.slug}`}
                   onClick={() => setOpen(false)}
                   className="group mt-auto inline-flex items-center gap-2 pt-4 text-[13.5px] font-bold text-ink"
                 >
@@ -267,7 +267,7 @@ function SolutionsMenu({ active }: { active: boolean }) {
 const LINKS = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
-  { label: "Equipment", to: "/shop" },
+  { label: "Equipment", to: "/equipment" },
   { label: "Gallery", to: "/gallery" },
   { label: "Blog", to: "/blog" },
   { label: "Careers", to: "/careers" },
@@ -520,7 +520,7 @@ export default function Header({ route }: { route: Route }) {
                 {CATEGORIES.map((c) => (
                   <li key={c.slug}>
                     <Link
-                      href={`/shop?cat=${c.slug}`}
+                      href={`/equipment?cat=${c.slug}`}
                       className="flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-semibold text-body"
                     >
                       <span className="h-3 w-3 rounded-full ring-1 ring-black/10" style={{ background: c.bg }} />

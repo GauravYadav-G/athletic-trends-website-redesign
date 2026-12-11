@@ -11,13 +11,13 @@ const offerings = [
     title: "Outdoor gyms",
     text: "Steel fitness stations built for daily use in parks, schools and housing societies.",
     image: "/at/about-park-gym.jpg",
-    href: "/shop?cat=outdoor-gym",
+    href: "/equipment?cat=outdoor-gym",
   },
   {
     title: "Playgrounds",
     text: "Slides, swings and climbing equipment planned around the ages and space at each site.",
     image: "/at/about-play-install.jpg",
-    href: "/shop?cat=playground-equipment",
+    href: "/equipment?cat=playground-equipment",
     featured: true,
   },
   {

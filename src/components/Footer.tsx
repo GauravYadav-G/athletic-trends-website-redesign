@@ -40,7 +40,7 @@ export default function Footer() {
           <Col title="Quick links">
             {[
               ["Home", "/"],
-              ["Equipment", "/shop"],
+              ["Equipment", "/equipment"],
               ["Gallery", "/gallery"],
               ["Blog", "/blog"],
               ["Careers", "/careers"],
@@ -63,7 +63,7 @@ export default function Footer() {
           <Col title="Categories" className="hidden sm:block">
             {CATEGORIES.slice(0, 6).map((c) => (
               <li key={c.slug}>
-                <Link href={`/shop?cat=${c.slug}`} className={linkCls}>
+                <Link href={`/equipment?cat=${c.slug}`} className={linkCls}>
                   {c.short}
                 </Link>
               </li>

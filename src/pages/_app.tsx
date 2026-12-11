@@ -31,7 +31,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
 
   const titles: Record<string, string | undefined> = {
     "/": "Outdoor Gym & Playground Equipment Manufacturer",
-    "/shop": categoryBySlug(route.query.get("cat"))?.name ?? "Shop all equipment",
+    "/equipment": categoryBySlug(route.query.get("cat"))?.name ?? "Shop all equipment",
     "/product/[slug]": productBySlug(pageProps.slug)?.title,
     "/solutions": "Solutions",
     "/solutions/[slug]": solutionBySlug(pageProps.slug)?.label,

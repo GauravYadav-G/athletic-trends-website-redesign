@@ -44,8 +44,8 @@ const HERO_OUTDOOR_GYM = "/hero-slider/hero-outdoor-gym-in-the-park.webp";
 const HERO_SITE_SOLUTIONS = "/hero-slider/hero-sports-flooring-courts-dustbins.webp";
 const HERO_SLIDES = [
   { img: HERO_OVERVIEW, alt: "Complete Outdoor Recreation Solutions. We design, manufacture and install playgrounds, outdoor gyms and site equipment for schools, parks and communities.", to: "/gallery" },
-  { img: HERO_PLAYGROUND, alt: "Playground Equipment. Safe, durable and inclusive play areas for schools, parks and communities.", to: "/shop?cat=multi-play-stations" },
-  { img: HERO_OUTDOOR_GYM, alt: "Outdoor Gym Equipment. Durable, weather-resistant fitness equipment for parks, schools and community spaces.", to: "/shop?cat=outdoor-gym" },
+  { img: HERO_PLAYGROUND, alt: "Playground Equipment. Safe, durable and inclusive play areas for schools, parks and communities.", to: "/equipment?cat=multi-play-stations" },
+  { img: HERO_OUTDOOR_GYM, alt: "Outdoor Gym Equipment. Durable, weather-resistant fitness equipment for parks, schools and community spaces.", to: "/equipment?cat=outdoor-gym" },
   { img: HERO_SITE_SOLUTIONS, alt: "Sports Flooring, Dustbins & Courts. Site solutions for playgrounds, recreational areas and public spaces.", to: "/solutions/parks" },
 ];
 
@@ -110,8 +110,8 @@ function HeroSlider() {
                   <Image src={b.img} alt={b.alt} fill sizes="100vw" priority quality={75} draggable={false} className="object-contain" />
                   <button type="button" onClick={() => setDrawer(true)} aria-label="Request a quote" className="absolute left-[4.5%] top-[37.8%] h-[5.3%] w-[9.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
                   <Link href="/gallery" aria-label="See our projects" className="absolute left-[15.3%] top-[37.8%] h-[5.3%] w-[9.8%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
-                  <Link href="/shop?cat=multi-play-stations" aria-label="Explore playgrounds" className="absolute left-[4.8%] top-[70.5%] aspect-square w-[2.7%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
-                  <Link href="/shop?cat=outdoor-gym" aria-label="Explore outdoor gyms" className="absolute left-[53.8%] top-[53.4%] aspect-square w-[2.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
+                  <Link href="/equipment?cat=multi-play-stations" aria-label="Explore playgrounds" className="absolute left-[4.8%] top-[70.5%] aspect-square w-[2.7%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
+                  <Link href="/equipment?cat=outdoor-gym" aria-label="Explore outdoor gyms" className="absolute left-[53.8%] top-[53.4%] aspect-square w-[2.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
                   <Link href="/solutions/parks" aria-label="Explore site solutions" className="absolute left-[75.6%] top-[56.5%] aspect-square w-[2.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
                 </div>
               );
@@ -211,13 +211,13 @@ function Categories() {
             eyebrow="Browse equipment by category"
             title="Everything for play, fitness & parks"
             text="Explore our wide range of high-quality playground, fitness and recreational equipment."
-            link={{ label: "View all products", to: "/shop" }}
+            link={{ label: "View all products", to: "/equipment" }}
           />
         </Reveal>
         <div ref={gridRef} className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
           {CATEGORIES.map((c) => (
             <div key={c.slug} data-cat-card>
-              <Link href={`/shop?cat=${c.slug}`} className="group relative block" aria-label={c.name}>
+              <Link href={`/equipment?cat=${c.slug}`} className="group relative block" aria-label={c.name}>
                 <div className="r-tile overflow-hidden bg-surface ring-1 ring-black/[0.04] transition-[transform,box-shadow,--tw-ring-color] duration-200 group-hover:-translate-y-1 group-hover:shadow-lift group-hover:ring-brand/40">
                   <img
                     src={c.tile}
@@ -357,7 +357,7 @@ function Featured() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <Button to="/shop" variant="dark" size="lg">
+          <Button to="/equipment" variant="dark" size="lg">
             View all {PRODUCTS.length} products
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Button>
@@ -442,7 +442,7 @@ function Lookbook() {
             </h2>
           </div>
           <Link
-            href="/shop"
+            href="/equipment"
             className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-line px-5 py-2.5 text-[13px] font-bold text-ink transition-colors hover:border-ink hover:bg-deep hover:text-white"
           >
             Browse the catalogue

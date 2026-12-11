@@ -1824,7 +1824,7 @@ export const CATEGORIES: Category[] = categoryDefinitions
 
 export const BANNERS = categoryBanners
   .filter(banner => productCounts.has(banner.category))
-  .map(banner => ({ ...banner, to: `/shop?cat=${banner.category}` }));
+  .map(banner => ({ ...banner, to: `/equipment?cat=${banner.category}` }));
 
 export const savedCategoryBySlug = (slug: string) =>
   categoryDefinitions.find(category => category.slug === slug);

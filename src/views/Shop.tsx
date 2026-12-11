@@ -29,7 +29,7 @@ export default function Shop({ route }: { route: Route }) {
       p.delete("type");
     }
     const qs = p.toString();
-    navigate(`/shop${qs ? `?${qs}` : ""}`);
+    navigate(`/equipment${qs ? `?${qs}` : ""}`);
   };
 
   const list = useMemo(() => {
@@ -93,7 +93,7 @@ export default function Shop({ route }: { route: Route }) {
 
   const title = category ? category.name : q ? `Results for “${q}”` : "Shop all equipment";
   const crumbs = category
-    ? [{ label: "Shop", to: "/shop" }, { label: category.short }]
+    ? [{ label: "Equipment", to: "/equipment" }, { label: category.short }]
     : [{ label: "Shop" }];
 
   return (
@@ -117,7 +117,7 @@ export default function Shop({ route }: { route: Route }) {
               <ul className="space-y-0.5">
                 <li>
                   <Link
-                    href={"/shop"}
+                    href={"/equipment"}
                     className={`flex items-center justify-between rounded-xl px-3 py-2 text-[13.5px] font-semibold transition-colors ${
                       !category ? "bg-deep text-white" : "text-body hover:bg-soft hover:text-ink"
                     }`}
@@ -131,7 +131,7 @@ export default function Shop({ route }: { route: Route }) {
                   return (
                     <li key={c.slug}>
                       <Link
-                        href={`/shop?cat=${c.slug}`}
+                        href={`/equipment?cat=${c.slug}`}
                         className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] font-semibold transition-colors ${
                           on ? "bg-deep text-white" : "text-body hover:bg-soft hover:text-ink"
                         }`}
@@ -168,7 +168,7 @@ export default function Shop({ route }: { route: Route }) {
           {/* mobile categories */}
           <div className="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 lg:hidden">
             <Link
-              href={"/shop"}
+              href={"/equipment"}
               className={`shrink-0 rounded-full border px-4 py-2 text-[13px] font-semibold ${
                 !category ? "border-ink bg-deep text-white" : "border-line bg-surface text-ink"
               }`}
@@ -178,7 +178,7 @@ export default function Shop({ route }: { route: Route }) {
             {CATEGORIES.map((c) => (
               <Link
                 key={c.slug}
-                href={`/shop?cat=${c.slug}`}
+                href={`/equipment?cat=${c.slug}`}
                 className={`shrink-0 rounded-full border px-4 py-2 text-[13px] font-semibold ${
                   category?.slug === c.slug ? "border-ink bg-deep text-white" : "border-line bg-surface text-ink"
                 }`}

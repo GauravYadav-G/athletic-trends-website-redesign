@@ -483,7 +483,7 @@ function QuoteDrawer() {
                         {CATEGORIES.slice(0, 4).map((c) => (
                           <Link
                             key={c.slug}
-                            href={`/shop?cat=${c.slug}`}
+                            href={`/equipment?cat=${c.slug}`}
                             onClick={() => setDrawer(false)}
                             className="rounded-full border border-line bg-white px-3 py-1.5 text-[12px] font-semibold text-ink hover:border-ink"
                           >
