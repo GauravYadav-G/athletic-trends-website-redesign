@@ -54,7 +54,7 @@ function HeroSlider() {
   const [i, setI] = useState(0);
   const n = HERO_SLIDES.length;
   const go = (k: number) => setI(((k % n) + n) % n);
-  const start = useRef<number | null>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const slider = useRef<HTMLDivElement>(null);
 
@@ -78,13 +78,15 @@ function HeroSlider() {
       className="home-hero-slider group/slider relative mx-auto flex flex-col touch-pan-y"
       onPointerCancel={() => { start.current = null; }}
       onPointerDown={(e) => {
-        start.current = e.clientX;
+        start.current = { x: e.clientX, y: e.clientY };
         swiped.current = false;
       }}
       onPointerUp={(e) => {
         if (start.current === null) return;
-        const dx = e.clientX - start.current;
-        if (Math.abs(dx) > 45) {
+        const dx = e.clientX - start.current.x;
+        const dy = e.clientY - start.current.y;
+        const isTouch = e.pointerType === "touch";
+        if (Math.abs(dx) > (isTouch ? 30 : 45) && (!isTouch || Math.abs(dx) > Math.abs(dy))) {
           swiped.current = true;
           go(i + (dx < 0 ? 1 : -1));
         }
@@ -107,7 +109,7 @@ function HeroSlider() {
             if (b.img === HERO_OVERVIEW) {
               return (
                 <div key={b.img} data-active={i === 0} aria-hidden={i !== 0} inert={i !== 0} className="hero-frame absolute inset-0">
-                  <Image src={b.img} alt={b.alt} fill sizes="100vw" priority quality={75} draggable={false} className="object-contain" />
+                  <Image src={b.img} alt={b.alt} fill sizes="100vw" priority quality={75} draggable={false} className="object-fill sm:object-contain" />
                   <button type="button" onClick={() => setDrawer(true)} aria-label="Request a quote" className="absolute left-[4.5%] top-[37.8%] h-[5.3%] w-[9.6%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
                   <Link href="/gallery" aria-label="See our projects" className="absolute left-[15.3%] top-[37.8%] h-[5.3%] w-[9.8%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
                   <Link href="/equipment?cat=multi-play-stations" aria-label="Explore playgrounds" className="absolute left-[4.8%] top-[70.5%] aspect-square w-[2.7%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
@@ -119,7 +121,7 @@ function HeroSlider() {
             const lowerActions = b.img !== HERO_PLAYGROUND;
             return (
               <div key={b.img} data-active={k === i} aria-hidden={k !== i} inert={k !== i} className="hero-frame absolute inset-0">
-                {near && <Image src={b.img} alt={b.alt} fill sizes="100vw" quality={75} draggable={false} className="object-contain" />}
+                {near && <Image src={b.img} alt={b.alt} fill sizes="100vw" quality={75} draggable={false} className="object-fill sm:object-contain" />}
                 <button type="button" onClick={() => setDrawer(true)} aria-label="Request a quote" className={`absolute h-[7%] w-[11%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${lowerActions ? "left-[4.8%] top-[76%]" : "left-[6%] top-[53%]"}`} />
                 <Link href={b.to} aria-label={b.img === HERO_SITE_SOLUTIONS ? "Explore site solutions" : "Explore equipment range"} className={`absolute h-[7%] w-[11%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${lowerActions ? "left-[16.5%] top-[76%]" : "left-[18%] top-[53%]"}`} />
               </div>
@@ -133,7 +135,7 @@ function HeroSlider() {
           key={d}
           onClick={() => go(i + (d === "next" ? 1 : -1))}
           aria-label={d === "next" ? "Next slide" : "Previous slide"}
-          className={`absolute top-1/2 z-10 flex size-7 sm:size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/72 text-[#103e2a] shadow-[0_12px_28px_-12px_rgba(24,18,12,0.6)] ring-1 ring-white/80 backdrop-blur-md transition-[background-color,color,transform] duration-200 hover:scale-105 hover:bg-[#103e2a] hover:text-white ${
+          className={`absolute top-1/2 z-10 hidden size-11 sm:flex -translate-y-1/2 items-center justify-center rounded-full bg-white/72 text-[#103e2a] shadow-[0_12px_28px_-12px_rgba(24,18,12,0.6)] ring-1 ring-white/80 backdrop-blur-md transition-[background-color,color,transform] duration-200 hover:scale-105 hover:bg-[#103e2a] hover:text-white ${
             d === "prev" ? "left-1 sm:left-5" : "right-1 sm:right-5"
           }`}
         >

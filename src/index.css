@@ -185,6 +185,10 @@
 }
 .home-hero-banner { aspect-ratio: 1920 / 819; }
 
+@media (width < 40rem) {
+  .home-hero-banner { aspect-ratio: 1920 / 880; }
+}
+
 @media (min-width: 64rem) {
   .home-hero-slider { --hero-header-height: 147px; }
 }
