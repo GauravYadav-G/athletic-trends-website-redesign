@@ -847,7 +847,6 @@ function Trust() {
               </span>
               <p className="max-w-[38ch] text-base leading-7 text-body">
                 Browse the catalogue documents and their recorded scope and dates.
-                order.
               </p>
             </div>
           </div>

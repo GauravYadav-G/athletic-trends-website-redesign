@@ -61,7 +61,7 @@ export default function Footer() {
           </Col>
 
           <Col title="Categories" className="hidden sm:block">
-            {CATEGORIES.slice(0, 6).map((c) => (
+            {CATEGORIES.filter((category, index) => index < 6 || category.slug === "dustbins").map((c) => (
               <li key={c.slug}>
                 <Link href={`/equipment?cat=${c.slug}`} className={linkCls}>
                   {c.short}
