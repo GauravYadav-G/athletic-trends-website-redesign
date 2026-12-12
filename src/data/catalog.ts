@@ -1666,7 +1666,9 @@ const catalogueProducts: Product[] = catalogue.map(item => {
 export const PRODUCTS = [
   ...originalProducts.map(original => catalogueProducts.find(item => item.slug === original.slug) ?? original),
   ...catalogueProducts.filter(item => !originalProducts.some(original => original.slug === item.slug)),
-];
+].map(product => product.slug === "outdoor-double-lat-pulldown-machine"
+  ? { ...product, slug: "double-shoulder-press-at-og-16", aka: undefined }
+  : product);
 
 export const productBySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 
@@ -1932,16 +1934,8 @@ export const VALUES = [
 
 export const STATS = [
   { value: "2018", label: "Established in Ghaziabad" },
-  { value: "14", label: "Product categories" },
+  { value: String(CATEGORIES.length), label: "Catalogue categories" },
   { value: "8+", label: "Export countries" },
-  { value: "ISO", label: "14001 certified" },
-];
-
-export const CERTS = [
-  { title: "ISO 14001", text: "Environmental management system" },
-  { title: "DIN 79000", text: "Certificate of compliance" },
-  { title: "MSME · Udyam", text: "Registered enterprise, Govt. of India" },
-  { title: "IEC Registered", text: `Import Export Code ${"ABNFA1008Q"}` },
 ];
 
 export const MARKETS = [

@@ -35,6 +35,7 @@ const workshopCards = [
     text: "We plan around the space you have, who will use it, and how they’ll move between activity areas.",
     detail: "For a quote, share your site dimensions and intended age groups.",
     image: "/at/about-photo-site.webp",
+    alt: "Site plans and measuring tools for an outdoor recreation layout",
   },
   {
     title: "Workshop assembly",
@@ -42,6 +43,7 @@ const workshopCards = [
     text: "Our Ghaziabad workshop builds steel outdoor fitness stations for parks, schools and housing societies.",
     detail: "Ask about equipment sizes and powder-coated finishes.",
     image: "/at/about-photo-assembly.webp",
+    alt: "Outdoor fitness equipment being assembled at the Ghaziabad workshop",
   },
   {
     title: "On-site installation",
@@ -49,6 +51,7 @@ const workshopCards = [
     text: "Our fitters assemble play structures and outdoor exercise stations on site.",
     detail: "Discuss site access and surfacing requirements before delivery.",
     image: "/at/about-photo-installation.webp",
+    alt: "Playground equipment being fitted on site",
   },
   {
     title: "Replacement parts",
@@ -56,6 +59,7 @@ const workshopCards = [
     text: "Replacement seats, grips and moving parts can help keep existing outdoor gym stations in service.",
     detail: "Send the equipment model or a photo of the part you need.",
     image: "/at/about-photo-parts.webp",
+    alt: "Replacement seat, grips, bearings and fasteners on a workbench",
   },
 ];
 
@@ -118,10 +122,10 @@ export default function CompanyIntro() {
               <div className="intro-reel-track py-4 focus-within:[animation-play-state:paused]" data-playing={reelInView}>
                 {[0, 1].map(copy => (
                   <div key={copy} aria-hidden={copy === 1} className="intro-reel-group">
-                    {workshopCards.map(({ title, icon: Icon, image, text, detail }) => (
+                    {workshopCards.map(({ title, icon: Icon, image, alt, text, detail }) => (
                       <article key={title} className="flex flex-col overflow-hidden rounded-[24px] border-2 border-white bg-gradient-to-b from-white to-[#f8efe3] shadow-[0_14px_24px_-16px_#aa7a48]">
                         <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-[20px] bg-soft">
-                          <Image src={image} alt="" fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 84vw" quality={65} className="object-cover" />
+                          <Image src={image} alt={copy === 1 ? "" : alt} fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 84vw" quality={65} className="object-cover" />
                         </div>
                         <div className="flex flex-1 flex-col p-4">
                           <div className="flex items-center gap-3">

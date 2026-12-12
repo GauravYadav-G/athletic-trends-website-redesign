@@ -56,6 +56,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
           <meta property="og:title" content={title} />
           <meta property="og:description" content={description} />
           <meta property="og:url" content={shareUrl} />
+          {route.path.startsWith("/product/") && <link rel="canonical" href={shareUrl} />}
           <meta property="og:image" content={shareImage} />
           <meta property="og:image:type" content="image/jpeg" />
           <meta property="og:image:width" content="1200" />

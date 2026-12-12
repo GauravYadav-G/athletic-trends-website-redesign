@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { documents } from "../data/certifications";
 import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion, revealInView } from "../lib/gsap";
 import {
@@ -19,7 +20,6 @@ import {
 } from "lucide-react";
 import {
   CATEGORIES,
-  CERTS,
   CONTACT,
   MARKETS,
   PRODUCTS,
@@ -582,9 +582,8 @@ function Solutions() {
 
 /* ================================================================ about */
 const ABOUT_SPECS = [
-  { label: "Product categories", value: "14" },
+  { label: "Product categories", value: String(CATEGORIES.length) },
   { label: "Export countries", value: "8+" },
-  { label: "14001 certified", value: "ISO" },
 ];
 
 function About() {
@@ -839,7 +838,7 @@ function Trust() {
                 id="trust-title"
                 className="mt-5 max-w-[18ch] text-[clamp(2rem,3.7vw,2.95rem)] font-extrabold leading-[1.04] tracking-[-0.035em]"
               >
-                Certified &amp; registered
+                Certification and registration documents
               </h2>
             </div>
             <div className="flex items-start gap-4 lg:justify-self-end lg:pb-1.5">
@@ -847,14 +846,14 @@ function Trust() {
                 <BadgeCheck aria-hidden="true" className="size-6" />
               </span>
               <p className="max-w-[38ch] text-base leading-7 text-body">
-                Manufacturing standards, government registration and export licensing — evidenced for every project
+                Browse the catalogue documents and their recorded scope and dates.
                 order.
               </p>
             </div>
           </div>
 
           <ul className="mt-10 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-line">
-            {CERTS.map((cert, index) => (
+            {documents.map((cert, index) => (
               <li
                 key={cert.title}
                 data-trust-cert
@@ -882,8 +881,8 @@ function Trust() {
                     <path d="m12 12 2.5 2.5L20 9" />
                   </svg>
                 </div>
-                <p className="mt-4 text-[19px] font-extrabold leading-tight tracking-[-0.02em] text-ink">{cert.title}</p>
-                <p className="mt-3 max-w-[30ch] text-sm leading-6 text-body">{cert.text}</p>
+                <p className="mt-4 text-[19px] font-extrabold leading-tight tracking-[-0.02em] text-ink"><Link href="/about#certifications" className="hover:underline">{cert.title}</Link></p>
+                <p className="mt-3 max-w-[30ch] text-sm leading-6 text-body">{cert.scope}</p>
               </li>
             ))}
           </ul>

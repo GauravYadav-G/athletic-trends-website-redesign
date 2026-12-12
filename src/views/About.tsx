@@ -1,3 +1,4 @@
+import { documents } from "../data/certifications";
 import { ArrowRight, ArrowUpRight, Building2, Globe2 } from "lucide-react";
 import Image from "next/image";
 import { CONTACT, MARKETS, SOLUTIONS, STATS, VALUES } from "../data/catalog";
@@ -25,15 +26,6 @@ const clients = [
   ["gaur", "Gaur Homes"],
   ["taj", "Taj Hotels"],
   ["gmda", "GMDA"],
-];
-
-const documents = [
-  ["din", "DIN 79000:2012", "Outdoor gym equipment"],
-  ["iso16630", "ISO 16630:2017", "Metallic materials — sheet and strip"],
-  ["ce", "CE compliance document", "Machinery Directive 2006/42/EC for outdoor gym and playground equipment"],
-  ["iso9001", "ISO 9001:2015", "Quality management system"],
-  ["iec", "Importer-Exporter Code", "Registration issued by the Directorate General of Foreign Trade"],
-  ["iso45001", "ISO 45001:2018", "Occupational health and safety management system"],
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -260,16 +252,16 @@ export default function About() {
       </section>
 
       {/* documents */}
-      <section className="bg-cream py-16 lg:py-24">
+      <section id="certifications" className="bg-cream py-16 lg:py-24">
         <Container>
           <SectionHeading
             center
             eyebrow="Company documents"
             title="Certifications and registration"
-            text="Our 2025 catalogue reproduces the following documents. Select one to read its scope and dates."
+            text="Documents reproduced in our 2025 catalogue. Dates are taken from the scans. Current validity and renewals are unverified."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {documents.map(([id, title, scope]) => (
+            {documents.map(({ id, title, scope, issuer, reference, validity }) => (
               <a
                 key={id}
                 href={`/company/certificates/${id}.webp`}
@@ -287,6 +279,11 @@ export default function About() {
                 <div>
                   <h3 className="text-[14.5px] font-bold leading-snug text-ink">{title}</h3>
                   <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{scope}</p>
+                  <dl className="mt-2 space-y-1 text-xs text-muted">
+                    <div><dt className="inline font-semibold">Issuer </dt><dd className="inline">{issuer}</dd></div>
+                    <div><dt className="inline font-semibold">Document number </dt><dd className="inline">{reference}</dd></div>
+                    <div><dt className="inline font-semibold">Validity </dt><dd className="inline">{validity}</dd></div>
+                  </dl>
                 </div>
                 <span className="mt-auto inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-700">
                   View document
