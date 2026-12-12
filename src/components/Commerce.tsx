@@ -81,19 +81,19 @@ export const ProductCard = memo(function ProductCard({ p }: { p: Product }) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col px-4 pb-4 pt-3 sm:px-5 sm:pb-5">
-        <div className="flex items-baseline justify-between gap-2">
+      <div className="flex flex-1 flex-col px-3 pb-4 pt-3 sm:px-5 sm:pb-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 sm:flex-nowrap">
           <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-700">
             {categoryBySlug(p.category)?.short}
           </p>
           <p className="shrink-0 text-[10.5px] font-medium uppercase tracking-[0.06em] text-muted tnum">{p.ref}</p>
         </div>
-        <h3 className="mt-2 min-h-[2lh] text-[15px] font-bold leading-[1.22] tracking-[-0.015em] text-ink sm:text-[17px]">
+        <h3 className="mt-2 sm:min-h-[2lh] text-[15px] font-bold leading-[1.22] tracking-[-0.015em] text-ink sm:text-[17px]">
           <Link href={`/product/${p.slug}`} className="rounded-sm hover:text-brand-700 hover:underline">
             {p.title}
           </Link>
         </h3>
-        <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-line/70 pt-3">
+        <dl className="mt-2 grid grid-cols-1 gap-2 border-t border-line/70 pt-2 sm:grid-cols-2 sm:gap-x-3 sm:gap-y-1.5 sm:pt-3">
           {area && (
             <div className="min-w-0">
               <dt className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">{areaLabel}</dt>
