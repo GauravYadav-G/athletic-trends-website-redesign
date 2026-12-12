@@ -582,7 +582,7 @@ function Solutions() {
 
 /* ================================================================ about */
 const ABOUT_SPECS = [
-  { label: "Product categories", value: String(CATEGORIES.length) },
+  { label: "Online equipment categories", value: String(CATEGORIES.length) },
   { label: "Export countries", value: "8+" },
 ];
 

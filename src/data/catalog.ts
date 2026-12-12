@@ -1934,7 +1934,7 @@ export const VALUES = [
 
 export const STATS = [
   { value: "2018", label: "Established in Ghaziabad" },
-  { value: String(CATEGORIES.length), label: "Catalogue categories" },
+  { value: String(new Set(catalogue.map(item => item.category)).size), label: "Main groups in the 2025 catalogue" },
   { value: "8+", label: "Export countries" },
 ];
 
