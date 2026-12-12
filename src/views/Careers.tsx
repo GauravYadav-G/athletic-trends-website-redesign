@@ -107,7 +107,7 @@ export default function Careers() {
               <div>
                 <p className="eyebrow !text-brand">Hiring process</p>
                 <h2 className="mt-3 text-[clamp(1.6rem,2.8vw,2.2rem)] font-extrabold leading-[1.1] tracking-[-0.03em] !text-white">
-                  Four steps
+                  Four steps in our hiring process
                 </h2>
                 <p className="mt-3 max-w-[42ch] text-[14.5px] leading-relaxed text-white/65">
                   We reply to every application within a week. If the role is filled, we say so and keep your CV for the
