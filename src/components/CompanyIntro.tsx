@@ -99,13 +99,12 @@ export default function CompanyIntro() {
               </dl>
 
               <div className="mt-7 rounded-3xl bg-brand-100/65 p-5 sm:p-6">
-                <p className="eyebrow">Company leadership</p>
+                <p className="eyebrow">Founders’ Vision</p>
                 <div className="mt-4 flex items-center gap-4">
                   <span className="rounded-xl bg-deep p-3 text-white"><Users aria-hidden="true" className="size-5" /></span>
                   <div className="flex-1 border-l border-line pl-4">
-                    <p className="text-base font-bold text-ink">Anshul Kumar</p>
-                    <p className="text-xs text-body">CEO</p>
-                    <p className="mt-2 border-t border-line pt-2 text-base font-bold text-ink">Mohammad Abbas Haider</p>
+                    <p className="text-base font-bold text-ink">More places to play and stay active</p>
+                    <p className="text-xs text-body">For schools, parks and housing communities</p>
                   </div>
                 </div>
               </div>

@@ -8,7 +8,7 @@ import { Button, Container, Reveal, SectionHeading } from "../components/ui";
 const FACTS: [string, string][] = [
   ["Founded", "2018"],
   ["Headquarters", "Ghaziabad, Uttar Pradesh"],
-  ["Leadership", "Anshul Kumar, CEO\nMohammad Abbas Haider"],
+  ["Leadership", "Founding team"],
   ["Business", "Manufacturer · Exporter · Wholesaler"],
   ["Shipment modes", "By air · By cargo · By sea"],
   ["Payment modes", "Bank transfer · Wire transfer · RTGS"],
@@ -52,11 +52,11 @@ export default function About() {
               </div>
 
               <div className="rounded-[24px] border border-line bg-surface p-6 sm:p-8">
-                <p className="eyebrow">Company leadership</p>
-                <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Anshul Kumar<br />Mohammad Abbas Haider</h2>
+                <p className="eyebrow">Founders’ Vision</p>
+                <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">More places to play and stay active</h2>
                 <p className="mt-4 text-base leading-7 text-body">
-                  They founded Athletic Trends Industries in 2018. Anshul serves as CEO,
-                  leading the company’s work supplying outdoor play and fitness equipment in India and overseas.
+                  Our founders started Athletic Trends Industries in 2018. Today, we supply outdoor play
+                  and fitness equipment in India and overseas.
                 </p>
               </div>
             </div>
