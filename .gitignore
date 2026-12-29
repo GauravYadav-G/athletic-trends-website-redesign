@@ -34,3 +34,23 @@ pnpm-debug.log*
 
 .next/
 *.tsbuildinfo
+
+# AI agent tools, skills, and local configs
+.agents/
+.codex/
+.claude/
+.cursor/
+.freebuff/
+.cloud-attachments/
+skills/
+
+# Local design review & scratch files (not part of the website)
+design-review/
+/*.mov
+/*.mp4
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.pdf
+
