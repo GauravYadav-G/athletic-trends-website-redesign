@@ -29,6 +29,7 @@ import {
   type Product,
 } from "../data/catalog";
 import { useInQuote, useQuickState, useStore, useStoreActions, useToastState } from "../lib/store";
+import { useEnquirySubmission } from "../lib/useEnquirySubmission";
 import { Button, EASE, WhatsAppIcon } from "./ui";
 
 /* ============================================================ product card */
@@ -381,6 +382,7 @@ function lineFor(id: string, kind: "product" | "category", qty: number) {
 
 function QuoteDrawer() {
   const { drawer, setDrawer, items, remove, setQty, clear } = useStore();
+  const { send, isSending, error } = useEnquirySubmission();
   const [sent, setSent] = useState<null | { name: string; lines: string[] }>(null);
   const [f, setF] = useState({ name: "", phone: "", email: "", org: "", city: "", sector: "", note: "" });
 
@@ -408,8 +410,9 @@ function QuoteDrawer() {
     .filter(Boolean)
     .join("\n");
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!(await send("quote", { ...f, items: lines.join("\n") }))) return;
     setSent({ name: f.name.split(" ")[0] || "there", lines });
     clear();
     setF({ name: "", phone: "", email: "", org: "", city: "", sector: "", note: "" });
@@ -463,7 +466,7 @@ function QuoteDrawer() {
                 <p className="mt-5 text-[22px] font-extrabold text-ink">Thank you, {sent.name}!</p>
                 <p className="mt-2 max-w-[34ch] text-[14.5px] leading-relaxed text-body">
                   Your enquiry{sent.lines.length ? ` for ${sent.lines.length} item${sent.lines.length > 1 ? "s" : ""}` : ""} has been
-                  recorded. Our team will call you shortly with a layout and quotation.
+                  sent. Our team will call you shortly with a layout and quotation.
                 </p>
                 <p className="mt-4 text-[13px] text-muted">
                   Need it faster? Call{" "}
@@ -476,7 +479,7 @@ function QuoteDrawer() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
+              <form onSubmit={submit} aria-busy={isSending} className="flex min-h-0 flex-1 flex-col">
                 <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
                   <div className="flex items-center justify-between">
                     <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink">
@@ -627,8 +630,9 @@ function QuoteDrawer() {
                 </div>
 
                 <div className="space-y-2 border-t border-line bg-white px-5 py-4 sm:px-6">
-                  <Button type="submit" size="lg" className="w-full">
-                    Submit enquiry <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+                  <Button type="submit" disabled={isSending} size="lg" className="w-full">
+                    {isSending ? "Sending…" : "Submit enquiry"} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Button>
                   <Button variant="wa" size="md" className="w-full" external={waLink(waText)}>
                     <WhatsAppIcon className="h-4 w-4" /> Send list on WhatsApp

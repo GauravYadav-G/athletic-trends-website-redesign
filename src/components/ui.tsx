@@ -221,6 +221,7 @@ type BtnProps = {
   size?: "md" | "lg" | "sm";
   className?: string;
   type?: "button" | "submit";
+  disabled?: boolean;
   ariaLabel?: string;
 };
 
@@ -246,6 +247,7 @@ export function Button({
   size = "md",
   className = "",
   type = "button",
+  disabled,
   ariaLabel,
 }: BtnProps) {
   const cls = `group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[transform,background-color,border-color,color,box-shadow,filter] duration-200 ease-premium active:scale-[0.98] ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
@@ -262,7 +264,7 @@ export function Button({
       </a>
     );
   return (
-    <button type={type} onClick={onClick} className={cls} aria-label={ariaLabel}>
+    <button type={type} disabled={disabled} onClick={onClick} className={cls} aria-label={ariaLabel}>
       {children}
     </button>
   );

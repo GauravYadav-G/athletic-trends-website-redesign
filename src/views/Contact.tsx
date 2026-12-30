@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Building2, CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT, waLink } from "../data/catalog";
+import { useEnquirySubmission } from "../lib/useEnquirySubmission";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 import { Button, Container, PageHero, SocialIcons, WhatsAppIcon } from "../components/ui";
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const { send, isSending, error } = useEnquirySubmission();
   const gridRef = useRef<HTMLDivElement>(null);
   const field =
     "mt-1.5 h-12 w-full rounded-xl border border-line bg-surface px-4 text-[14.5px] text-ink placeholder:text-muted/70 transition focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-brand/10";
@@ -26,10 +28,14 @@ export default function Contact() {
     return () => ctx.revert();
   }, []);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
-    e.currentTarget.reset();
+    const form = e.currentTarget;
+    const fields = Object.fromEntries(Array.from(new FormData(form), ([name, value]) => [name, String(value)]));
+    if (await send("contact", fields)) {
+      form.reset();
+      setSent(true);
+    }
   };
 
   const cards = [
@@ -115,7 +121,7 @@ export default function Contact() {
               </Button>
             </div>
           ) : (
-            <form onSubmit={submit}>
+            <form onSubmit={submit} aria-busy={isSending}>
               <p className="text-[22px] font-extrabold text-ink">Send us a message</p>
               <p className="mt-1 text-[14px] text-muted">We usually respond within one business day.</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -160,8 +166,9 @@ export default function Contact() {
                   />
                 </label>
               </div>
-              <Button type="submit" size="lg" className="mt-6 w-full sm:w-auto">
-                Submit message <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              {error && <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>}
+              <Button type="submit" disabled={isSending} size="lg" className="mt-6 w-full sm:w-auto">
+                {isSending ? "Sending…" : "Submit message"} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </form>
           )}
