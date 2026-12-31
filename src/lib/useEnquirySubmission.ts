@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { CONTACT } from "../data/catalog";
 
 const deliveryError = "We couldn’t send your enquiry. Please try again or contact us by phone or WhatsApp.";
 
@@ -15,23 +14,22 @@ export function useEnquirySubmission() {
     setError("");
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`, {
+      const response = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        signal: AbortSignal.timeout(15_000),
-        body: JSON.stringify({
-          ...fields,
-          _subject: kind === "contact" ? "New website contact message" : "New website quote enquiry",
-          _template: "table",
-          _replyto: fields.email?.trim() || undefined,
-        }),
+        signal: AbortSignal.timeout(20_000),
+        body: JSON.stringify({ kind, fields }),
       });
-      const result = await response.json();
-      const activationRequired = typeof result.message === "string" &&
-        /activat|confirm.*email|email.*confirm/i.test(result.message);
 
-      if (response.ok && !activationRequired && (result.success === true || result.success === "true")) {
+      const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+
+      if (response.ok && result?.ok === true) {
         return true;
+      }
+
+      if ((response.status === 400 || response.status === 429) && typeof result?.error === "string" && result.error) {
+        setError(result.error);
+        return false;
       }
     } catch {
       // Keep the form available for a retry.
